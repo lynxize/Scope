@@ -5,12 +5,12 @@
   "name": "FabriZoom",
   "description": "Lightweight, cross-platform, configurable zoom. Fork of OkZoomer v4",
   "authors": [
-    "trainb0y",
+    "lynxize",
     "EnnuiL"
   ],
   "contact": {
-    "issues": "https://github.com/trainb0y/FabriZoom/issues",
-    "sources": "https://github.com/trainb0y/FabriZoom"
+    "issues": "https://github.com/lynxize/FabriZoom/issues",
+    "sources": "https://github.com/lynxize/FabriZoom"
   },
   "license": "MIT",
   "icon": "assets/fabrizoom/icon.png",
@@ -19,11 +19,11 @@
     "client": [
       {
         "adapter": "kotlin",
-        "value": "io.github.trainb0y.fabrizoom.fabric.FabricEntrypoint"
+        "value": "dev.lynxize.fabrizoom.fabric.FabricEntrypoint"
       }
     ],
     "modmenu": [
-      "io.github.trainb0y.fabrizoom.fabric.ModMenuIntegration"
+      "dev.lynxize.fabrizoom.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [

@@ -1,12 +1,12 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "io.github.trainb0y.fabrizoom.mixin",
+  "package": "dev.lynxize.fabrizoom.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "GameRendererMixin",
-    "GuiMixin",
-    "MouseHandlerMixin"
+    "dev.lynxize.fabrizoom.mixin.GameRendererMixin",
+    "dev.lynxize.fabrizoom.mixin.GuiMixin",
+    "dev.lynxize.fabrizoom.mixin.MouseHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

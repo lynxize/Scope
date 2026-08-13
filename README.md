@@ -49,11 +49,11 @@ If you have any ideas, please let me know!
 - Pick a better default keybind, since it conflicts
 
 Feel free to suggest new features or report bugs
-on [the GitHub Issues page](https://github.com/trainb0y/fabrizoom/issues).
+on [the GitHub Issues page](https://github.com/lynxize/fabrizoom/issues).
 
 ## Contributing
 
-All contributions are welcome, including translations. [The source code](https://github.com/trainb0y/fabrizoom) is
+All contributions are welcome, including translations. [The source code](https://github.com/lynxize/fabrizoom) is
 licensed under the MIT license.
 
 Thanks
