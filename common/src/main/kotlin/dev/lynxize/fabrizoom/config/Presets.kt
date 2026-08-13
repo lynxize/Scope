@@ -1,8 +1,5 @@
 package dev.lynxize.fabrizoom.config
 
-/**
- * Presets of [ConfigurableValues]
- */
 enum class Presets(
 	val translationKey: String,
 	val values: ConfigurableValues?

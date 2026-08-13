@@ -10,9 +10,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/**
- * Handles modifying mouse behavior when zoomed in
- */
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
 
@@ -21,10 +18,6 @@ public class MouseHandlerMixin {
 	@Unique
 	private double fabrizoom$sensitivity;
 
-	/**
-	 * Calculate zoomCursorDelta by applying mouse modifiers in ZoomLogic
-	 * If we should be zooming, sets modifyMouse to true
-	 */
 	@Inject(
 			method = "turnPlayer",
 			at = @At(

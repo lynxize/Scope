@@ -2,9 +2,6 @@ package dev.lynxize.fabrizoom.config
 
 import kotlinx.serialization.Serializable
 
-/**
- * Container for the user-configurable values
- */
 @Serializable
 data class ConfigurableValues(
 	/**
@@ -51,7 +48,7 @@ data class ConfigurableValues(
 
 	/**
 	 * The amount to change the zoom divisor by
-	 * @see dev.lynxize.fabrizoom.ZoomLogic.changeZoomDivisor
+	 * @see dev.lynxize.fabrizoom.ZoomLogic.stepZoomDivisor
 	 */
 	var scrollStep: Float = Presets.DEFAULT.values!!.scrollStep,
 

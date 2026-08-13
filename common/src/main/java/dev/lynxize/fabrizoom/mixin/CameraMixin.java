@@ -15,6 +15,6 @@ public class CameraMixin {
             cancellable = true
     )
     private void getZoomedFov(float partialTicks, CallbackInfoReturnable<Float> info) {
-        info.setReturnValue(ZoomLogic.getZoomFov(info.getReturnValue(), partialTicks));
+        info.setReturnValue(ZoomLogic.calculateZoomFov(info.getReturnValue(), partialTicks));
     }
 }

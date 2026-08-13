@@ -16,11 +16,6 @@ public class ScrollWheelHandlerMixin {
 	@Shadow
 	private double accumulatedScrollY;
 
-    /**
-     * Handle changing the zoom when the player scrolls while zooming
-     *
-     * @see ZoomLogic#changeZoomDivisor
-     */
 	@Inject(
 			at = @At(
 					value = "FIELD",
@@ -34,7 +29,7 @@ public class ScrollWheelHandlerMixin {
 		if (this.accumulatedScrollY == 0.0 || !ZoomLogic.isZooming() || !ConfigHandler.getValues().getZoomScroll())
 			return;
 
-		ZoomLogic.changeZoomDivisor(this.accumulatedScrollY > 0.0);
+		ZoomLogic.stepZoomDivisor(this.accumulatedScrollY > 0.0);
 		ci.cancel();
 	}
 }

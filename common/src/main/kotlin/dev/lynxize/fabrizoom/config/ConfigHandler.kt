@@ -10,12 +10,8 @@ import kotlin.io.path.inputStream
 import kotlin.io.path.outputStream
 
 
-/**
- * Handles loading and saving of the mod configuration
- */
 object ConfigHandler {
 
-	/** The current configuration values */
 	@JvmStatic
 	var values = Presets.DEFAULT.values!!.copy()  // this should get overwritten
 

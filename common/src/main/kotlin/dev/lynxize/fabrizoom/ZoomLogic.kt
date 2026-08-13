@@ -1,7 +1,6 @@
 package dev.lynxize.fabrizoom
 
 import dev.lynxize.fabrizoom.FabriZoom.ZOOM_OVERLAY
-import dev.lynxize.fabrizoom.config.ConfigHandler
 import dev.lynxize.fabrizoom.config.ConfigHandler.values
 import dev.lynxize.fabrizoom.config.ZoomOverlay
 import dev.lynxize.fabrizoom.config.ZoomTransition
@@ -9,31 +8,18 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.util.Mth
 import net.minecraft.util.SmoothDouble
 
-/**
- * Handles the zoom logic
- */
 object ZoomLogic {
-
-	/**
-	 * The current alpha of the zoom overlay
-	 * @see lastZoomOverlayAlpha
-	 */
 	@JvmStatic
 	var zoomOverlayAlpha: Float = 0f
 		private set
 
-	/**
-	 * The [zoomOverlayAlpha] before the last [tick]
-	 */
 	@JvmStatic
-	var lastZoomOverlayAlpha: Float = zoomOverlayAlpha
+	var previousZoomOverlayAlpha: Float = zoomOverlayAlpha
 		private set
 
-	/** Whether we are currently zooming */
 	@JvmStatic
 	var isZooming = false
 
-	/** The current zoom divisor (amount to zoom in) */
 	@JvmStatic
 	var zoomDivisor = values.zoomDivisor
 
@@ -46,13 +32,6 @@ object ZoomLogic {
 	private var lastZoomFovMultiplier = 1.0f
 		private set
 
-	/**
-	 * Calculates the cursor's X delta while zooming
-	 *
-	 * @param cursorSensitivity the cursor sensitivity multiplier
-	 * @see applyMouseYModifier
-	 * @see dev.lynxize.fabrizoom.mixin.MouseHandlerMixin.applyZoomChanges
-	 */
 	@JvmStatic
 	fun applyMouseXModifier(
 		vanillaCursorDeltaX: Double,
@@ -68,14 +47,6 @@ object ZoomLogic {
 		}
 	}
 
-	/**
-	 * Calculates the cursor's Y delta while zooming
-	 *
-	 * @param vanillaCursorDeltaY the original Y delta
-	 * @param cursorSensitivity the cursor sensitivity multiplier
-	 * @see applyMouseXModifier
-	 * @see dev.lynxize.fabrizoom.mixin.MouseHandlerMixin.applyZoomChanges
-	 */
 	@JvmStatic
 	fun applyMouseYModifier(
 		vanillaCursorDeltaY: Double,
@@ -123,7 +94,7 @@ object ZoomLogic {
 			ZoomTransition.SMOOTH -> currentZoomFovMultiplier + (zoomMultiplier - currentZoomFovMultiplier) * values.smoothMultiplier * adjDelta
 		}
 
-		lastZoomOverlayAlpha = zoomOverlayAlpha
+		previousZoomOverlayAlpha = zoomOverlayAlpha
 		zoomOverlayAlpha = when (values.transition) {
 			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha) * values.smoothMultiplier * adjDelta
 			ZoomTransition.LINEAR -> {
@@ -139,16 +110,8 @@ object ZoomLogic {
 		}
 	}
 
-	/**
-	 * Increase or decrease the [zoomDivisor] by the scroll step
-	 * Used by the keybinds and mouse zoom scrolling
-	 *
-	 * @param increase whether to increase or decrease the zoom
-	 * @see ConfigHandler.values
-	 * @see dev.lynxize.fabrizoom.config.ConfigurableValues.scrollStep
-	 */
 	@JvmStatic
-	fun changeZoomDivisor(increase: Boolean) {
+	fun stepZoomDivisor(increase: Boolean) {
 		val changedZoomDivisor =
 			if (increase) zoomDivisor + values.scrollStep
 			else zoomDivisor - values.scrollStep
@@ -156,9 +119,8 @@ object ZoomLogic {
 		zoomDivisor = changedZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}
 
-	/** @return the zoom-modified client FOV */
 	@JvmStatic
-	fun getZoomFov(vanillaFov: Float, frameDelta: Float): Float =
+	fun calculateZoomFov(vanillaFov: Float, frameDelta: Float): Float =
 		when (values.transition) {
 			ZoomTransition.NONE -> if (isZooming) {
 				vanillaFov / zoomDivisor
@@ -190,7 +152,7 @@ object ZoomLogic {
 				val alpha: Float
 				alpha = if (values.transition != ZoomTransition.NONE) {
 					// smooth and linear transition
-					1 - Mth.lerp(tickDelta, lastZoomOverlayAlpha, zoomOverlayAlpha)
+					1 - Mth.lerp(tickDelta, previousZoomOverlayAlpha, zoomOverlayAlpha)
 				} else {
 					// no transition
 					zoomOverlayAlpha
