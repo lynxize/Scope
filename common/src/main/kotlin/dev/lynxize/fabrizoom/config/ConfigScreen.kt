@@ -33,7 +33,7 @@ fun createConfigScreen(parent: Screen?): Screen {
 			.name(Component.translatable("category.fabrizoom.basic"))
 			.group(OptionGroup.createBuilder()
 				.name(Component.translatable("config.fabrizoom.general"))
-				.option(Option.createBuilder<Double>()
+				.option(Option.createBuilder<Float>()
 					.name(Component.translatable("config.fabrizoom.zoomdivisor"))
 					.description(OptionDescription.of(Component.translatable("config.fabrizoom.zoomdivisor.tooltip")))
 					.binding(
@@ -44,16 +44,16 @@ fun createConfigScreen(parent: Screen?): Screen {
 						)
 					)
 					.customController { option ->
-						DoubleSliderController(
+						FloatSliderController(
 							option,
-							1.5,
-							8.0,
-							0.05
+							1.5f,
+							8f,
+							0.05f
 						)
 					}
 					.build()
 				)
-				.option(Option.createBuilder<Double>()
+				.option(Option.createBuilder<Float>()
 					.name(Component.translatable("config.fabrizoom.minzoomdivisor"))
 					.description(OptionDescription.of(Component.translatable("config.fabrizoom.minzoomdivisor.tooltip")))
 					.binding(
@@ -64,16 +64,16 @@ fun createConfigScreen(parent: Screen?): Screen {
 						)
 					)
 					.customController { option ->
-						DoubleSliderController(
+						FloatSliderController(
 							option,
-							1.5,
-							4.0,
-							0.05
+							1.5f,
+							4f,
+							0.05f
 						)
 					}
 					.build()
 				)
-				.option(Option.createBuilder<Double>()
+				.option(Option.createBuilder<Float>()
 					.name(Component.translatable("config.fabrizoom.maxzoomdivisor"))
 					.description(OptionDescription.of(Component.translatable("config.fabrizoom.maxzoomdivisor.tooltip")))
 					.binding(
@@ -84,11 +84,11 @@ fun createConfigScreen(parent: Screen?): Screen {
 						)
 					)
 					.customController { option ->
-						DoubleSliderController(
+						FloatSliderController(
 							option,
-							4.0,
-							40.0,
-							0.1
+							4f,
+							40f,
+							0.1f
 						)
 					}
 					.build()
@@ -262,7 +262,7 @@ fun createConfigScreen(parent: Screen?): Screen {
 					}
 					.build()
 				)
-				.option(Option.createBuilder<Double>()
+				.option(Option.createBuilder<Float>()
 					.name(Component.translatable("config.fabrizoom.linearstep.min"))
 					.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.min.tooltip")))
 					.binding(
@@ -271,21 +271,21 @@ fun createConfigScreen(parent: Screen?): Screen {
 							{ ConfigHandler.values.minimumLinearStep },
 							{ value ->
 								ConfigHandler.values.minimumLinearStep =
-									value.coerceIn(0.0, ConfigHandler.values.maximumLinearStep)
+									value.coerceIn(0f, ConfigHandler.values.maximumLinearStep)
 							}
 						)
 					)
 					.customController { option ->
-						DoubleSliderController(
+						FloatSliderController(
 							option,
-							0.01,
-							1.0,
-							0.01
+							0.01f,
+							1f,
+							0.01f
 						)
 					}
 					.build()
 				)
-				.option(Option.createBuilder<Double>()
+				.option(Option.createBuilder<Float>()
 					.name(Component.translatable("config.fabrizoom.linearstep.max"))
 					.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.max.tooltip")))
 					.binding(
@@ -294,16 +294,16 @@ fun createConfigScreen(parent: Screen?): Screen {
 							{ ConfigHandler.values.maximumLinearStep },
 							{ value ->
 								ConfigHandler.values.maximumLinearStep =
-									value.coerceIn(ConfigHandler.values.minimumLinearStep, 1.0)
+									value.coerceIn(ConfigHandler.values.minimumLinearStep, 1f)
 							}
 						)
 					)
 					.customController { option ->
-						DoubleSliderController(
+						FloatSliderController(
 							option,
-							0.01,
-							1.0,
-							0.01
+							0.01f,
+							1f,
+							0.01f
 						)
 					}
 					.build()

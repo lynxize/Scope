@@ -2,11 +2,12 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.lynxize.fabrizoom.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "client": [
-    "dev.lynxize.fabrizoom.mixin.GameRendererMixin",
-    "dev.lynxize.fabrizoom.mixin.GuiMixin",
-    "dev.lynxize.fabrizoom.mixin.MouseHandlerMixin"
+    "CameraMixin",
+    "HudMixin",
+    "MouseHandlerMixin",
+    "ScrollWheelHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

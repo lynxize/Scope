@@ -1,9 +1,10 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.shadowJar
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
 
 plugins {
 	id("architectury-plugin")
-	id("dev.architectury.loom") apply false
-	id("com.github.johnrengelman.shadow") apply false
+	id("dev.architectury.loom-no-remap") apply false
+	id("com.gradleup.shadow") apply false
 	kotlin("jvm")
 	kotlin("plugin.serialization")
 	java
@@ -14,24 +15,19 @@ architectury {
 }
 
 subprojects {
-	apply(plugin = "dev.architectury.loom")
-
-	val loom = project.extensions.getByName<LoomGradleExtensionAPI>("loom")
-
-	loom.silentMojangMappingsLicense()
+	apply(plugin = "dev.architectury.loom-no-remap")
 
 	dependencies {
-		"minecraft"("com.mojang:minecraft:${property("minecraft_version")}")
-		"mappings"(loom.officialMojangMappings())
+		"minecraft"("net.minecraft:minecraft:${property("minecraft_version")}")
 	}
 }
 
 kotlin {
-	jvmToolchain(21)
+	jvmToolchain(25)
 }
 
 java {
-	toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+	toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 
@@ -40,7 +36,7 @@ allprojects {
 	apply(plugin = "kotlin")
 	apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
 	apply(plugin = "architectury-plugin")
-	apply(plugin = "com.github.johnrengelman.shadow")
+	apply(plugin = "com.gradleup.shadow")
 
 	base {
 		archivesName.set(property("archives_base_name") as String)
@@ -54,6 +50,7 @@ allprojects {
 		maven(uri("https://maven.terraformersmc.com/"))
 		maven(uri("https://maven.gegy.dev"))
 		maven(uri("https://maven.isxander.dev/releases"))
+		maven(uri("https://maven.architectury.dev/"))
 
 		maven(uri("https://maven.isxander.dev/snapshots")) // todo: yacl 3.4
 

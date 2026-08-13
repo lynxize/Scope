@@ -1,14 +1,11 @@
 package dev.lynxize.fabrizoom
 
 import dev.lynxize.fabrizoom.FabriZoom.ZOOM_OVERLAY
-import dev.lynxize.fabrizoom.ZoomLogic.lastZoomOverlayAlpha
-import dev.lynxize.fabrizoom.ZoomLogic.zoomDivisor
-import dev.lynxize.fabrizoom.ZoomLogic.zoomOverlayAlpha
 import dev.lynxize.fabrizoom.config.ConfigHandler
 import dev.lynxize.fabrizoom.config.ConfigHandler.values
 import dev.lynxize.fabrizoom.config.ZoomOverlay
 import dev.lynxize.fabrizoom.config.ZoomTransition
-import net.minecraft.client.gui.GuiGraphics
+import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.util.Mth
 import net.minecraft.util.SmoothDouble
 
@@ -105,9 +102,9 @@ object ZoomLogic {
 		lastZoomFovMultiplier = currentZoomFovMultiplier
 
 		val zoomMultiplier = if (isZooming) {
-			1.0 / zoomDivisor
+			1f / zoomDivisor
 		} else {
-			1.0
+			1f
 		}
 
 		// config values were tuned back when transitions were framerate-dependant (oops)
@@ -119,19 +116,19 @@ object ZoomLogic {
 			ZoomTransition.NONE -> lastZoomFovMultiplier
 			ZoomTransition.LINEAR -> Mth.approach(
 				currentZoomFovMultiplier,
-				zoomMultiplier.toFloat(),
-				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep).toFloat() * adjDelta
+				zoomMultiplier,
+				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep) * adjDelta
 			)
 
-			ZoomTransition.SMOOTH -> currentZoomFovMultiplier + (zoomMultiplier - currentZoomFovMultiplier).toFloat() * values.smoothMultiplier * adjDelta
+			ZoomTransition.SMOOTH -> currentZoomFovMultiplier + (zoomMultiplier - currentZoomFovMultiplier) * values.smoothMultiplier * adjDelta
 		}
 
 		lastZoomOverlayAlpha = zoomOverlayAlpha
 		zoomOverlayAlpha = when (values.transition) {
-			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha).toFloat() * values.smoothMultiplier * adjDelta
+			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha) * values.smoothMultiplier * adjDelta
 			ZoomTransition.LINEAR -> {
 				val linearStep = (1.0f / zoomDivisor).coerceIn(values.minimumLinearStep, values.maximumLinearStep)
-				Mth.approach(zoomOverlayAlpha, zoomMultiplier.toFloat(), linearStep.toFloat() * adjDelta)
+				Mth.approach(zoomOverlayAlpha, zoomMultiplier, linearStep * adjDelta)
 			}
 
 			ZoomTransition.NONE -> if (isZooming) {
@@ -161,7 +158,7 @@ object ZoomLogic {
 
 	/** @return the zoom-modified client FOV */
 	@JvmStatic
-	fun getZoomFov(vanillaFov: Double, frameDelta: Float): Double =
+	fun getZoomFov(vanillaFov: Float, frameDelta: Float): Float =
 		when (values.transition) {
 			ZoomTransition.NONE -> if (isZooming) {
 				vanillaFov / zoomDivisor
@@ -174,14 +171,14 @@ object ZoomLogic {
 					frameDelta,
 					lastZoomFovMultiplier,
 					currentZoomFovMultiplier
-				).toDouble()
+				)
 				else vanillaFov
 			}
 		}
 
 	@JvmStatic
 	fun renderZoomOverlay(
-		context: GuiGraphics,
+		context: GuiGraphicsExtractor,
 		tickDelta: Float,
 		gui: Overlay
 	) {
@@ -198,15 +195,15 @@ object ZoomLogic {
 					// no transition
 					zoomOverlayAlpha
 				}
-				gui.invokeRenderTextureOverlay(context, ZOOM_OVERLAY, alpha)
+				gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, alpha)
 			}
 
 			ZoomOverlay.SPYGLASS -> {
 				if (isZooming) {
-					var scale = 1f / zoomDivisor.toFloat() / currentZoomFovMultiplier
+					var scale = 1f / zoomDivisor / currentZoomFovMultiplier
 					scale += 0.125f // this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
 					scale = Mth.clamp(scale, 0.5f, 1.125f)
-					gui.invokeRenderSpyglassOverlay(context, scale)
+					gui.invokeExtractSpyglassOverlay(context, scale)
 				}
 			}
 		}

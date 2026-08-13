@@ -1,6 +1,7 @@
 package dev.lynxize.fabrizoom
 
 import com.mojang.blaze3d.platform.InputConstants
+import dev.lynxize.fabrizoom.FabriZoom.identifier
 import net.minecraft.client.KeyMapping
 import org.lwjgl.glfw.GLFW
 
@@ -10,7 +11,7 @@ import org.lwjgl.glfw.GLFW
  */
 object Keybinds {
 	/** Translation key for the keybind category */
-	private const val CATEGORY = "category.fabrizoom.keybinds"
+	private val CATEGORY = KeyMapping.Category.register(identifier("keybinds")) // FIXME: REGISTRATION HACK
 
 	/** The primary key for zooming */
 	val zoomKey = KeyMapping("key.fabrizoom.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, CATEGORY)

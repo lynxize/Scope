@@ -3,13 +3,15 @@ package dev.lynxize.fabrizoom
 import dev.lynxize.fabrizoom.config.ConfigHandler
 import dev.lynxize.fabrizoom.config.createConfigScreen
 import net.minecraft.client.Minecraft
-import net.minecraft.resources.ResourceLocation
+import net.minecraft.resources.Identifier
 import net.minecraft.sounds.SoundEvents
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
 object FabriZoom {
-	val ZOOM_OVERLAY = ResourceLocation.parse("fabrizoom:textures/zoom_overlay.png")
+	val ZOOM_OVERLAY = identifier("textures/zoom_overlay.png")
+
+	fun identifier(path: String) = Identifier.fromNamespaceAndPath("fabrizoom", path)
 
 	lateinit var platform: Platform
 
@@ -31,7 +33,7 @@ object FabriZoom {
 	private fun onTick(client: Minecraft) {
 		if (shouldOpenConfigScreen) {
 			// exists because opening a screen in the context of a command is pain
-			client.setScreen(createConfigScreen(client.screen))
+			client.setScreenAndShow(createConfigScreen(null))
 			shouldOpenConfigScreen = false
 		}
 

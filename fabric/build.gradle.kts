@@ -17,15 +17,15 @@ configurations {
 
 
 dependencies {
-	modImplementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
-	modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
-	modImplementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
-	modImplementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
+	implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
+	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+	implementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
+	implementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
 
-	common(project(":common", configuration = "namedElements")) { isTransitive = false }
+	common(project(":common")) { isTransitive = false }
 	shadowCommon(project(":common", configuration = "transformProductionFabric")) { isTransitive = false }
 
-	modImplementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
+	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
 }
 
 tasks {
@@ -40,14 +40,7 @@ tasks {
 	shadowJar {
 		exclude("architectury.common.json")
 		configurations = listOf(shadowCommon.get())
-		archiveClassifier.set("dev-shadow")
-	}
-
-	remapJar {
-		dependsOn(shadowJar)
 		from(rootProject.file("LICENSE"))
-		injectAccessWidener.set(true)
-		inputFile.set(shadowJar.get().archiveFile)
 		archiveClassifier.set("fabric")
 	}
 

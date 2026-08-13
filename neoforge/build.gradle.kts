@@ -30,10 +30,10 @@ dependencies {
 	neoForge("net.neoforged:neoforge:${property("neoforge_version")}")
 	implementation("thedarkcolour:kotlinforforge-neoforge:${property("forge_kotlin_version")}")
 
-	common(project(":common", configuration = "namedElements")) { isTransitive = false }
+	common(project(":common")) { isTransitive = false }
 	shadowCommon(project(":common", configuration = "transformProductionNeoForge")) { isTransitive = false }
 
-	modImplementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-neoforge")
+	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-neoforge")
 }
 
 tasks {
@@ -49,14 +49,7 @@ tasks {
 		exclude("architectury.common.json")
 
 		configurations = listOf(project.configurations["shadowCommon"])
-		archiveClassifier.set("dev-shadow")
-	}
-
-	remapJar {
-		inputFile.set(shadowJar.flatMap { it.archiveFile })
-		dependsOn(shadowJar)
 		archiveClassifier.set("neoforge")
-		injectAccessWidener.set(true)
 	}
 
 	jar {
