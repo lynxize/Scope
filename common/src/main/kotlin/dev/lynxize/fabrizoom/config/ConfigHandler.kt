@@ -1,57 +1,75 @@
 package dev.lynxize.fabrizoom.config
 
 import dev.lynxize.fabrizoom.FabriZoom
+import dev.lynxize.fabrizoom.FabriZoom.logger
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.json.encodeToStream
 import java.nio.file.StandardOpenOption
-import kotlin.io.path.inputStream
 import kotlin.io.path.outputStream
+import kotlin.io.path.readText
 
 
 object ConfigHandler {
-
 	@JvmStatic
-	var values = Presets.DEFAULT.values!!.copy()  // this should get overwritten
+	var values: ConfigurableValues = ConfigurableValues()
 
+	private val json = Json {
+		allowComments = true
+		allowTrailingComma = true
+		prettyPrint = true
+	}
+
+	private fun applyDefaultConfig() {
+		values = ConfigurableValues()
+	}
 
 	@OptIn(ExperimentalSerializationApi::class)
 	fun saveConfig() {
 		try {
-			Json.encodeToStream(
+			json.encodeToStream(
 				values,
 				FabriZoom.platform.getConfigPath().outputStream(
 					StandardOpenOption.TRUNCATE_EXISTING,
 					StandardOpenOption.CREATE
 				)
 			)
-			FabriZoom.logger.info("Saved configuration")
+			logger.info("Saved configuration")
 		} catch (e: Exception) {
 			e.printStackTrace()
-			FabriZoom.logger.warn("Could not save config!")
+			logger.warn("Could not save config!")
 		}
 	}
 
-	@OptIn(ExperimentalSerializationApi::class)
 	fun loadConfig() {
 		try {
-			val conf = Json.decodeFromStream<ConfigurableValues>(FabriZoom.platform.getConfigPath().inputStream())
-			val currentVersion = Presets.DEFAULT.values!!.CONFIG_VERSION
-			if (conf.CONFIG_VERSION != currentVersion) {
-				FabriZoom.logger.warn("Config version mismatch! Existing configuration might break!")
-				conf.CONFIG_VERSION = currentVersion
+			var config = json.decodeFromString(
+				ConfigVersion.serializer(),
+				FabriZoom.platform.getConfigPath().readText()
+			)
+
+			// migrate if necessary
+			val current = ConfigVersion.currentVersion
+			if (config.CONFIG_VERSION != current) {
+				logger.warn("Config version mismatch! Found: ${config.CONFIG_VERSION}, current: $current")
+				check(config.CONFIG_VERSION < current) { "Cannot migrate config backward" }
+
+				while (config.CONFIG_VERSION < current) {
+					val old = config
+					config = config.migrateForward()
+					logger.info("Migrated $old to $config")
+				}
 			}
-			values = conf
-			FabriZoom.logger.info("Loaded existing configuration")
+
+			check(ConfigVersion.versions[current]!!.isInstance(config))
+
+			values = config as ConfigurableValues
+			logger.info("Loaded existing configuration")
+
 		} catch (e: Exception) {
 			e.printStackTrace()
-			FabriZoom.logger.warn("Could not load config! Using default values.")
+			logger.warn("Could not load config! Using default values")
 			applyDefaultConfig()
 		}
-	}
-
-	private fun applyDefaultConfig() {
-		values = Presets.DEFAULT.values!!.copy()
 	}
 }

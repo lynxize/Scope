@@ -9,17 +9,20 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
 object FabriZoom {
+	const val MOD_ID = "fabrizoom"
+	val logger: Logger = LoggerFactory.getLogger(MOD_ID)
+
 	lateinit var platform: Platform
-	val logger: Logger = LoggerFactory.getLogger("fabrizoom")
+
 	val ZOOM_OVERLAY = identifier("textures/zoom_overlay.png")
 
 	var shouldOpenConfigScreen = false
 
-	fun identifier(path: String) = Identifier.fromNamespaceAndPath("fabrizoom", path)
+	fun identifier(path: String) = Identifier.fromNamespaceAndPath(MOD_ID, path)
 
 
 	fun init(platform: Platform) {
-		logger.info("FabriZoom on ${platform.platformName}!")
+		logger.info("$MOD_ID on ${platform.platformName}!")
 		this.platform = platform
 
 		ConfigHandler.loadConfig()

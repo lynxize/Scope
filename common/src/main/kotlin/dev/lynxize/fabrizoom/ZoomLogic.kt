@@ -80,6 +80,7 @@ object ZoomLogic {
 				zoomMultiplier,
 				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep) * delta
 			)
+
 			ZoomTransition.SMOOTH -> zoomFovMultiplier + (zoomMultiplier - zoomFovMultiplier) * values.smoothMultiplier * delta
 		}
 
@@ -111,6 +112,7 @@ object ZoomLogic {
 				previousZoomFovMultiplier,
 				zoomFovMultiplier
 			)
+
 			else -> vanillaFov
 		}
 

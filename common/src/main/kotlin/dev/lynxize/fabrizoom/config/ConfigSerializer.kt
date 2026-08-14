@@ -13,7 +13,7 @@ import kotlinx.serialization.serializer
 object ConfigSerializer : JsonContentPolymorphicSerializer<ConfigVersion>(ConfigVersion::class) {
 	override fun selectDeserializer(element: JsonElement): DeserializationStrategy<ConfigVersion> {
 		val version = element.jsonObject["CONFIG_VERSION"]?.jsonPrimitive?.intOrNull ?: run {
-			FabriZoom.logger.info("Got null config version, assuming v3")
+			FabriZoom.logger.info("Found no config version, assuming v3")
 			3
 		}
 
