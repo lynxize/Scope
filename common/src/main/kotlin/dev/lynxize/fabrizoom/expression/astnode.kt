@@ -7,11 +7,6 @@ data class PrefixExpression(
 	val operand: AstNode
 ) : AstNode
 
-data class PostfixExpression(
-	val type: TokenType,
-	val operand: AstNode
-): AstNode
-
 data class OperatorExpression(
 	val type: TokenType,
 	val left: AstNode,

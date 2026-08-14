@@ -15,7 +15,7 @@ object Tokenizer {
 	}
 
 	fun tokenize(source: String): List<Token> {
-		val ctx = ScanContext(source)
+		val ctx = ScanContext(source.lowercase())
 		context(ctx) {
 			while (!ctx.isAtEnd) {
 				ctx.start = ctx.current
@@ -78,7 +78,7 @@ object Tokenizer {
 	context(ctx: ScanContext)
 	private fun addToken(type: TokenType) {
 		val text = ctx.source.substring(ctx.start, ctx.current)
-		ctx.tokens.add(Token(type, /* ctx.line,*/ text))
+		ctx.tokens.add(Token(type, /* ctx.line,*/ text.lowercase()))
 	}
 
 	context(ctx: ScanContext)
