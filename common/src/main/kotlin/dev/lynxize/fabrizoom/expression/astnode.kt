@@ -21,7 +21,7 @@ data class Constant(
 	val value: Float,
 ): AstNode
 
-data class Call(
+data class FunctionCall(
 	val function: String,
 	val arguments: List<AstNode>
 ): AstNode

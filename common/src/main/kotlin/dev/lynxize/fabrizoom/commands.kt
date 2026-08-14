@@ -7,7 +7,6 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder.literal
 import com.mojang.brigadier.builder.RequiredArgumentBuilder.argument
 import dev.lynxize.fabrizoom.expression.Parser
 import dev.lynxize.fabrizoom.expression.Runner
-
 import dev.lynxize.fabrizoom.expression.Tokenizer
 import net.minecraft.network.chat.Component
 

@@ -24,9 +24,7 @@ object Parser {
 		}
 	}
 
-	class ParseContext(
-		val tokens: List<Token>,
-	) {
+	class ParseContext(val tokens: List<Token>) {
 		val iter = tokens.iterator()
 		val read = ArrayDeque<Token>()
 		val currentPrecedence get() = infixParseRules[peekToken().type]?.precedence ?: Precedence.lowest
@@ -36,32 +34,31 @@ object Parser {
 	fun parseExpression(precedence: Precedence = Precedence.lowest): AstNode {
 		var token = consumeToken()
 
-		val prefix = prefixParseRules[token.type] ?: run {
-			throw IllegalStateException("Couldn't parse ${token.lexeme} (${token.type})")
-		}
+		val prefixRule = prefixParseRules[token.type] ?: throw ParseError("Couldn't parse token '${token.lexeme}' (${token.type})")
+		var left = prefixRule.parse(this, token)
 
-		var left = prefix.parse(this, token)
 		while (precedence < ctx.currentPrecedence) {
 			token = consumeToken()
-			val infix = infixParseRules[token.type] ?: run {
-				throw IllegalStateException("Couldn't parse infix ${token.lexeme}")
-			}
-			left = infix.parse(this, token, left)
+
+			val infixRule = infixParseRules[token.type] ?: throw ParseError("Couldn't parse infix ${token.lexeme}")
+			left = infixRule.parse(this, token, left)
 		}
 		return left
 	}
 
 	context(ctx: ParseContext)
-	fun consumeExpected(type: TokenType): Token {
+	fun consumeExpectedToken(type: TokenType): Token {
 		val found = peekToken()
-		check(found.type == type) { "Expected $type found $found" }
+		if(found.type != type) throw ParseError("Expected $type found $found")
+
 		return consumeToken()
 	}
 
 	context(ctx: ParseContext)
-	fun consumeOptional(type: TokenType): Token? {
+	fun consumeOptionalToken(type: TokenType): Token? {
 		val found = peekToken()
 		if (found.type != type) return null
+
 		return consumeToken()
 	}
 
@@ -73,9 +70,13 @@ object Parser {
 
 	context(ctx: ParseContext)
 	fun peekToken(distance: Int = 0): Token {
-		while (distance >= ctx.read.size) {
-			ctx.read.add(ctx.iter.next())
+		try {
+			while (distance >= ctx.read.size) {
+				ctx.read.add(ctx.iter.next())
+			}
+			return ctx.read[distance]
+		} catch (_: NoSuchElementException) {
+			throw ParseError("Attempted to peek out of bounds")
 		}
-		return ctx.read[distance]
 	}
 }

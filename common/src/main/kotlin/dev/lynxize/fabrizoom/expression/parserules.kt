@@ -36,7 +36,7 @@ class ParenGroupParseRule: PrefixParseRule {
 	context(ctx: Parser.ParseContext)
 	override fun parse(parser: Parser, token: Token): AstNode {
 		val exp = parser.parseExpression()
-		parser.consumeExpected(TokenType.RightParen)
+		parser.consumeExpectedToken(TokenType.RightParen)
 		return exp
 	}
 }
@@ -64,11 +64,11 @@ class FunctionCallParseRule: InfixParseRule {
 
 		val arguments = mutableListOf<AstNode>()
 		while (parser.peekToken().type != TokenType.RightParen) {
-			parser.consumeOptional(TokenType.Comma)
+			parser.consumeOptionalToken(TokenType.Comma)
 			arguments += parser.parseExpression(Precedence.lowest)
 		}
-		parser.consumeExpected(TokenType.RightParen)
+		parser.consumeExpectedToken(TokenType.RightParen)
 
-		return Call(left.name, arguments)
+		return FunctionCall(left.name, arguments)
 	}
 }
