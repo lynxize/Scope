@@ -1,70 +1,35 @@
 package dev.lynxize.fabrizoom.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import dev.lynxize.fabrizoom.ZoomLogic;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
+import net.minecraft.client.player.LocalPlayer;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
 
-	@Unique // could capture from locals but it's different on fabric and forge
-	private double fabrizoom$mouseUpdateDelta;
-	@Unique
-	private double fabrizoom$sensitivity;
-
-	@Inject(
-			method = "turnPlayer",
+	@WrapOperation(
+			method = "turnPlayer(D)V",
 			at = @At(
-					value = "HEAD"
+					value = "INVOKE",
+					target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"
 			)
 	)
-	public void beforePlayerTurn(double delta, CallbackInfo ci) {
-		fabrizoom$mouseUpdateDelta = delta;
-		ZoomLogic.update(delta);
-
-		// same way vanilla calculates it
-		fabrizoom$sensitivity = Math.pow(Minecraft.getInstance().options.sensitivity().get() * 0.6 + 0.2, 3) * 8.0;
-	}
-
-	// Since ModifyArgs breaks on Forge >1.17, we have to use two ModifyArg s instead
-	@ModifyArg(
-			method = "turnPlayer",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"
-			),
-			index = 0
-	)
-	private double modifyPlayerTurnX(double x) {
+	private void modifyPlayerTurn(
+			LocalPlayer instance,
+			double x, double y,
+			Operation<Void> original,
+			@Local(name="sens") double sensitivity,
+			@Local(name = "mousea", argsOnly = true) double delta
+	) {
 		if (ZoomLogic.isZooming()) {
-			double a = ZoomLogic.applyMouseXModifier(x, fabrizoom$sensitivity, fabrizoom$mouseUpdateDelta);
-			return a;
-		} else {
-			return x;
+			x = ZoomLogic.applyMouseXModifier(x, sensitivity, delta);
+			y = ZoomLogic.applyMouseYModifier(y, sensitivity, delta);
 		}
-	}
-
-	@ModifyArg(
-			method = "turnPlayer",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"
-			),
-			index = 1
-	)
-	private double modifyPlayerTurnY(double y) {
-		// could capture the local, but it's easier to just invert here
-		var invert = Minecraft.getInstance().options.invertMouseY().get() ? -1 : 1;
-		if (ZoomLogic.isZooming()) {
-			return ZoomLogic.applyMouseYModifier(y, fabrizoom$sensitivity, fabrizoom$mouseUpdateDelta) * invert;
-		} else {
-			return y * invert;
-		}
+		original.call(instance, x, y);
 	}
 }

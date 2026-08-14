@@ -26,11 +26,10 @@ object ZoomLogic {
 	private val cursorXZoomSmoother = SmoothDouble()
 	private val cursorYZoomSmoother = SmoothDouble()
 
-	var currentZoomFovMultiplier = 1.0f
+	var zoomFovMultiplier = 1.0f
 		private set
 
-	private var lastZoomFovMultiplier = 1.0f
-		private set
+	private var previousZoomFovMultiplier = 1.0f
 
 	@JvmStatic
 	fun applyMouseXModifier(
@@ -63,49 +62,33 @@ object ZoomLogic {
 	}
 
 	@JvmStatic
-	fun update(delta: Double) {
+	fun update(delta: Float) {
 		if (!isZooming) {
 			this.cursorXZoomSmoother.reset()
 			this.cursorYZoomSmoother.reset()
 		}
 
-		// calculate zoom fov multiplier
-		lastZoomFovMultiplier = currentZoomFovMultiplier
-
-		val zoomMultiplier = if (isZooming) {
-			1f / zoomDivisor
-		} else {
-			1f
-		}
-
-		// config values were tuned back when transitions were framerate-dependant (oops)
-		// this just to make values from old configs stay sane
-		// todo: should probably just migrate all values at some point or something
-		val adjDelta = delta.toFloat() * 60
-
-		currentZoomFovMultiplier = when (values.transition) {
-			ZoomTransition.NONE -> lastZoomFovMultiplier
-			ZoomTransition.LINEAR -> Mth.approach(
-				currentZoomFovMultiplier,
-				zoomMultiplier,
-				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep) * adjDelta
-			)
-
-			ZoomTransition.SMOOTH -> currentZoomFovMultiplier + (zoomMultiplier - currentZoomFovMultiplier) * values.smoothMultiplier * adjDelta
-		}
-
+		previousZoomFovMultiplier = zoomFovMultiplier
 		previousZoomOverlayAlpha = zoomOverlayAlpha
-		zoomOverlayAlpha = when (values.transition) {
-			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha) * values.smoothMultiplier * adjDelta
-			ZoomTransition.LINEAR -> {
-				val linearStep = (1.0f / zoomDivisor).coerceIn(values.minimumLinearStep, values.maximumLinearStep)
-				Mth.approach(zoomOverlayAlpha, zoomMultiplier, linearStep * adjDelta)
-			}
 
-			ZoomTransition.NONE -> if (isZooming) {
-				1f
-			} else {
-				0f
+		val zoomMultiplier = if (isZooming) 1f / zoomDivisor else 1f
+
+		zoomFovMultiplier = when (values.transition) {
+			ZoomTransition.NONE -> previousZoomFovMultiplier
+			ZoomTransition.LINEAR -> Mth.approach(
+				zoomFovMultiplier,
+				zoomMultiplier,
+				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep) * delta
+			)
+			ZoomTransition.SMOOTH -> zoomFovMultiplier + (zoomMultiplier - zoomFovMultiplier) * values.smoothMultiplier * delta
+		}
+
+		zoomOverlayAlpha = when (values.transition) {
+			ZoomTransition.NONE -> if (isZooming) 1f else 0f
+			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha) * values.smoothMultiplier * delta
+			ZoomTransition.LINEAR -> {
+				val linearStep = (1f / zoomDivisor).coerceIn(values.minimumLinearStep, values.maximumLinearStep)
+				Mth.approach(zoomOverlayAlpha, zoomMultiplier, linearStep * delta)
 			}
 		}
 	}
@@ -122,20 +105,13 @@ object ZoomLogic {
 	@JvmStatic
 	fun calculateZoomFov(vanillaFov: Float, frameDelta: Float): Float =
 		when (values.transition) {
-			ZoomTransition.NONE -> if (isZooming) {
-				vanillaFov / zoomDivisor
-			} else {
-				vanillaFov
-			}
-
-			else -> {
-				if (currentZoomFovMultiplier != 1.0f) vanillaFov * Mth.lerp(
-					frameDelta,
-					lastZoomFovMultiplier,
-					currentZoomFovMultiplier
-				)
-				else vanillaFov
-			}
+			ZoomTransition.NONE -> if (isZooming) vanillaFov / zoomDivisor else vanillaFov
+			else if zoomFovMultiplier != 1.0f -> vanillaFov * Mth.lerp(
+				frameDelta,
+				previousZoomFovMultiplier,
+				zoomFovMultiplier
+			)
+			else -> vanillaFov
 		}
 
 	@JvmStatic
@@ -144,30 +120,24 @@ object ZoomLogic {
 		tickDelta: Float,
 		gui: Overlay
 	) {
-		if (currentZoomFovMultiplier >= 0.99) return
+		if (zoomFovMultiplier >= 0.99) return
 
 		when (values.zoomOverlay) {
-			ZoomOverlay.NONE -> {}
 			ZoomOverlay.VIGNETTE -> {
-				val alpha: Float
-				alpha = if (values.transition != ZoomTransition.NONE) {
-					// smooth and linear transition
+				val alpha = if (values.transition == ZoomTransition.NONE) zoomOverlayAlpha else {
 					1 - Mth.lerp(tickDelta, previousZoomOverlayAlpha, zoomOverlayAlpha)
-				} else {
-					// no transition
-					zoomOverlayAlpha
 				}
 				gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, alpha)
 			}
 
-			ZoomOverlay.SPYGLASS -> {
-				if (isZooming) {
-					var scale = 1f / zoomDivisor / currentZoomFovMultiplier
-					scale += 0.125f // this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
-					scale = Mth.clamp(scale, 0.5f, 1.125f)
-					gui.invokeExtractSpyglassOverlay(context, scale)
-				}
+			ZoomOverlay.SPYGLASS if isZooming -> {
+				var scale = 1f / zoomDivisor / zoomFovMultiplier
+				scale += 0.125f // this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
+				scale = Mth.clamp(scale, 0.5f, 1.125f)
+				gui.invokeExtractSpyglassOverlay(context, scale)
 			}
+
+			else -> {}
 		}
 	}
 }

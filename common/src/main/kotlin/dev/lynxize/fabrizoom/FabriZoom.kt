@@ -9,28 +9,28 @@ import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
 object FabriZoom {
+	lateinit var platform: Platform
+	val logger: Logger = LoggerFactory.getLogger("fabrizoom")
 	val ZOOM_OVERLAY = identifier("textures/zoom_overlay.png")
+
+	var shouldOpenConfigScreen = false
 
 	fun identifier(path: String) = Identifier.fromNamespaceAndPath("fabrizoom", path)
 
-	lateinit var platform: Platform
-
-	var shouldOpenConfigScreen = false
 
 	fun init(platform: Platform) {
 		logger.info("FabriZoom on ${platform.platformName}!")
 		this.platform = platform
-		ConfigHandler.loadConfig()
-		platform.registerKeybinds()
-		platform.registerTick(::onTick)
-		platform.registerCommand()
 
+		ConfigHandler.loadConfig()
+		platform.init()
+		platform.setTickCallback(::onClientTick)
+		platform.setFrameCallback(ZoomLogic::update)
 	}
 
-	/** Logger for this mod, prefixes logs with the mod name */
-	val logger: Logger = LoggerFactory.getLogger("fabrizoom")
+	private fun onClientTick() {
+		val client = Minecraft.getInstance()
 
-	private fun onTick(client: Minecraft) {
 		if (shouldOpenConfigScreen) {
 			// exists because opening a screen in the context of a command is pain
 			client.setScreenAndShow(createConfigScreen(null))
@@ -40,8 +40,8 @@ object FabriZoom {
 		if (ZoomLogic.isZooming) {
 			if (Keybinds.decreaseZoom.isDown) ZoomLogic.stepZoomDivisor(false)
 			if (Keybinds.increaseZoom.isDown) ZoomLogic.stepZoomDivisor(true)
-			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown) ZoomLogic.zoomDivisor =
-				ConfigHandler.values.zoomDivisor
+			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
+				ZoomLogic.zoomDivisor = ConfigHandler.values.zoomDivisor
 		}
 
 		if (ConfigHandler.values.zoomSound) {
