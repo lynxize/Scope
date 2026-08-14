@@ -1,50 +1,51 @@
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar.Companion.shadowJar
-import net.fabricmc.loom.api.LoomGradleExtensionAPI
 
 plugins {
+	kotlin("jvm")
+	java
+
 	id("architectury-plugin")
 	id("dev.architectury.loom-no-remap") apply false
 	id("com.gradleup.shadow") apply false
-	kotlin("jvm")
-	kotlin("plugin.serialization")
-	java
+	kotlin("plugin.serialization") apply false
 }
 
-architectury {
-	minecraft = property("minecraft_version") as String
+val javaVersion = property("java_version").toString().toInt()
+kotlin.jvmToolchain(javaVersion)
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
+architectury.minecraft = property("minecraft_version") as String
+
+tasks.build {
+	dependsOn(project(":neoforge").tasks.shadowJar)
+	dependsOn(project(":fabric").tasks.shadowJar)
 }
 
 subprojects {
 	apply(plugin = "dev.architectury.loom-no-remap")
+	apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
 
 	dependencies {
 		"minecraft"("net.minecraft:minecraft:${property("minecraft_version")}")
 	}
-}
-
-kotlin {
-	jvmToolchain(25)
-}
-
-java {
-	toolchain.languageVersion.set(JavaLanguageVersion.of(25))
-}
-
-
-allprojects {
-	apply(plugin = "java")
-	apply(plugin = "kotlin")
-	apply(plugin = "org.jetbrains.kotlin.plugin.serialization")
-	apply(plugin = "architectury-plugin")
-	apply(plugin = "com.gradleup.shadow")
 
 	base {
 		archivesName.set(property("archives_base_name") as String)
 	}
 
+	tasks.withType<Jar> {
+		from("LICENSE")
+		archiveClassifier.set("dev")
+	}
+}
+
+allprojects {
+	apply(plugin = "java")
+	apply(plugin = "kotlin")
+	apply(plugin = "architectury-plugin")
+	apply(plugin = "com.gradleup.shadow")
+
 	version = property("mod_version") as String
 	group = property("maven_group") as String
-
 
 	repositories {
 		maven(uri("https://maven.terraformersmc.com/"))
@@ -52,19 +53,6 @@ allprojects {
 		maven(uri("https://maven.isxander.dev/releases"))
 		maven(uri("https://maven.architectury.dev/"))
 
-		maven(uri("https://maven.isxander.dev/snapshots")) // todo: yacl 3.4
-
-		// duct tape for yacl 3.1.1 wanting to use a snapshot version of twelvemonkeys imageio
-		// todo: remove
-		maven(uri("https://oss.sonatype.org/content/repositories/snapshots"))
-
 		mavenCentral()
-		// mavenLocal() // currently using a 1.20.5 version of yacl for neoforge, which doesn't officially exist
-	}
-
-	tasks {
-		jar {
-			from("LICENSE")
-		}
 	}
 }

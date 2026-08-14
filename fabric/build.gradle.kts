@@ -3,48 +3,37 @@ architectury {
 	fabric()
 }
 
-loom {
-	accessWidenerPath.set(project(":common").loom.accessWidenerPath)
-}
+val common = configurations.create("common")
+val shadowCommon = configurations.create("shadowCommon")
+val developmentFabric = configurations.getByName("developmentFabric")
 
-val common by configurations.registering
-val shadowCommon by configurations.registering
 configurations {
-	configurations.compileClasspath.get().extendsFrom(common.get())
-	configurations.runtimeClasspath.get().extendsFrom(common.get())
-	configurations["developmentFabric"].extendsFrom(common.get())
+	compileClasspath.get().extendsFrom(common)
+	runtimeClasspath.get().extendsFrom(common)
+	developmentFabric.extendsFrom(common)
 }
-
 
 dependencies {
 	implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
-	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
-	implementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
-	implementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
 
 	common(project(":common")) { isTransitive = false }
 	shadowCommon(project(":common", configuration = "transformProductionFabric")) { isTransitive = false }
 
+	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
 	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
+	implementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
+	implementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
 }
 
 tasks {
 	processResources {
-		inputs.property("version", project.version)
-
 		filesMatching("fabric.mod.json") {
 			expand("version" to project.version)
 		}
 	}
 
 	shadowJar {
-		exclude("architectury.common.json")
-		configurations = listOf(shadowCommon.get())
-		from(rootProject.file("LICENSE"))
+		configurations = listOf(shadowCommon)
 		archiveClassifier.set("fabric")
-	}
-
-	jar {
-		archiveClassifier.set("dev")
 	}
 }

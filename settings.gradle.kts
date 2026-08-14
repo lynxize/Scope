@@ -7,18 +7,12 @@ pluginManagement {
 		gradlePluginPortal()
 	}
 
-	@Suppress("LocalVariableName")
 	plugins {
-		val kotlin_version: String by settings
-		val architectury_gradle_plugin_version: String by settings
-		val architectury_loom_version: String by settings
-		val shadow_version: String by settings
-
-		kotlin("jvm") version kotlin_version
-		kotlin("plugin.serialization") version kotlin_version
-		id("architectury-plugin") version architectury_gradle_plugin_version
-		id("dev.architectury.loom-no-remap") version architectury_loom_version
-		id("com.gradleup.shadow") version shadow_version
+		kotlin("jvm") version providers.gradleProperty("kotlin_version").get()
+		kotlin("plugin.serialization") version providers.gradleProperty("kotlin_version").get()
+		id("architectury-plugin") version providers.gradleProperty("architectury_gradle_plugin_version").get()
+		id("dev.architectury.loom-no-remap") version providers.gradleProperty("architectury_loom_version").get()
+		id("com.gradleup.shadow") version providers.gradleProperty("shadow_version").get()
 	}
 }
 
