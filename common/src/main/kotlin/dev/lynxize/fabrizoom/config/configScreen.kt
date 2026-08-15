@@ -9,11 +9,12 @@ import dev.isxander.yacl3.api.OptionGroup
 import dev.isxander.yacl3.api.YetAnotherConfigLib
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder
 import dev.isxander.yacl3.gui.YACLScreen
-import dev.isxander.yacl3.gui.controllers.BooleanController
 import dev.isxander.yacl3.gui.controllers.TickBoxController
-import dev.isxander.yacl3.gui.controllers.slider.DoubleSliderController
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController
-import dev.isxander.yacl3.gui.controllers.slider.IntegerSliderController
+import dev.lynxize.fabrizoom.Presets
+import dev.lynxize.fabrizoom.ZoomMouseMode
+import dev.lynxize.fabrizoom.ZoomOverlay
+import dev.lynxize.fabrizoom.ZoomTransition
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 
@@ -210,7 +211,7 @@ private fun presetOptions() = OptionGroup.createBuilder()
 private fun mouseOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.fabrizoom.mouse.normal.title"))
 	.option(
-		Option.createBuilder<Int>()
+		Option.createBuilder<Float>()
 			.name(Component.translatable("config.fabrizoom.mouse.sensitivity"))
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.sensitivity.tooltip")))
 			.binding(
@@ -221,11 +222,11 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				IntegerSliderController(
+				FloatSliderController(
 					option,
-					1,
-					100,
-					1
+					1f,
+					100f,
+					1f
 				)
 			}
 			.build()
@@ -236,38 +237,40 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 private fun cinematicOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.fabrizoom.mouse.cinematic.title"))
 	.option(
-		Option.createBuilder<Boolean>()
-			.name(Component.translatable("config.fabrizoom.mouse.cinematic"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.cinematic.tooltip")))
+		Option.createBuilder<ZoomMouseMode>()
+			.name(Component.translatable("config.fabrizoom.mousemode"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.cinematicCameraEnabled,
-					{ ConfigHandler.values.cinematicCameraEnabled },
-					{ value -> ConfigHandler.values.cinematicCameraEnabled = value }
+					Presets.DEFAULT.values!!.mouseMode,
+					{ ConfigHandler.values.mouseMode },
+					{ value -> ConfigHandler.values.mouseMode = value }
 				)
 			)
-			.customController { option ->
-				BooleanController(option)
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(ZoomMouseMode::class.java)
+					.formatValue { e: ZoomMouseMode -> Component.translatable(e.translationKey) }
 			}
 			.build()
 	)
 	.option(
-		Option.createBuilder<Double>()
+		Option.createBuilder<Float>()
 			.name(Component.translatable("config.fabrizoom.mouse.cinematicmultiplier"))
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.cinematicmultiplier.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.cinematicCameraMultiplier,
-					{ ConfigHandler.values.cinematicCameraMultiplier },
-					{ value -> ConfigHandler.values.cinematicCameraMultiplier = value }
+					Presets.DEFAULT.values.cinematicMouseMultiplier,
+					{ ConfigHandler.values.cinematicMouseMultiplier },
+					{ value -> ConfigHandler.values.cinematicMouseMultiplier = value }
 				)
 			)
 			.customController { option ->
-				DoubleSliderController(
+				FloatSliderController(
 					option,
-					0.1,
-					10.0,
-					0.05
+					0.1f,
+					10.0f,
+					0.05f
 				)
 			}
 			.build()

@@ -2,12 +2,12 @@ package dev.lynxize.fabrizoom
 
 import dev.lynxize.fabrizoom.FabriZoom.ZOOM_OVERLAY
 import dev.lynxize.fabrizoom.config.ConfigHandler.values
-import dev.lynxize.fabrizoom.config.ZoomOverlay
-import dev.lynxize.fabrizoom.config.ZoomTransition
 import dev.lynxize.fabrizoom.expression.Expressions
+import dev.lynxize.fabrizoom.expression.Runner
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.util.Mth
 import net.minecraft.util.SmoothDouble
+import org.joml.Vector2d
 
 object ZoomLogic {
 	@JvmStatic
@@ -15,47 +15,17 @@ object ZoomLogic {
 
 	var targetZoomDivisor = values.targetZoomDivisor
 
-	private val cursorXZoomSmoother = SmoothDouble()
-	private val cursorYZoomSmoother = SmoothDouble()
-
 	private var zoomFovMultiplier = 1.0f
-	private var overlayAlpha: Float = 0f
+	private var overlayAlpha = 0f
 
-	@JvmStatic
-	fun applyMouseXModifier(
-		vanillaCursorDeltaX: Double,
-		cursorSensitivity: Double,
-		mouseUpdateTimeDelta: Double,
-	): Double {
-		return if (values.cinematicCameraEnabled) {
-			val smoother: Double = mouseUpdateTimeDelta * values.cinematicCameraMultiplier * cursorSensitivity
-			this.cursorXZoomSmoother.getNewDeltaValue(vanillaCursorDeltaX, smoother)
-		} else {
-			this.cursorXZoomSmoother.reset()
-			vanillaCursorDeltaX * mouseUpdateTimeDelta * cursorSensitivity * values.mouseSensitivity
-		}
-	}
-
-	@JvmStatic
-	fun applyMouseYModifier(
-		vanillaCursorDeltaY: Double,
-		cursorSensitivity: Double,
-		mouseUpdateTimeDelta: Double,
-	): Double {
-		return if (values.cinematicCameraEnabled) {
-			val smoother: Double = mouseUpdateTimeDelta * values.cinematicCameraMultiplier * cursorSensitivity
-			this.cursorYZoomSmoother.getNewDeltaValue(vanillaCursorDeltaY, smoother)
-		} else {
-			this.cursorYZoomSmoother.reset()
-			vanillaCursorDeltaY * mouseUpdateTimeDelta * cursorSensitivity * values.mouseSensitivity
-		}
-	}
+	private var mouseSmootherX = SmoothDouble()
+	private var mouseSmootherY = SmoothDouble()
 
 	@JvmStatic
 	fun update(delta: Float) {
 		if (!isZooming) {
-			this.cursorXZoomSmoother.reset()
-			this.cursorYZoomSmoother.reset()
+			this.mouseSmootherX.reset()
+			this.mouseSmootherY.reset()
 		}
 
 		val previousZoomFovMultiplier = zoomFovMultiplier
@@ -78,7 +48,7 @@ object ZoomLogic {
 			ZoomTransition.NONE -> "target"
 			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
 			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
-			ZoomTransition.CUSTOM -> values.zoomMultiplierExpression
+			ZoomTransition.CUSTOM -> values.customZoomMultiplierExpression
 		}
 
 		zoomFovMultiplier = Expressions.evaluate(
@@ -95,14 +65,78 @@ object ZoomLogic {
 			ZoomTransition.NONE -> "target"
 			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
 			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
-			ZoomTransition.CUSTOM -> values.overlayAlphaExpression
+			ZoomTransition.CUSTOM -> values.customOverlayAlphaExpression
 		}
 
 		overlayAlpha = Expressions.evaluate(overlayAlphaExpression, constants) ?: previousOverlayAlpha
 	}
 
 	@JvmStatic
+	fun applyMouseModifier(
+		vanillaDeltaX: Double,
+		vanillaDeltaY: Double,
+		cursorSensitivity: Double,
+		mouseUpdateTimeDelta: Double,
+	): Vector2d {
+
+		val constants = mutableMapOf(
+			"mouse_delta" to vanillaDeltaX.toFloat(),
+			"time_delta" to mouseUpdateTimeDelta.toFloat(),
+			"vanilla_sensitivity" to cursorSensitivity.toFloat(),
+			"sensitivity" to values.mouseSensitivity,
+			"cinematic_multiplier" to values.cinematicMouseMultiplier,
+		)
+
+		// the smoothers are a bit annoying because they have state and aren't really possible
+		// to emulate through plain expressions, so we just expose it as a function
+		val functions = mutableMapOf(
+			"smooth" to Runner.Function(
+				name = "smooth",
+				argCount = 2
+			) { args ->
+				mouseSmootherX.getNewDeltaValue(
+					args[0].toDouble(),
+					args[1].toDouble()
+				).toFloat()
+			}
+		)
+
+		val expression = when(values.mouseMode) {
+			ZoomMouseMode.SENSITIVITY -> "mouse_delta*time_delta*vanilla_sensitivity*sensitivity"
+			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta,time_delta*cinematic_multiplier*sensitivity*vanilla_sensitivity)"
+			ZoomMouseMode.CUSTOM -> values.customZoomMultiplierExpression
+		}
+
+		val deltaX = Expressions.evaluate(
+			expression,
+			constants,
+			functions
+		)?.toDouble() ?: vanillaDeltaX
+
+		// swap out x for y
+		constants["mouse_delta"] = vanillaDeltaY.toFloat()
+		functions["smooth"] = Runner.Function(
+			name = "smooth",
+			argCount = 2
+		) { args ->
+			mouseSmootherY.getNewDeltaValue(
+				args[0].toDouble(),
+				args[1].toDouble()
+			).toFloat()
+		}
+		val deltaY = Expressions.evaluate(
+			expression,
+			constants,
+			functions
+		)?.toDouble() ?: vanillaDeltaY
+
+		return Vector2d(deltaX, deltaY)
+	}
+
+	@JvmStatic
 	fun stepZoomDivisor(increase: Boolean) {
+		if (!isZooming) return
+
 		val changedZoomDivisor =
 			if (increase) targetZoomDivisor + values.scrollStep
 			else targetZoomDivisor - values.scrollStep
@@ -111,9 +145,10 @@ object ZoomLogic {
 	}
 
 	@JvmStatic
-	fun calculateZoomFov(vanillaFov: Float): Float =
-		if (zoomFovMultiplier >= 0.99f) vanillaFov
+	fun calculateZoomFov(vanillaFov: Float): Float {
+		return if (zoomFovMultiplier >= 0.99f) vanillaFov
 		else vanillaFov * zoomFovMultiplier
+	}
 
 	@JvmStatic
 	fun renderZoomOverlay(

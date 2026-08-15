@@ -1,4 +1,4 @@
-package dev.lynxize.fabrizoom.config
+package dev.lynxize.fabrizoom
 
 enum class ZoomOverlay(
 	val translationKey: String

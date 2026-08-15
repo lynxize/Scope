@@ -1,4 +1,4 @@
-package dev.lynxize.fabrizoom.config
+package dev.lynxize.fabrizoom
 
 enum class ZoomTransition(
 	val translationKey: String

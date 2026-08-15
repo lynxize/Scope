@@ -1,5 +1,8 @@
 package dev.lynxize.fabrizoom.config
 
+import dev.lynxize.fabrizoom.ZoomMouseMode
+import dev.lynxize.fabrizoom.ZoomOverlay
+import dev.lynxize.fabrizoom.ZoomTransition
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
@@ -7,21 +10,27 @@ typealias ConfigurableValues = ConfigurableValuesV4
 
 @Serializable
 data class ConfigurableValuesV4(
-	var mouseSensitivity: Int = 30,
-	var cinematicCameraEnabled: Boolean = false,
-	var cinematicCameraMultiplier: Double = 4.0,
 	var targetZoomDivisor: Float = 4f,
 	var minimumZoomDivisor: Float = 3f,
 	var maximumZoomDivisor: Float = 20f,
+
 	var playSoundOnZoom: Boolean = true,
+	var scrollToZoom: Boolean = true,
+	var scrollStep: Float = 1f,
+
 	var linearStep: Float = 0.2f,
 	var smoothMultiplier: Float = 0.4f,
-	var scrollStep: Float = 1f,
-	var scrollToZoom: Boolean = true,
+	var mouseSensitivity: Float = 30f,
+	var cinematicMouseMultiplier: Float = 4f,
+
+	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.LINEAR,
-	var zoomMultiplierExpression: String = "current+(target-current)*smoothMultiplier*delta",
-	var overlayAlphaExpression: String = "if(zooming,1,0)"
+
+	var customZoomMultiplierExpression: String = "current+(target-current)*smooth_multiplier*delta",
+	var customOverlayAlphaExpression: String = "if(zooming,1,0)",
+	var customMouseModeExpression: String = "" // TODO
+
 ) : ConfigVersion {
 	@EncodeDefault
 	override val CONFIG_VERSION: Int = 4
@@ -49,9 +58,8 @@ data class ConfigurableValuesV3(
 	override val CONFIG_VERSION: Int = 3
 
 	override fun migrateForward() = ConfigurableValuesV4(
-		mouseSensitivity = mouseSensitivity,
-		cinematicCameraEnabled = cinematicCameraEnabled,
-		cinematicCameraMultiplier = cinematicCameraMultiplier,
+		mouseSensitivity = mouseSensitivity.toFloat(),
+		cinematicMouseMultiplier = cinematicCameraMultiplier.toFloat(),
 		targetZoomDivisor = zoomDivisor,
 		minimumZoomDivisor = minimumZoomDivisor,
 		maximumZoomDivisor = maximumZoomDivisor,
@@ -60,7 +68,8 @@ data class ConfigurableValuesV3(
 		scrollStep = scrollStep,
 		scrollToZoom = zoomScroll,
 		overlay = zoomOverlay,
-		transition = transition
+		transition = transition,
+		mouseMode = if (cinematicCameraEnabled) ZoomMouseMode.CINEMATIC else ZoomMouseMode.SENSITIVITY,
 	)
 
 }

@@ -6,13 +6,15 @@ import com.llamalad7.mixinextras.sugar.Local;
 import dev.lynxize.fabrizoom.ZoomLogic;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.player.LocalPlayer;
+import org.joml.Vector2d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
 
-	@WrapOperation(
+	@SuppressWarnings("NameDoesntMatchTargetClass")
+    @WrapOperation(
 			method = "turnPlayer(D)V",
 			at = @At(
 					value = "INVOKE",
@@ -27,8 +29,10 @@ public class MouseHandlerMixin {
 			@Local(name = "mousea", argsOnly = true) double delta
 	) {
 		if (ZoomLogic.isZooming()) {
-			x = ZoomLogic.applyMouseXModifier(x, sensitivity, delta);
-			y = ZoomLogic.applyMouseYModifier(y, sensitivity, delta);
+			Vector2d result = ZoomLogic.applyMouseModifier(x, y, sensitivity, delta);
+
+			x = result.x;
+			y = result.y;
 		}
 		original.call(instance, x, y);
 	}

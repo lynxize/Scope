@@ -40,6 +40,8 @@ object FabriZoom {
 			shouldOpenConfigScreen = false
 		}
 
+		// todo: might want to check this more often than per tick
+		// (though stepping would need to account for frame time)
 		if (ZoomLogic.isZooming) {
 			if (Keybinds.decreaseZoom.isDown) ZoomLogic.stepZoomDivisor(false)
 			if (Keybinds.increaseZoom.isDown) ZoomLogic.stepZoomDivisor(true)
@@ -48,12 +50,11 @@ object FabriZoom {
 		}
 
 		if (ConfigHandler.values.playSoundOnZoom) {
-			if (!ZoomLogic.isZooming && Keybinds.zoom.isDown) client.player?.playSound(
-				SoundEvents.SPYGLASS_USE, 1f, 1f
-			)
-			if (ZoomLogic.isZooming && !Keybinds.zoom.isDown) client.player?.playSound(
-				SoundEvents.SPYGLASS_STOP_USING, 1f, 1f
-			)
+			if (!ZoomLogic.isZooming && Keybinds.zoom.isDown)
+				client.player?.playSound(SoundEvents.SPYGLASS_USE, 1f, 1f)
+
+			if (ZoomLogic.isZooming && !Keybinds.zoom.isDown)
+				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
 		}
 
 		ZoomLogic.isZooming = Keybinds.zoom.isDown

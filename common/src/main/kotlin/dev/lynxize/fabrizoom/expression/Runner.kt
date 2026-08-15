@@ -9,6 +9,7 @@ import kotlin.math.log
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import kotlin.math.sign
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tan
@@ -64,6 +65,10 @@ object Runner {
 			name = "abs",
 			argCount = 1
 		) { args -> abs(args[0]) },
+		Function(
+			name = "sign",
+			argCount = 1
+		) { args -> sign(args[0]) },
 		Function(
 			name = "sin",
 			argCount = 1

@@ -4,12 +4,14 @@ import dev.lynxize.fabrizoom.FabriZoom
 import dev.lynxize.fabrizoom.FabriZoom.logger
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNamingStrategy
 import kotlinx.serialization.json.encodeToStream
 import java.nio.file.StandardOpenOption
 import kotlin.io.path.outputStream
 import kotlin.io.path.readText
 
 
+@OptIn(ExperimentalSerializationApi::class)
 object ConfigHandler {
 	@JvmStatic
 	var values: ConfigurableValues = ConfigurableValues()
@@ -18,13 +20,13 @@ object ConfigHandler {
 		allowComments = true
 		allowTrailingComma = true
 		prettyPrint = true
+		namingStrategy = JsonNamingStrategy.SnakeCase
 	}
 
 	private fun applyDefaultConfig() {
 		values = ConfigurableValues()
 	}
 
-	@OptIn(ExperimentalSerializationApi::class)
 	fun saveConfig() {
 		try {
 			json.encodeToStream(

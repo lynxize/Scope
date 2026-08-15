@@ -1,4 +1,6 @@
-package dev.lynxize.fabrizoom.config
+package dev.lynxize.fabrizoom
+
+import dev.lynxize.fabrizoom.config.ConfigurableValues
 
 enum class Presets(
 	val translationKey: String,
@@ -7,73 +9,55 @@ enum class Presets(
 	DEFAULT(
 		"presets.fabrizoom.default",
 		ConfigurableValues(
-			30,
-			false,
-			4.0,
 			4f,
-			3f,
+			2f,
 			20f,
+			false,
 			true,
 			0.2f,
-			0.4f,
+			0.2f,
+			3f,
+			30f,
 			1f,
-			true,
+			ZoomMouseMode.SENSITIVITY,
 			ZoomOverlay.NONE,
-			ZoomTransition.LINEAR
+			ZoomTransition.LINEAR,
 		)
 	),
 	CINEMATIC(
 		"presets.fabrizoom.cinematic",
 		ConfigurableValues(
-			30,
-			true,
-			4.0,
 			4f,
-			3f,
+			2f,
 			20f,
+			false,
 			true,
 			0.2f,
-			0.4f,
+			0.2f,
+			3f,
+			30f,
 			1f,
-			false,
+			ZoomMouseMode.CINEMATIC,
 			ZoomOverlay.VIGNETTE,
-			ZoomTransition.SMOOTH
+			ZoomTransition.SMOOTH,
 		)
 	),
 	QUICK_TOGGLE(
 		"presets.fabrizoom.quicktoggle",
 		ConfigurableValues(
-			30,
-			false,
-			4.0,
 			4f,
-			3f,
+			2f,
 			20f,
 			false,
+			true,
 			0.2f,
-			0.4f,
-			1f,
-			true,
-			ZoomOverlay.NONE,
-			ZoomTransition.NONE
-		)
-	),
-	OPTIFINE(
-		"presets.fabrizoom.optifine",
-		ConfigurableValues(
-			30,
-			true,
-			1.5,
-			5f,
+			0.2f,
 			3f,
-			20f,
-			false,
-			0.2f,
-			0.4f,
+			30f,
 			1f,
-			false,
+			ZoomMouseMode.SENSITIVITY,
 			ZoomOverlay.NONE,
-			ZoomTransition.NONE
+			ZoomTransition.NONE,
 		)
 	),
 	CUSTOM(
@@ -84,7 +68,7 @@ enum class Presets(
 	fun next(): Presets { // used for toggle button in gui
 		return try {
 			entries[this.ordinal + 1]
-		} catch (e: IndexOutOfBoundsException) {
+		} catch (_: IndexOutOfBoundsException) {
 			entries.first()
 		}
 	}
