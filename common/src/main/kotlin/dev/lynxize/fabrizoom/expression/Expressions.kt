@@ -14,6 +14,33 @@ object Expressions {
 		}
 	}
 
+	// another silly "optimization" of sorts, avoids copying a lot of maps around when
+	// custom functions/constants are needed. (rough benchmark shows this is worth having)
+	// though there are definitely cleaner ways to work around this lol
+	private class TwoMapsInATrenchcoat<K, V>(
+		val base: Map<K, V>,
+		var additional: Map<K, V>
+	): Map<K, V> {
+		override fun containsKey(key: K) = base.containsKey(key) || additional.containsKey(key)
+		override fun containsValue(value: V) = base.containsValue(value) || additional.containsValue(value)
+		override fun get(key: K): V? = additional[key] ?: base[key]
+		override fun isEmpty() = base.isEmpty() && additional.isEmpty()
+		override val size: Int get() = base.size + additional.size
+		override val entries: Set<Map.Entry<K, V>> get() = base.entries + additional.entries
+		override val keys: Set<K> get() = base.keys + additional.keys
+		override val values: Collection<V> get() = base.values + additional.values
+	}
+
+	private var functions = TwoMapsInATrenchcoat(
+		Runner.defaultFunctions,
+		emptyMap(),
+	)
+
+	private var constants = TwoMapsInATrenchcoat(
+		Runner.defaultConstants,
+		emptyMap(),
+	)
+
 	private fun getOrParse(src: String): AstNode? {
 		if (cache.containsKey(src)) {
 			// removing and readding makes this the linkedhashmap's newest entry
@@ -36,18 +63,20 @@ object Expressions {
 	fun evaluate(
 		src: String,
 		extraConstants: Map<String, Float> = emptyMap(),
+		extraFunctions: Map<String, Runner.Function> = emptyMap(),
 	): Float? {
 		val ast = getOrParse(src) ?: return null
 
 		return try {
-			// not a fan of constantly copying this map, but eh, it's small
-			val constants = Runner.defaultConstants.toMutableMap()
-			constants.putAll(extraConstants)
-
-			Runner.evaluate(ast, constants)
+			constants.additional = extraConstants
+			functions.additional = extraFunctions
+			Runner.evaluate(ast, constants, functions)
 		} catch (e: ExpressionError) {
 			logger.warn("Error evaluating $src: $e")
 			null
+		} finally {
+			constants.additional = mapOf()
+			functions.additional = mapOf()
 		}
 	}
 
