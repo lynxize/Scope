@@ -26,6 +26,6 @@ public abstract class HudMixin implements Overlay {
 			method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 	)
 	public void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-		ZoomLogic.renderZoomOverlay(graphics, deltaTracker.getGameTimeDeltaTicks(), this);
+		ZoomLogic.renderZoomOverlay(graphics, this);
 	}
 }

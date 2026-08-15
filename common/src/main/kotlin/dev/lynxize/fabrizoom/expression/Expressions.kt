@@ -1,5 +1,7 @@
 package dev.lynxize.fabrizoom.expression
 
+import dev.lynxize.fabrizoom.FabriZoom.logger
+
 // wrapper around the rest (Tokenizer/Parser/Runner) to make it nicer to use
 object Expressions {
 
@@ -25,7 +27,8 @@ object Expressions {
 			val ast = Parser.parse(tokens)
 			cache[src] = ast
 			ast
-		} catch (_: ExpressionError) {
+		} catch (e: ExpressionError) {
+			logger.warn("Error parsing $src: $e")
 			null
 		}
 	}
@@ -42,7 +45,8 @@ object Expressions {
 			constants.putAll(extraConstants)
 
 			Runner.evaluate(ast, constants)
-		} catch (_: ExpressionError) {
+		} catch (e: ExpressionError) {
+			logger.warn("Error evaluating $src: $e")
 			null
 		}
 	}

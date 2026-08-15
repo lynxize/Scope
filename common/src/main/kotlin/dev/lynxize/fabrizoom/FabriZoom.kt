@@ -44,10 +44,10 @@ object FabriZoom {
 			if (Keybinds.decreaseZoom.isDown) ZoomLogic.stepZoomDivisor(false)
 			if (Keybinds.increaseZoom.isDown) ZoomLogic.stepZoomDivisor(true)
 			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
-				ZoomLogic.zoomDivisor = ConfigHandler.values.zoomDivisor
+				ZoomLogic.targetZoomDivisor = ConfigHandler.values.targetZoomDivisor
 		}
 
-		if (ConfigHandler.values.zoomSound) {
+		if (ConfigHandler.values.playSoundOnZoom) {
 			if (!ZoomLogic.isZooming && Keybinds.zoom.isDown) client.player?.playSound(
 				SoundEvents.SPYGLASS_USE, 1f, 1f
 			)

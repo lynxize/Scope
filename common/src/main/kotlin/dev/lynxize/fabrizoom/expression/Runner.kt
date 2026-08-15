@@ -1,5 +1,6 @@
 package dev.lynxize.fabrizoom.expression
 
+import net.minecraft.util.Mth.approach
 import net.minecraft.util.Mth.lerp
 import java.lang.Math.clamp
 import kotlin.math.abs
@@ -56,6 +57,10 @@ object Runner {
 			argCount = 3
 		) { args -> lerp(args[0], args[1], args[2]) },
 		Function(
+			name = "approach",
+			argCount = 3
+		) { args -> approach(args[0], args[1], args[2]) },
+		Function(
 			name = "abs",
 			argCount = 1
 		) { args -> abs(args[0]) },
@@ -71,6 +76,10 @@ object Runner {
 			name = "tan",
 			argCount = 1
 		) { args -> tan(args[0]) },
+		Function(
+			name = "if",
+			argCount = 3,
+		) { args -> if (args[0] > 0) args[1] else args[2] }
 	).associateBy { it.name }
 
 	private class EvaluationContext(

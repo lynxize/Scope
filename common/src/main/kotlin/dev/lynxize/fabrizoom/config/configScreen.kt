@@ -60,9 +60,9 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.zoomdivisor.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.zoomDivisor,
-					{ ConfigHandler.values.zoomDivisor },
-					{ value -> ConfigHandler.values.zoomDivisor = value }
+					Presets.DEFAULT.values!!.targetZoomDivisor,
+					{ ConfigHandler.values.targetZoomDivisor },
+					{ value -> ConfigHandler.values.targetZoomDivisor = value }
 				)
 			)
 			.customController { option ->
@@ -128,9 +128,9 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.overlay.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.zoomOverlay,
-					{ ConfigHandler.values.zoomOverlay },
-					{ value -> ConfigHandler.values.zoomOverlay = value }
+					Presets.DEFAULT.values!!.overlay,
+					{ ConfigHandler.values.overlay },
+					{ value -> ConfigHandler.values.overlay = value }
 				)
 			)
 			.controller { option ->
@@ -146,9 +146,9 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.scrolling.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.zoomScroll,
-					{ ConfigHandler.values.zoomScroll },
-					{ value -> ConfigHandler.values.zoomScroll = value }
+					Presets.DEFAULT.values.scrollToZoom,
+					{ ConfigHandler.values.scrollToZoom },
+					{ value -> ConfigHandler.values.scrollToZoom = value }
 				)
 			)
 			.customController { option ->
@@ -162,9 +162,9 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.zoomsound.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.zoomSound,
-					{ ConfigHandler.values.zoomSound },
-					{ value -> ConfigHandler.values.zoomSound = value }
+					Presets.DEFAULT.values.playSoundOnZoom,
+					{ ConfigHandler.values.playSoundOnZoom },
+					{ value -> ConfigHandler.values.playSoundOnZoom = value }
 				)
 			)
 			.customController { option ->
@@ -297,47 +297,23 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.linearstep.min"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.min.tooltip")))
+			.name(Component.translatable("config.fabrizoom.linearstep"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.tooltip")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.minimumLinearStep,
-					{ ConfigHandler.values.minimumLinearStep },
+					Presets.DEFAULT.values.linearStep,
+					{ ConfigHandler.values.linearStep },
 					{ value ->
-						ConfigHandler.values.minimumLinearStep =
-							value.coerceIn(0f, ConfigHandler.values.maximumLinearStep)
+						ConfigHandler.values.linearStep =
+							value.coerceIn(0f, ConfigHandler.values.linearStep)
 					}
 				)
 			)
 			.customController { option ->
 				FloatSliderController(
 					option,
-					0.01f,
-					1f,
-					0.01f
-				)
-			}
-			.build()
-	)
-	.option(
-		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.linearstep.max"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.max.tooltip")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values.maximumLinearStep,
-					{ ConfigHandler.values.maximumLinearStep },
-					{ value ->
-						ConfigHandler.values.maximumLinearStep =
-							value.coerceIn(ConfigHandler.values.minimumLinearStep, 1f)
-					}
-				)
-			)
-			.customController { option ->
-				FloatSliderController(
-					option,
-					0.01f,
-					1f,
+					0.05f,
+					5f,
 					0.01f
 				)
 			}

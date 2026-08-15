@@ -13,6 +13,6 @@ public class CameraMixin {
             method = "calculateFov(F)F"
     )
     private float getZoomFov(float vanillaFov, float partialTicks) {
-        return ZoomLogic.calculateZoomFov(vanillaFov, partialTicks);
+        return ZoomLogic.calculateZoomFov(vanillaFov);
     }
 }

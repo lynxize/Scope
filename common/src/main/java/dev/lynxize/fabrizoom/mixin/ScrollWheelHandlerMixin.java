@@ -26,7 +26,7 @@ public class ScrollWheelHandlerMixin {
 			cancellable = true
 	)
 	private void onMouseScroll(CallbackInfoReturnable<Vector2i> ci) {
-		if (this.accumulatedScrollY == 0.0 || !ZoomLogic.isZooming() || !ConfigHandler.getValues().getZoomScroll())
+		if (this.accumulatedScrollY == 0.0 || !ZoomLogic.isZooming() || !ConfigHandler.getValues().getScrollToZoom())
 			return;
 
 		ZoomLogic.stepZoomDivisor(this.accumulatedScrollY > 0.0);

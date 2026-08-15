@@ -4,32 +4,22 @@ import dev.lynxize.fabrizoom.FabriZoom.ZOOM_OVERLAY
 import dev.lynxize.fabrizoom.config.ConfigHandler.values
 import dev.lynxize.fabrizoom.config.ZoomOverlay
 import dev.lynxize.fabrizoom.config.ZoomTransition
+import dev.lynxize.fabrizoom.expression.Expressions
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.util.Mth
 import net.minecraft.util.SmoothDouble
 
 object ZoomLogic {
 	@JvmStatic
-	var zoomOverlayAlpha: Float = 0f
-		private set
-
-	@JvmStatic
-	var previousZoomOverlayAlpha: Float = zoomOverlayAlpha
-		private set
-
-	@JvmStatic
 	var isZooming = false
 
-	@JvmStatic
-	var zoomDivisor = values.zoomDivisor
+	var targetZoomDivisor = values.targetZoomDivisor
 
 	private val cursorXZoomSmoother = SmoothDouble()
 	private val cursorYZoomSmoother = SmoothDouble()
 
-	var zoomFovMultiplier = 1.0f
-		private set
-
-	private var previousZoomFovMultiplier = 1.0f
+	private var zoomFovMultiplier = 1.0f
+	private var overlayAlpha: Float = 0f
 
 	@JvmStatic
 	fun applyMouseXModifier(
@@ -68,72 +58,76 @@ object ZoomLogic {
 			this.cursorYZoomSmoother.reset()
 		}
 
-		previousZoomFovMultiplier = zoomFovMultiplier
-		previousZoomOverlayAlpha = zoomOverlayAlpha
+		val previousZoomFovMultiplier = zoomFovMultiplier
+		val previousOverlayAlpha = overlayAlpha
 
-		val zoomMultiplier = if (isZooming) 1f / zoomDivisor else 1f
+		val targetZoomMultiplier = if (isZooming) 1f / targetZoomDivisor else 1f
+		val targetOverlayAlpha = if (isZooming) 1f else 0f
 
-		zoomFovMultiplier = when (values.transition) {
-			ZoomTransition.NONE -> previousZoomFovMultiplier
-			ZoomTransition.LINEAR -> Mth.approach(
-				zoomFovMultiplier,
-				zoomMultiplier,
-				zoomMultiplier.coerceIn(values.minimumLinearStep, values.maximumLinearStep) * delta
-			)
+		val constants = mutableMapOf(
+			"zooming" to if (isZooming) 1f else -1f,
+			"previous" to previousZoomFovMultiplier,
+			"current" to zoomFovMultiplier,
+			"target" to targetZoomMultiplier,
+			"linear_step" to values.linearStep,
+			"smooth_multiplier" to values.smoothMultiplier,
+			"delta" to delta
+		)
 
-			ZoomTransition.SMOOTH -> zoomFovMultiplier + (zoomMultiplier - zoomFovMultiplier) * values.smoothMultiplier * delta
+		val zoomMultiplierExpression = when (values.transition) {
+			ZoomTransition.NONE -> "target"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
+			ZoomTransition.CUSTOM -> values.zoomMultiplierExpression
 		}
 
-		zoomOverlayAlpha = when (values.transition) {
-			ZoomTransition.NONE -> if (isZooming) 1f else 0f
-			ZoomTransition.SMOOTH -> zoomOverlayAlpha + (zoomMultiplier - zoomOverlayAlpha) * values.smoothMultiplier * delta
-			ZoomTransition.LINEAR -> {
-				val linearStep = (1f / zoomDivisor).coerceIn(values.minimumLinearStep, values.maximumLinearStep)
-				Mth.approach(zoomOverlayAlpha, zoomMultiplier, linearStep * delta)
-			}
+		zoomFovMultiplier = Expressions.evaluate(
+			zoomMultiplierExpression,
+			constants
+		) ?: previousZoomFovMultiplier
+
+		constants["target"] = targetOverlayAlpha
+		constants["previous"] = previousOverlayAlpha
+		constants["current"] = overlayAlpha
+		constants["target_zoom_multiplier"] = targetZoomMultiplier
+
+		val overlayAlphaExpression = when (values.transition) {
+			ZoomTransition.NONE -> "target"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
+			ZoomTransition.CUSTOM -> values.overlayAlphaExpression
 		}
+
+		overlayAlpha = Expressions.evaluate(overlayAlphaExpression, constants) ?: previousOverlayAlpha
 	}
 
 	@JvmStatic
 	fun stepZoomDivisor(increase: Boolean) {
 		val changedZoomDivisor =
-			if (increase) zoomDivisor + values.scrollStep
-			else zoomDivisor - values.scrollStep
+			if (increase) targetZoomDivisor + values.scrollStep
+			else targetZoomDivisor - values.scrollStep
 
-		zoomDivisor = changedZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
+		targetZoomDivisor = changedZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}
 
 	@JvmStatic
-	fun calculateZoomFov(vanillaFov: Float, frameDelta: Float): Float =
-		when (values.transition) {
-			ZoomTransition.NONE -> if (isZooming) vanillaFov / zoomDivisor else vanillaFov
-			else if zoomFovMultiplier != 1.0f -> vanillaFov * Mth.lerp(
-				frameDelta,
-				previousZoomFovMultiplier,
-				zoomFovMultiplier
-			)
-
-			else -> vanillaFov
-		}
+	fun calculateZoomFov(vanillaFov: Float): Float =
+		if (zoomFovMultiplier >= 0.99f) vanillaFov
+		else vanillaFov * zoomFovMultiplier
 
 	@JvmStatic
 	fun renderZoomOverlay(
 		context: GuiGraphicsExtractor,
-		tickDelta: Float,
 		gui: Overlay
 	) {
-		if (zoomFovMultiplier >= 0.99) return
+		if (zoomFovMultiplier >= 0.99f) return
 
-		when (values.zoomOverlay) {
-			ZoomOverlay.VIGNETTE -> {
-				val alpha = if (values.transition == ZoomTransition.NONE) zoomOverlayAlpha else {
-					1 - Mth.lerp(tickDelta, previousZoomOverlayAlpha, zoomOverlayAlpha)
-				}
-				gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, alpha)
-			}
+		when (values.overlay) {
+			ZoomOverlay.VIGNETTE -> gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, overlayAlpha)
 
+			// spyglass ignores alpha and instead has a scaling effect
 			ZoomOverlay.SPYGLASS if isZooming -> {
-				var scale = 1f / zoomDivisor / zoomFovMultiplier
+				var scale = 1f / targetZoomDivisor / zoomFovMultiplier
 				scale += 0.125f // this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
 				scale = Mth.clamp(scale, 0.5f, 1.125f)
 				gui.invokeExtractSpyglassOverlay(context, scale)

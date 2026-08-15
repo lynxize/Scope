@@ -40,7 +40,7 @@ object Tokenizer {
 
 	context(ctx: ScanContext)
 	private fun scanIdentifier() {
-		while (peek().isLetterOrDigit()) consume()
+		while (peek().isLetterOrDigitOrUnderscore()) consume()
 		addToken(TokenType.Identifier)
 	}
 
@@ -67,4 +67,6 @@ object Tokenizer {
 	private fun peek() = if (ctx.isAtEnd) '\u0000' else ctx.source[ctx.current]
 	context(ctx: ScanContext)
 	private fun peekNext() = if (ctx.current + 1 >= ctx.source.length) '\u0000' else ctx.source[ctx.current + 1]
+
+	private fun Char.isLetterOrDigitOrUnderscore() = this.isLetterOrDigit() || this == '_'
 }
