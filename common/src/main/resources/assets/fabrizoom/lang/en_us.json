@@ -1,78 +1,67 @@
 {
-  "category.fabrizoom.keybinds": "FabriZoom",
-  "key.fabrizoom.zoom": "Zoom",
-  "key.fabrizoom.increase": "Increase Zoom",
-  "key.fabrizoom.decrease": "Decrease Zoom",
-  "key.fabrizoom.reset": "Reset Zoom",
+  "config.fabrizoom.title": "FabriZoom Settings",
+  "config.fabrizoom.category.basic": "Basic",
+  "config.fabrizoom.category.advanced": "Advanced",
 
-  "presets.fabrizoom.custom": "Custom",
-  "presets.fabrizoom.cinematic": "Cinematic",
-  "presets.fabrizoom.default": "Default",
-  "presets.fabrizoom.quicktoggle": "Quick Toggle",
-  "presets.fabrizoom.optifine": "Optifine",
+  "config.fabrizoom.preset.title": "Presets",
+  "config.fabrizoom.preset.select": "Select Preset",
+  "config.fabrizoom.preset.select.description": "Available zoom presets",
+  "config.fabrizoom.preset.apply": "Apply Preset",
+  "config.fabrizoom.preset.apply.description": "Apply the selected preset.\nTHIS WILL OVERRIDE THE CURRENT CONFIGURATION",
+
+  "config.fabrizoom.general.title": "General Options",
+  "config.fabrizoom.general.zoomdivisor": "Zoom Divisor",
+  "config.fabrizoom.general.zoomdivisor.description": "The amount to zoom in. Higher is more zoom",
+  "config.fabrizoom.general.minzoomdivisor": "Minimum Zoom Divisor",
+  "config.fabrizoom.general.minzoomdivisor.description": "The minimum zoom divisor allowed when zooming in or out",
+  "config.fabrizoom.general.maxzoomdivisor": "Maximum Zoom Divisor",
+  "config.fabrizoom.general.maxzoomdivisor.description": "The maximum zoom divisor allowed when zooming in or out",
+  "config.fabrizoom.general.overlay": "Overlay",
+  "config.fabrizoom.general.overlay.description": "The overlay to render while zooming",
+  "config.fabrizoom.general.zoomscroll": "Zoom Scrolling",
+  "config.fabrizoom.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\nPrevents scrolling moving the hotbar focus",
+  "config.fabrizoom.general.zoomsound": "Sound",
+  "config.fabrizoom.general.zoomsound.description": "Whether to play a sound while zooming",
+
+  "config.fabrizoom.mouse.title": "Mouse Options",
+  "config.fabrizoom.mouse.mode": "Mouse Mode",
+  "config.fabrizoom.mouse.mode.description": "The mode to use to handle mouse movement while zooming",
+  "config.fabrizoom.mouse.sensitivity": "Sensitivity",
+  "config.fabrizoom.mouse.sensitivity.description": "Additional mouse sensitivity factor applied on top of vanilla sensitivity.\nHigher is more sensitive",
+  "config.fabrizoom.mouse.cinematicmultiplier": "Cinematic Multiplier",
+  "config.fabrizoom.mouse.cinematicmultiplier.description": "Multiplier used for cinematic mouse mode.\nLower values cause more motion lag",
+
+  "config.fabrizoom.transition.title": "Transition Options",
+  "config.fabrizoom.transition": "Zoom Transition",
+  "config.fabrizoom.transition.description": "The transition to use while zooming in and out",
+  "config.fabrizoom.transition.linearstep": "Linear Step",
+  "config.fabrizoom.transition.linearstep.description": "Step size for the linear transition.\nHigher is faster",
+  "config.fabrizoom.transition.smoothmultiplier": "Smoothing Multiplier",
+  "config.fabrizoom.transition.smoothmultiplier.description": "Multiplier for the smooth transition.\nHigher is faster",
+
+  "config.fabrizoom.expression.title": "Custom Expressions",
+  "config.fabrizoom.expression.zoommultiplier": "Zoom Multiplier",
+  "config.fabrizoom.expression.zoommultiplier.description": "",
+  "config.fabrizoom.expression.overlayalpha": "Overlay Alpha",
+  "config.fabrizoom.expression.overlayalpha.description": "",
+  "config.fabrizoom.expression.mouse": "Mouse",
+  "config.fabrizoom.expression.mouse.description": "",
 
   "transition.fabrizoom.linear": "Linear",
   "transition.fabrizoom.smooth": "Smooth",
-  "transition.fabrizoom.none": "None",
+  "transition.fabrizoom.custom": "Custom",
+  "transition.fabrizoom.instant": "Instant",
 
   "overlay.fabrizoom.none": "None",
   "overlay.fabrizoom.vignette": "Vignette",
   "overlay.fabrizoom.spyglass": "Spyglass",
 
-  "category.fabrizoom.presets": "Zoom Presets",
+  "mousemode.fabrizoom.sensitivity": "Sensitivity",
+  "mousemode.fabrizoom.cinematic": "Cinematic",
+  "mousemode.fabrizoom.custom": "Custom",
 
-  "config.fabrizoom.preset.select": "Select Preset",
-  "config.fabrizoom.preset.select.tooltip": "Available zoom presets",
-  "config.fabrizoom.preset.apply": "Apply Preset",
-  "config.fabrizoom.preset.apply.tooltip": "Applies the selected Preset",
-
-  "category.fabrizoom.basic": "Basic",
-
-  "config.fabrizoom.general": "General",
-  "config.fabrizoom.preferences": "Preferences",
-  "config.fabrizoom.presets": "Presets",
-
-  "config.fabrizoom.zoomdivisor": "Zoom Divisor",
-  "config.fabrizoom.zoomdivisor.tooltip": "The amount to initially zoom in",
-
-  "config.fabrizoom.minzoomdivisor": "Minimum Zoom Divisor",
-  "config.fabrizoom.minzoomdivisor.tooltip": "The minimum amount of zoom allowed",
-  "config.fabrizoom.maxzoomdivisor": "Maximum Zoom Divisor",
-  "config.fabrizoom.maxzoomdivisor.tooltip": "The maximum amount of zoom allowed",
-
-
-  "config.fabrizoom.zoomsound": "Zoom Sound",
-  "config.fabrizoom.zoomsound.tooltip": "Whether to play the spyglass sound on zoom",
-
-
-  "config.fabrizoom.overlay": "Zoom Overlay",
-  "config.fabrizoom.overlay.tooltip": "Whether to show a vignette or spyglass overlay while zooming",
-
-  "config.fabrizoom.scrolling": "Scroll to Zoom",
-  "config.fabrizoom.scrolling.tooltip": "Whether scrolling while zooming should change the zoom amount",
-
-  "category.fabrizoom.advanced": "Advanced",
-
-  "config.fabrizoom.mouse.normal.title": "Normal Mode (Default)",
-  "config.fabrizoom.mouse.sensitivity": "Mouse Sensitivity",
-  "config.fabrizoom.mouse.sensitivity.tooltip": "Amount to reduce mouse sensitivity by while zooming. Higher is more sensitive",
-
-  "config.fabrizoom.mouse.cinematic.title": "Cinematic Camera Mode",
-  "config.fabrizoom.mouse.cinematic": "Cinematic Camera",
-  "config.fabrizoom.mouse.cinematic.tooltip": "Whether to apply a cinematic camera effect to the mouse while zooming",
-  "config.fabrizoom.mouse.cinematicmultiplier": "Cinematic Camera Multiplier",
-  "config.fabrizoom.mouse.cinematicmultiplier.tooltip": "Amount of cinematic camera effect. Lower is stronger",
-
-  "config.fabrizoom.transition": "Zoom Transition",
-  "config.fabrizoom.transition.linear": "Linear Transition Settings",
-  "config.fabrizoom.transition.smooth": "Smooth Transition Settings",
-  "config.fabrizoom.transition.tooltip": "The transition to and from zooming",
-
-  "config.fabrizoom.linearstep.min": "Minimum Linear Step",
-  "config.fabrizoom.linearstep.min.tooltip": "The minimum linear step for linear transitions",
-  "config.fabrizoom.linearstep.max": "Maximum Linear Step",
-  "config.fabrizoom.linearstep.max.tooltip": "The maximum linear step for linear transitions",
-
-  "config.fabrizoom.smoothmultiplier": "Smooth Transition Multiplier",
-  "config.fabrizoom.smoothmultiplier.tooltip": "Multiplier for smooth transitions. Lower is stronger"
+  "preset.fabrizoom.default": "Default",
+  "preset.fabrizoom.cinematic": "Cinematic",
+  "preset.fabrizoom.quicktoggle": "Quick Toggle",
+  "preset.fabrizoom.custom": "Custom"
 }

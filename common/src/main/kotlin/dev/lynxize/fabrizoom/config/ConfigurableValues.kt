@@ -27,9 +27,9 @@ data class ConfigurableValuesV4(
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.LINEAR,
 
-	var customZoomMultiplierExpression: String = "current+(target-current)*smooth_multiplier*delta",
+	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
 	var customOverlayAlphaExpression: String = "if(zooming,1,0)",
-	var customMouseModeExpression: String = "" // TODO
+	var customMouseModeExpression: String = "mouse_delta*time_delta*vanilla_sensitivity*sensitivity"
 
 ) : ConfigVersion {
 	@EncodeDefault

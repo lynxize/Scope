@@ -41,13 +41,13 @@ object ZoomLogic {
 			"target" to targetZoomMultiplier,
 			"linear_step" to values.linearStep,
 			"smooth_multiplier" to values.smoothMultiplier,
-			"delta" to delta
+			"time_delta" to delta
 		)
 
 		val zoomMultiplierExpression = when (values.transition) {
-			ZoomTransition.NONE -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
+			ZoomTransition.INSTANT -> "target"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta"
 			ZoomTransition.CUSTOM -> values.customZoomMultiplierExpression
 		}
 
@@ -62,9 +62,9 @@ object ZoomLogic {
 		constants["target_zoom_multiplier"] = targetZoomMultiplier
 
 		val overlayAlphaExpression = when (values.transition) {
-			ZoomTransition.NONE -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*delta)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*delta"
+			ZoomTransition.INSTANT -> "target"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta"
 			ZoomTransition.CUSTOM -> values.customOverlayAlphaExpression
 		}
 
@@ -137,11 +137,11 @@ object ZoomLogic {
 	fun stepZoomDivisor(increase: Boolean) {
 		if (!isZooming) return
 
-		val changedZoomDivisor =
-			if (increase) targetZoomDivisor + values.scrollStep
-			else targetZoomDivisor - values.scrollStep
+		val newZoomDivisor = targetZoomDivisor +
+			if (increase) values.scrollStep
+			else -values.scrollStep
 
-		targetZoomDivisor = changedZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
+		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}
 
 	@JvmStatic
@@ -154,21 +154,20 @@ object ZoomLogic {
 	fun renderZoomOverlay(
 		context: GuiGraphicsExtractor,
 		gui: Overlay
-	) {
-		if (zoomFovMultiplier >= 0.99f) return
+	) = when (values.overlay) {
+		ZoomOverlay.VIGNETTE if zoomFovMultiplier < 0.99f ->
+			gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, overlayAlpha)
 
-		when (values.overlay) {
-			ZoomOverlay.VIGNETTE -> gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, overlayAlpha)
-
-			// spyglass ignores alpha and instead has a scaling effect
-			ZoomOverlay.SPYGLASS if isZooming -> {
-				var scale = 1f / targetZoomDivisor / zoomFovMultiplier
-				scale += 0.125f // this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
-				scale = Mth.clamp(scale, 0.5f, 1.125f)
-				gui.invokeExtractSpyglassOverlay(context, scale)
-			}
-
-			else -> {}
+		// spyglass ignores alpha and instead has a scaling effect
+		ZoomOverlay.SPYGLASS if isZooming -> {
+			// this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
+			val scale = Mth.clamp(
+				(1f / (targetZoomDivisor * zoomFovMultiplier)) + 0.125f,
+				0.5f,
+				1.125f
+			)
+			gui.invokeExtractSpyglassOverlay(context, scale)
 		}
+		else -> {}
 	}
 }

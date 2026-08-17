@@ -6,5 +6,5 @@ enum class ZoomTransition(
 	LINEAR("transition.fabrizoom.linear"),
 	SMOOTH("transition.fabrizoom.smooth"),
 	CUSTOM("transition.fabrizoom.custom"),
-	NONE("transition.fabrizoom.none");
+	INSTANT("transition.fabrizoom.instant");
 }

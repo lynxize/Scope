@@ -7,7 +7,7 @@ enum class Presets(
 	val values: ConfigurableValues?
 ) {
 	DEFAULT(
-		"presets.fabrizoom.default",
+		"preset.fabrizoom.default",
 		ConfigurableValues(
 			4f,
 			2f,
@@ -25,7 +25,7 @@ enum class Presets(
 		)
 	),
 	CINEMATIC(
-		"presets.fabrizoom.cinematic",
+		"preset.fabrizoom.cinematic",
 		ConfigurableValues(
 			4f,
 			2f,
@@ -43,7 +43,7 @@ enum class Presets(
 		)
 	),
 	QUICK_TOGGLE(
-		"presets.fabrizoom.quicktoggle",
+		"preset.fabrizoom.quicktoggle",
 		ConfigurableValues(
 			4f,
 			2f,
@@ -57,11 +57,11 @@ enum class Presets(
 			1f,
 			ZoomMouseMode.SENSITIVITY,
 			ZoomOverlay.NONE,
-			ZoomTransition.NONE,
+			ZoomTransition.INSTANT,
 		)
 	),
 	CUSTOM(
-		"presets.fabrizoom.custom",
+		"preset.fabrizoom.custom",
 		null
 	);
 

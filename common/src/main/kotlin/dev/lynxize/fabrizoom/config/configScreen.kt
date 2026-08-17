@@ -11,6 +11,7 @@ import dev.isxander.yacl3.api.controller.EnumControllerBuilder
 import dev.isxander.yacl3.gui.YACLScreen
 import dev.isxander.yacl3.gui.controllers.TickBoxController
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController
+import dev.isxander.yacl3.gui.controllers.string.StringController
 import dev.lynxize.fabrizoom.Presets
 import dev.lynxize.fabrizoom.ZoomMouseMode
 import dev.lynxize.fabrizoom.ZoomOverlay
@@ -33,18 +34,17 @@ fun createConfigScreen(parent: Screen?): Screen {
 		.title(Component.literal("config.fabrizoom.title"))
 		.category(
 			ConfigCategory.createBuilder()
-				.name(Component.translatable("category.fabrizoom.basic"))
-				.group(generalOptions())
-				.group(preferencesOptions())
+				.name(Component.translatable("config.fabrizoom.category.basic"))
 				.group(presetOptions())
+				.group(generalOptions())
+				.group(mouseOptions())
+				.group(transitionOptions())
 				.build()
 		)
 		.category(
 			ConfigCategory.createBuilder()
-				.name(Component.translatable("category.fabrizoom.advanced"))
-				.group(mouseOptions())
-				.group(cinematicOptions())
-				.group(transitionOptions())
+				.name(Component.translatable("config.fabrizoom.category.advanced"))
+				.group(customExpressionOptions())
 				.build()
 		)
 		.save(ConfigHandler::saveConfig)
@@ -52,13 +52,48 @@ fun createConfigScreen(parent: Screen?): Screen {
 		.generateScreen(parent)
 }
 
+private fun presetOptions() = OptionGroup.createBuilder()
+	.name(Component.translatable("config.fabrizoom.preset.title"))
+	.option(
+		Option.createBuilder<Presets>()
+			.name(Component.translatable("config.fabrizoom.preset.select"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.preset.select.description")))
+			.instant(true)
+			.binding(
+				Presets.CUSTOM,
+				{ selectedPreset },
+				{ value -> selectedPreset = value }
+			)
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(Presets::class.java)
+					.formatValue { e: Presets -> Component.translatable(e.translationKey) }
+			}
+			.build()
+	)
+	.option(
+		ButtonOption.createBuilder()
+			.name(Component.translatable("config.fabrizoom.preset.apply"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.preset.apply.description")))
+			.action { screen: YACLScreen?, _: ButtonOption? ->
+				ConfigHandler.values = selectedPreset.values?.copy(
+					// preserve custom expressions
+					customZoomMultiplierExpression = ConfigHandler.values.customZoomMultiplierExpression,
+					customOverlayAlphaExpression = ConfigHandler.values.customOverlayAlphaExpression,
+					customMouseModeExpression = ConfigHandler.values.customMouseModeExpression,
+				) ?: ConfigHandler.values
+				ConfigHandler.saveConfig()
+				screen?.onClose()
+			}
+			.build())
+	.build()
 
 private fun generalOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.general"))
+	.name(Component.translatable("config.fabrizoom.general.title"))
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.zoomdivisor"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.zoomdivisor.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.zoomdivisor"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.zoomdivisor.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values!!.targetZoomDivisor,
@@ -78,8 +113,8 @@ private fun generalOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.minzoomdivisor"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.minzoomdivisor.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.minzoomdivisor"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.minzoomdivisor.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.minimumZoomDivisor,
@@ -99,8 +134,8 @@ private fun generalOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.maxzoomdivisor"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.maxzoomdivisor.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.maxzoomdivisor"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.maxzoomdivisor.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.maximumZoomDivisor,
@@ -118,18 +153,13 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			}
 			.build()
 	)
-	.build()
-
-
-private fun preferencesOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.preferences"))
 	.option(
 		Option.createBuilder<ZoomOverlay>()
-			.name(Component.translatable("config.fabrizoom.overlay"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.overlay.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.overlay"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.overlay.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.overlay,
+					Presets.DEFAULT.values.overlay,
 					{ ConfigHandler.values.overlay },
 					{ value -> ConfigHandler.values.overlay = value }
 				)
@@ -143,8 +173,8 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Boolean>()
-			.name(Component.translatable("config.fabrizoom.scrolling"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.scrolling.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.zoomscroll"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.zoomscroll.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.scrollToZoom,
@@ -159,8 +189,8 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Boolean>()
-			.name(Component.translatable("config.fabrizoom.zoomsound"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.zoomsound.tooltip")))
+			.name(Component.translatable("config.fabrizoom.general.zoomsound"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.general.zoomsound.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.playSoundOnZoom,
@@ -176,70 +206,12 @@ private fun preferencesOptions() = OptionGroup.createBuilder()
 	.build()
 
 
-private fun presetOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.presets"))
-	.option(
-		Option.createBuilder<Presets>()
-			.name(Component.translatable("config.fabrizoom.preset.select"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.preset.select.tooltip")))
-			.instant(true)
-			.binding(
-				Presets.CUSTOM,
-				{ selectedPreset },
-				{ value -> selectedPreset = value }
-			)
-			.controller { option ->
-				EnumControllerBuilder.create(option)
-					.enumClass(Presets::class.java)
-					.formatValue { e: Presets -> Component.translatable(e.translationKey) }
-			}
-			.build()
-	)
-	.option(
-		ButtonOption.createBuilder()
-			.name(Component.translatable("config.fabrizoom.preset.apply"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.preset.apply.tooltip")))
-			.action { screen: YACLScreen?, _: ButtonOption? ->
-				ConfigHandler.values = selectedPreset.values?.copy() ?: ConfigHandler.values
-				ConfigHandler.saveConfig()
-				screen?.onClose()
-			}
-			.build())
-	.build()
-
-
 private fun mouseOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.mouse.normal.title"))
-	.option(
-		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.mouse.sensitivity"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.sensitivity.tooltip")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values!!.mouseSensitivity,
-					{ ConfigHandler.values.mouseSensitivity },
-					{ value -> ConfigHandler.values.mouseSensitivity = value }
-				)
-			)
-			.customController { option ->
-				FloatSliderController(
-					option,
-					1f,
-					100f,
-					1f
-				)
-			}
-			.build()
-	)
-	.build()
-
-
-private fun cinematicOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.mouse.cinematic.title"))
+	.name(Component.translatable("config.fabrizoom.mouse.title"))
 	.option(
 		Option.createBuilder<ZoomMouseMode>()
-			.name(Component.translatable("config.fabrizoom.mousemode"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.tooltip")))
+			.name(Component.translatable("config.fabrizoom.mouse.mode"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.mode.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values!!.mouseMode,
@@ -256,8 +228,29 @@ private fun cinematicOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
+			.name(Component.translatable("config.fabrizoom.mouse.sensitivity"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.sensitivity.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.mouseSensitivity,
+					{ ConfigHandler.values.mouseSensitivity },
+					{ value -> ConfigHandler.values.mouseSensitivity = value }
+				)
+			)
+			.customController { option ->
+				FloatSliderController(
+					option,
+					1f,
+					100f,
+					1f
+				)
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<Float>()
 			.name(Component.translatable("config.fabrizoom.mouse.cinematicmultiplier"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.cinematicmultiplier.tooltip")))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.mouse.cinematicmultiplier.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.cinematicMouseMultiplier,
@@ -279,11 +272,11 @@ private fun cinematicOptions() = OptionGroup.createBuilder()
 
 
 private fun transitionOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.fabrizoom.transition"))
+	.name(Component.translatable("config.fabrizoom.transition.title"))
 	.option(
 		Option.createBuilder<ZoomTransition>()
 			.name(Component.translatable("config.fabrizoom.transition"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.tooltip")))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values!!.transition,
@@ -300,8 +293,8 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.linearstep"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.linearstep.tooltip")))
+			.name(Component.translatable("config.fabrizoom.transition.linearstep"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.linearstep.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.linearStep,
@@ -324,8 +317,8 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.fabrizoom.smoothmultiplier"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.smoothmultiplier.tooltip")))
+			.name(Component.translatable("config.fabrizoom.transition.smoothmultiplier"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.transition.smoothmultiplier.description")))
 			.binding(
 				Binding.generic(
 					Presets.DEFAULT.values.smoothMultiplier,
@@ -340,6 +333,59 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 					1f,
 					0.01f
 				)
+			}
+			.build()
+	)
+	.build()
+
+
+fun customExpressionOptions() = OptionGroup.createBuilder()
+	.name(Component.translatable("config.fabrizoom.expression.title"))
+	.option(
+		Option.createBuilder<String>()
+			.name(Component.translatable("config.fabrizoom.expression.zoommultiplier"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.zoommultiplier.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values!!.customZoomMultiplierExpression,
+					{ ConfigHandler.values.customZoomMultiplierExpression },
+					{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
+				)
+			)
+			.customController { option ->
+				StringController(option)
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<String>()
+			.name(Component.translatable("config.fabrizoom.expression.overlayalpha"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.overlayalpha.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.customOverlayAlphaExpression,
+					{ ConfigHandler.values.customOverlayAlphaExpression },
+					{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
+				)
+			)
+			.customController { option ->
+				StringController(option)
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<String>()
+			.name(Component.translatable("config.fabrizoom.expression.mouse"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.mouse.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.customMouseModeExpression,
+					{ ConfigHandler.values.customMouseModeExpression },
+					{ value -> ConfigHandler.values.customMouseModeExpression = value }
+				)
+			)
+			.customController { option ->
+				StringController(option)
 			}
 			.build()
 	)

@@ -20,6 +20,7 @@ object ConfigHandler {
 		allowComments = true
 		allowTrailingComma = true
 		prettyPrint = true
+		ignoreUnknownKeys = true
 		namingStrategy = JsonNamingStrategy.SnakeCase
 	}
 
