@@ -60,7 +60,7 @@ class FunctionCallParseRule: InfixParseRule {
 
 	context(ctx: Parser.ParseContext)
 	override fun parse(parser: Parser, token: Token, left: AstNode): AstNode {
-		check(left is Identifier)
+		if(left !is Identifier) throw ParseError("Function call requires identifier, found $left")
 
 		val arguments = mutableListOf<AstNode>()
 		while (parser.peekToken().type != TokenType.RightParen) {

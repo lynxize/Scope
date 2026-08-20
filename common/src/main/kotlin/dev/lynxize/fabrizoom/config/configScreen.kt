@@ -3,6 +3,7 @@ package dev.lynxize.fabrizoom.config
 import dev.isxander.yacl3.api.Binding
 import dev.isxander.yacl3.api.ButtonOption
 import dev.isxander.yacl3.api.ConfigCategory
+import dev.isxander.yacl3.api.LabelOption
 import dev.isxander.yacl3.api.Option
 import dev.isxander.yacl3.api.OptionDescription
 import dev.isxander.yacl3.api.OptionGroup
@@ -17,9 +18,12 @@ import dev.lynxize.fabrizoom.ZoomMouseMode
 import dev.lynxize.fabrizoom.ZoomOverlay
 import dev.lynxize.fabrizoom.ZoomTransition
 import dev.lynxize.fabrizoom.expression.Expressions
+import dev.lynxize.fabrizoom.expression.Runner
+import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import net.minecraft.network.chat.TextColor
+import javax.print.attribute.TextSyntax
 
 // Welcome to Builder Hell:tm:
 // Have fun!
@@ -47,6 +51,7 @@ fun createConfigScreen(parent: Screen?): Screen {
 			ConfigCategory.createBuilder()
 				.name(Component.translatable("config.fabrizoom.category.advanced"))
 				.group(customExpressionOptions())
+				.group(miscAdvancedOptions())
 				.build()
 		)
 		.save(ConfigHandler::saveConfig)
@@ -304,6 +309,12 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 
 private fun customExpressionOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.fabrizoom.expression.title"))
+	.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.overview")
+		.append(Component.translatable("config.fabrizoom.expression.default_functions").withStyle(ChatFormatting.BOLD))
+		.append(Component.literal(Runner.defaultFunctions.keys.joinToString("\n") {"  $it"}).withColor(TextColor.GREEN))
+		.append(Component.translatable("config.fabrizoom.expression.default_constants").withStyle(ChatFormatting.BOLD))
+		.append(Component.literal(Runner.defaultConstants.keys.joinToString("\n") {"  $it"}).withColor(TextColor.AQUA))
+	))
 	.option(
 		expressionOption(
 			Component.translatable("config.fabrizoom.expression.zoommultiplier"),
@@ -312,6 +323,9 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				Presets.DEFAULT.values!!.customZoomMultiplierExpression,
 				{ ConfigHandler.values.customZoomMultiplierExpression },
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
+			),
+			listOf(
+					"target", "current", "previous", "zooming", "linear_step", "smooth_multiplier", "time_delta"
 			)
 		)
 	)
@@ -323,6 +337,10 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				Presets.DEFAULT.values.customOverlayAlphaExpression,
 				{ ConfigHandler.values.customOverlayAlphaExpression },
 				{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
+			),
+			listOf(
+				"target", "current", "previous", "target_zoom_multiplier", "zooming",
+				"linear_step", "smooth_multiplier", "time_delta"
 			)
 		)
 	)
@@ -334,16 +352,23 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				Presets.DEFAULT.values.customMouseModeExpression,
 				{ ConfigHandler.values.customMouseModeExpression },
 				{ value -> ConfigHandler.values.customMouseModeExpression = value }
-			)
+			),
+			listOf("mouse_delta", "time_delta", "vanilla_sensitivity", "sensitivity", "cinematic_multiplier"),
+			listOf("smooth" to 2)
 		)
 	)
+	.build()
+
+
+private fun miscAdvancedOptions() = OptionGroup.createBuilder()
+	.name(Component.translatable("config.fabrizoom.advanced.title"))
 	.option(
 		Option.createBuilder<Boolean>()
-			.name(Component.translatable("config.fabrizoom.expression.debug"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.debug.description")))
+			.name(Component.translatable("config.fabrizoom.advanced.debug"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.advanced.debug.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.enableDebug,
+					Presets.DEFAULT.values!!.enableDebug,
 					{ ConfigHandler.values.enableDebug },
 					{ value -> ConfigHandler.values.enableDebug = value }
 				)
@@ -356,25 +381,60 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 	.build()
 
 
+// messy but it works pretty well
 private fun expressionOption(
 	name: Component,
 	baseDescription: Component,
-	binding: Binding<String>
+	binding: Binding<String>,
+	constants: List<String> = emptyList(),
+	functions: List<Pair<String, Int>> = emptyList()
 ) = Option.createBuilder<String>()
 	.name(name)
 	.description { src ->
 		val builder = OptionDescription.createBuilder()
 		builder.text(baseDescription)
 
-		if(!Expressions.validate(src)) {
-			val e = "\n${Expressions.getErrorMessage(src)!!}"
-			builder.text(Component.literal(e).withColor(TextColor.RED))
+		// build dummy functions to validate with
+		val validationExtraFunctions = mutableMapOf<String, Runner.Function>()
+		if (functions.isNotEmpty()) {
+			builder.text(Component.literal("\n"))
+			builder.text(Component
+				.translatable("config.fabrizoom.expression.additional_functions")
+				.withStyle(ChatFormatting.BOLD)
+			)
+		}
+		for ((name, argCount) in functions) {
+			builder.text(Component.literal("  $name").withColor(TextColor.GREEN))
+			validationExtraFunctions[name] = Runner.Function(name, argCount) { it -> 0f }
+		}
+
+		val validationExtraConstants = mutableMapOf<String, Float>()
+		if (constants.isNotEmpty()) {
+			builder.text(Component.literal("\n"))
+			builder.text(Component
+				.translatable("config.fabrizoom.expression.additional_constants")
+				.withStyle(ChatFormatting.BOLD)
+			)
+		}
+		for (name in constants) {
+			builder.text(Component.literal("  $name").withColor(TextColor.AQUA))
+			validationExtraConstants[name] = 0f
+		}
+
+		builder.text(Component.literal("\n"))
+		builder.text(Component.translatable("config.fabrizoom.expression.status").withStyle(ChatFormatting.BOLD))
+		if(!Expressions.validate(src, validationExtraConstants, validationExtraFunctions)) {
+			builder.text(Component.literal(Expressions.getErrorMessage(src)!!).withColor(TextColor.RED))
 		} else {
-			builder.text(Component.literal("\nValid").withColor(TextColor.GREEN))
+			builder.text(Component.literal("Valid").withColor(TextColor.GREEN))
 		}
 
 		builder.build()
 	}
-	.customController { option -> ExpressionController(option) }
+	.customController { option -> ExpressionController(
+		option,
+		constants.toSet(),
+		functions.map { it.first }.toSet()
+	)}
 	.binding(binding)
 	.build()

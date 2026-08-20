@@ -8,9 +8,11 @@ import net.minecraft.network.chat.Component
 // syntax highlighting for the expressions
 class ExpressionController(
 	val option: Option<String>,
+	val extraConstants: Set<String>,
+	val extraFunctions: Set<String>,
 ): IStringController<String> {
 	override fun option(): Option<String> = option
 	override fun getString(): String = option.pendingValue()
 	override fun setFromString(value: String) = option.requestSet(value)
-	override fun formatValue(): Component = Expressions.highlight(string)
+	override fun formatValue(): Component = Expressions.highlight(string, extraConstants, extraFunctions)
 }

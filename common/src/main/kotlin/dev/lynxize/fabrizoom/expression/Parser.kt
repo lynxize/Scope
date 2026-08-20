@@ -19,9 +19,10 @@ object Parser {
 
 	fun parse(tokens: List<Token>): AstNode {
 		val ctx = ParseContext(tokens)
-		context(ctx) {
-			return parseExpression()
-		}
+		val result = context(ctx) { parseExpression() }
+		// kind of an awful error message but *shrug
+		if (ctx.iter.hasNext()) throw ParseError("Leftover tokens after parsed expression")
+		return result
 	}
 
 	class ParseContext(val tokens: List<Token>) {

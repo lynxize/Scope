@@ -7,7 +7,7 @@
   "config.fabrizoom.preset.select": "Select Preset",
   "config.fabrizoom.preset.select.description": "Available zoom presets:\n\nDefault - recommended configuration\nCinematic - uses cinematic mouse motion and smooth zoom transition\nQuick Toggle - snaps instantly to target zoom\nCustom - not real and can't hurt you",
   "config.fabrizoom.preset.apply": "Apply Preset",
-  "config.fabrizoom.preset.apply.description": "Apply the selected preset.\n\nTHIS WILL OVERRIDE THE CURRENT CONFIGURATION",
+  "config.fabrizoom.preset.apply.description": "Apply the selected preset.\n\n§cTHIS WILL OVERRIDE THE CURRENT CONFIGURATION",
 
   "config.fabrizoom.general.title": "General Options",
   "config.fabrizoom.general.zoomdivisor": "Zoom Divisor",
@@ -46,8 +46,17 @@
   "config.fabrizoom.expression.overlayalpha.description": "Controls the alpha (transparency) of the zoom overlay when using the Custom zoom transition",
   "config.fabrizoom.expression.mouse": "Mouse",
   "config.fabrizoom.expression.mouse.description": "Controls mouse movement when using the Custom mouse mode",
-  "config.fabrizoom.expression.debug": "Enable Debug Mode",
-  "config.fabrizoom.expression.debug.description": "Enables debug commands, among other things",
+
+  "config.fabrizoom.expression.overview": "Allows basic math expressions with constants and function calls\n",
+  "config.fabrizoom.expression.default_functions": "\n\nDefault Functions\n",
+  "config.fabrizoom.expression.default_constants": "\n\nDefault Constants\n",
+  "config.fabrizoom.expression.additional_functions": "Additional Functions",
+  "config.fabrizoom.expression.additional_constants": "Additional Constants",
+  "config.fabrizoom.expression.status": "Status",
+
+  "config.fabrizoom.advanced.title": "Misc.",
+  "config.fabrizoom.advanced.debug": "Enable Debug Mode",
+  "config.fabrizoom.advanced.debug.description": "Enables debug commands, among other things",
 
   "transition.fabrizoom.linear": "Linear",
   "transition.fabrizoom.smooth": "Smooth",

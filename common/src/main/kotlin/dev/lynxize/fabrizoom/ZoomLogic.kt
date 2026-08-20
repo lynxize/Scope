@@ -103,7 +103,7 @@ object ZoomLogic {
 		val expression = when(values.mouseMode) {
 			ZoomMouseMode.SENSITIVITY -> "mouse_delta*vanilla_sensitivity*sensitivity"
 			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta*vanilla_sensitivity,time_delta*cinematic_multiplier)"
-			ZoomMouseMode.CUSTOM -> values.customZoomMultiplierExpression
+			ZoomMouseMode.CUSTOM -> values.customMouseModeExpression
 		}
 
 		val deltaX = Expressions.evaluate(
