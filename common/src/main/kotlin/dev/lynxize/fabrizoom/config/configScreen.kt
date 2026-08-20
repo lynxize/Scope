@@ -6,18 +6,20 @@ import dev.isxander.yacl3.api.ConfigCategory
 import dev.isxander.yacl3.api.Option
 import dev.isxander.yacl3.api.OptionDescription
 import dev.isxander.yacl3.api.OptionGroup
+import dev.isxander.yacl3.api.StateManager
 import dev.isxander.yacl3.api.YetAnotherConfigLib
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder
 import dev.isxander.yacl3.gui.YACLScreen
 import dev.isxander.yacl3.gui.controllers.TickBoxController
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController
-import dev.isxander.yacl3.gui.controllers.string.StringController
 import dev.lynxize.fabrizoom.Presets
 import dev.lynxize.fabrizoom.ZoomMouseMode
 import dev.lynxize.fabrizoom.ZoomOverlay
 import dev.lynxize.fabrizoom.ZoomTransition
+import dev.lynxize.fabrizoom.expression.Expressions
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
+import net.minecraft.network.chat.TextColor
 
 // Welcome to Builder Hell:tm:
 // Have fun!
@@ -58,12 +60,11 @@ private fun presetOptions() = OptionGroup.createBuilder()
 		Option.createBuilder<Presets>()
 			.name(Component.translatable("config.fabrizoom.preset.select"))
 			.description(OptionDescription.of(Component.translatable("config.fabrizoom.preset.select.description")))
-			.instant(true)
-			.binding(
+			.stateManager(StateManager.createInstant(Binding.generic(
 				Presets.CUSTOM,
 				{ selectedPreset },
 				{ value -> selectedPreset = value }
-			)
+			)))
 			.controller { option ->
 				EnumControllerBuilder.create(option)
 					.enumClass(Presets::class.java)
@@ -339,54 +340,63 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	.build()
 
 
-fun customExpressionOptions() = OptionGroup.createBuilder()
+private fun customExpressionOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.fabrizoom.expression.title"))
 	.option(
-		Option.createBuilder<String>()
-			.name(Component.translatable("config.fabrizoom.expression.zoommultiplier"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.zoommultiplier.description")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values!!.customZoomMultiplierExpression,
-					{ ConfigHandler.values.customZoomMultiplierExpression },
-					{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
-				)
+		expressionOption(
+			Component.translatable("config.fabrizoom.expression.zoommultiplier"),
+			Component.translatable("config.fabrizoom.expression.zoommultiplier.description"),
+			Binding.generic(
+				Presets.DEFAULT.values!!.customZoomMultiplierExpression,
+				{ ConfigHandler.values.customZoomMultiplierExpression },
+				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			)
-			.customController { option ->
-				StringController(option)
-			}
-			.build()
+		)
 	)
 	.option(
-		Option.createBuilder<String>()
-			.name(Component.translatable("config.fabrizoom.expression.overlayalpha"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.overlayalpha.description")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values.customOverlayAlphaExpression,
-					{ ConfigHandler.values.customOverlayAlphaExpression },
-					{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
-				)
+		expressionOption(
+			Component.translatable("config.fabrizoom.expression.overlayalpha"),
+			Component.translatable("config.fabrizoom.expression.overlayalpha.description"),
+			Binding.generic(
+				Presets.DEFAULT.values.customOverlayAlphaExpression,
+				{ ConfigHandler.values.customOverlayAlphaExpression },
+				{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
 			)
-			.customController { option ->
-				StringController(option)
-			}
-			.build()
+		)
 	)
 	.option(
-		Option.createBuilder<String>()
-			.name(Component.translatable("config.fabrizoom.expression.mouse"))
-			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.mouse.description")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values.customMouseModeExpression,
-					{ ConfigHandler.values.customMouseModeExpression },
-					{ value -> ConfigHandler.values.customMouseModeExpression = value }
-				)
+		expressionOption(
+			Component.translatable("config.fabrizoom.expression.mouse"),
+			Component.translatable("config.fabrizoom.expression.mouse.description"),
+			Binding.generic(
+				Presets.DEFAULT.values.customMouseModeExpression,
+				{ ConfigHandler.values.customMouseModeExpression },
+				{ value -> ConfigHandler.values.customMouseModeExpression = value }
 			)
-			.customController { option ->
-				StringController(option)
-			}
-			.build()
+		)
 	)
+	.build()
+
+
+private fun expressionOption(
+	name: Component,
+	baseDescription: Component,
+	binding: Binding<String>
+) = Option.createBuilder<String>()
+	.name(name)
+	.description { src ->
+		val builder = OptionDescription.createBuilder()
+		builder.text(baseDescription)
+
+		if(!Expressions.validate(src)) {
+			val e = "\n${Expressions.getErrorMessage(src)!!}"
+			builder.text(Component.literal(e).withColor(TextColor.RED))
+		} else {
+			builder.text(Component.literal("\nValid").withColor(TextColor.GREEN))
+		}
+
+		builder.build()
+	}
+	.customController { option -> ExpressionController(option) }
+	.binding(binding)
 	.build()

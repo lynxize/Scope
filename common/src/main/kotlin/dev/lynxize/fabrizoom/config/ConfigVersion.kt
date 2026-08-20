@@ -10,7 +10,7 @@ sealed interface ConfigVersion {
 
 	fun migrateForward(): ConfigVersion = throw UnsupportedOperationException()
 
-	// small crimes
+	// small reflection crimes
 	companion object {
 		@Suppress("NO_REFLECTION_IN_CLASS_PATH") // I think both kff and flk include it?
 		val versions: Map<Int, KClass<out ConfigVersion>> = ConfigVersion::class.sealedSubclasses.associateBy { v ->

@@ -123,7 +123,7 @@ object Runner {
 	private inline fun evalNode(node: AstNode): Float = when (node) {
 		is Constant -> return node.value
 		is Identifier -> return ctx.constants[node.name] ?: run {
-			throw ExecutionError("Unknown constant ${node.name}")
+			throw ExecutionError("Unknown constant '${node.name}'")
 		}
 
 		is PrefixExpression -> {

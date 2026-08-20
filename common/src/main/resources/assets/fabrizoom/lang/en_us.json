@@ -41,11 +41,11 @@
 
   "config.fabrizoom.expression.title": "Custom Expressions",
   "config.fabrizoom.expression.zoommultiplier": "Zoom Multiplier",
-  "config.fabrizoom.expression.zoommultiplier.description": "",
+  "config.fabrizoom.expression.zoommultiplier.description": "Controls the zoom multiplier when using the Custom zoom transition",
   "config.fabrizoom.expression.overlayalpha": "Overlay Alpha",
-  "config.fabrizoom.expression.overlayalpha.description": "",
+  "config.fabrizoom.expression.overlayalpha.description": "Controls the alpha (transparency) of the zoom overlay when using the Custom zoom transition",
   "config.fabrizoom.expression.mouse": "Mouse",
-  "config.fabrizoom.expression.mouse.description": "",
+  "config.fabrizoom.expression.mouse.description": "Controls mouse movement when using the Custom mouse mode",
 
   "transition.fabrizoom.linear": "Linear",
   "transition.fabrizoom.smooth": "Smooth",

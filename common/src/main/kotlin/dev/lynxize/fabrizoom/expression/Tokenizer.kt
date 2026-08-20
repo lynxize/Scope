@@ -15,6 +15,7 @@ object Tokenizer {
 				ctx.start = ctx.current
 				scanNextToken()
 			}
+			ctx.start = ctx.current
 			addToken(TokenType.Eof)
 		}
 		return ctx.tokens

@@ -37,6 +37,9 @@ data class ConfigurableValuesV4(
 
 }
 
+// pre 3.0 versions, likely nobody is actually migrating those old configs
+// because there was a fairly large minecraft version/time gap there, so this somewhat
+// low-effort
 @Serializable
 data class ConfigurableValuesV3(
 	var mouseSensitivity: Int = 30,
@@ -51,6 +54,8 @@ data class ConfigurableValuesV3(
 	var smoothMultiplier: Float = 0.4f,
 	var scrollStep: Float = 1f,
 	var zoomScroll: Boolean = true,
+	// these might not work because some enum entries were renamed
+	// (tbh I don't really care)
 	var zoomOverlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.LINEAR
 ) : ConfigVersion {

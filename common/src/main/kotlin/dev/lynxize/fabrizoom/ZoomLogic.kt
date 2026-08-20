@@ -21,7 +21,6 @@ object ZoomLogic {
 	private var mouseSmootherX = SmoothDouble()
 	private var mouseSmootherY = SmoothDouble()
 
-	@JvmStatic
 	fun update(delta: Float) {
 		if (!isZooming) {
 			this.mouseSmootherX.reset()
