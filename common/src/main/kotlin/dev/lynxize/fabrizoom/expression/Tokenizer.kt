@@ -35,7 +35,7 @@ object Tokenizer {
 		else -> {
 			if (c.isDigit()) scanNumber()
 			else if (c.isLetter()) scanIdentifier()
-			else throw TokenizationError("Unexpected character $c")
+			else throw TokenizationError("Unexpected character '$c'")
 		}
 	}
 

@@ -3,7 +3,7 @@ package dev.lynxize.fabrizoom.config
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
-@Serializable(with = ConfigSerializer::class)
+@Serializable(with = VersionedConfigSerializer::class)
 sealed interface ConfigVersion {
 	@Suppress("PropertyName")
 	val CONFIG_VERSION: Int

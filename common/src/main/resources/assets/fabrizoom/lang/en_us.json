@@ -19,7 +19,7 @@
   "config.fabrizoom.general.overlay": "Overlay",
   "config.fabrizoom.general.overlay.description": "The overlay to render while zooming",
   "config.fabrizoom.general.zoomscroll": "Zoom Scrolling",
-  "config.fabrizoom.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\nPrevents scrolling moving the hotbar focus",
+  "config.fabrizoom.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nPrevents scrolling moving the hotbar focus",
   "config.fabrizoom.general.zoomsound": "Sound",
   "config.fabrizoom.general.zoomsound.description": "Whether to play a sound while zooming",
 
@@ -46,6 +46,8 @@
   "config.fabrizoom.expression.overlayalpha.description": "Controls the alpha (transparency) of the zoom overlay when using the Custom zoom transition",
   "config.fabrizoom.expression.mouse": "Mouse",
   "config.fabrizoom.expression.mouse.description": "Controls mouse movement when using the Custom mouse mode",
+  "config.fabrizoom.expression.debug": "Enable Debug Mode",
+  "config.fabrizoom.expression.debug.description": "Enables debug commands, among other things",
 
   "transition.fabrizoom.linear": "Linear",
   "transition.fabrizoom.smooth": "Smooth",
@@ -63,5 +65,11 @@
   "preset.fabrizoom.default": "Default",
   "preset.fabrizoom.cinematic": "Cinematic",
   "preset.fabrizoom.quicktoggle": "Quick Toggle",
-  "preset.fabrizoom.custom": "Custom"
+  "preset.fabrizoom.custom": "Custom",
+
+  "key.category.fabrizoom.general": "FabriZoom",
+  "key.fabrizoom.zoom": "Zoom",
+  "key.fabrizoom.increase": "Increase Zoom Amount",
+  "key.fabrizoom.decrease": "Decrease Zoom Amount",
+  "key.fabrizoom.reset": "Reset Zoom"
 }

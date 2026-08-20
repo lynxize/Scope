@@ -29,8 +29,9 @@ data class ConfigurableValuesV4(
 
 	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
 	var customOverlayAlphaExpression: String = "if(zooming,1,0)",
-	var customMouseModeExpression: String = "mouse_delta*time_delta*vanilla_sensitivity*sensitivity"
+	var customMouseModeExpression: String = "mouse_delta*time_delta*vanilla_sensitivity*sensitivity",
 
+	var enableDebug: Boolean = false
 ) : ConfigVersion {
 	@EncodeDefault
 	override val CONFIG_VERSION: Int = 4

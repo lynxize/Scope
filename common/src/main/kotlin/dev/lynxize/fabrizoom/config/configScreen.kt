@@ -375,6 +375,22 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 			)
 		)
 	)
+	.option(
+		Option.createBuilder<Boolean>()
+			.name(Component.translatable("config.fabrizoom.expression.debug"))
+			.description(OptionDescription.of(Component.translatable("config.fabrizoom.expression.debug.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.enableDebug,
+					{ ConfigHandler.values.enableDebug },
+					{ value -> ConfigHandler.values.enableDebug = value }
+				)
+			)
+			.customController { option ->
+				TickBoxController(option)
+			}
+			.build()
+	)
 	.build()
 
 

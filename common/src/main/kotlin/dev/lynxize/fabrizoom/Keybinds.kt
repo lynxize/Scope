@@ -7,7 +7,7 @@ import org.lwjgl.glfw.GLFW
 
 
 object Keybinds {
-	private val CATEGORY = KeyMapping.Category.register(identifier("keybinds")) // FIXME: REGISTRATION HACK
+	private val CATEGORY = KeyMapping.Category.register(identifier("general"))
 
 	val zoom =
 		KeyMapping("key.fabrizoom.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, CATEGORY)
