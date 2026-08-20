@@ -8,56 +8,22 @@ enum class Presets(
 ) {
 	DEFAULT(
 		"preset.fabrizoom.default",
-		ConfigurableValues(
-			4f,
-			2f,
-			20f,
-			false,
-			true,
-			0.2f,
-			0.2f,
-			3f,
-			30f,
-			1f,
-			ZoomMouseMode.SENSITIVITY,
-			ZoomOverlay.NONE,
-			ZoomTransition.LINEAR,
-		)
+		ConfigurableValues()
 	),
 	CINEMATIC(
 		"preset.fabrizoom.cinematic",
 		ConfigurableValues(
-			4f,
-			2f,
-			20f,
-			false,
-			true,
-			0.2f,
-			0.2f,
-			3f,
-			30f,
-			1f,
-			ZoomMouseMode.CINEMATIC,
-			ZoomOverlay.VIGNETTE,
-			ZoomTransition.SMOOTH,
+			mouseMode = ZoomMouseMode.CINEMATIC,
+			overlay = ZoomOverlay.VIGNETTE,
+			transition = ZoomTransition.SMOOTH,
 		)
 	),
 	QUICK_TOGGLE(
 		"preset.fabrizoom.quicktoggle",
 		ConfigurableValues(
-			4f,
-			2f,
-			20f,
-			false,
-			true,
-			0.2f,
-			0.2f,
-			3f,
-			30f,
-			1f,
-			ZoomMouseMode.SENSITIVITY,
-			ZoomOverlay.NONE,
-			ZoomTransition.INSTANT,
+			mouseMode = ZoomMouseMode.SENSITIVITY,
+			overlay = ZoomOverlay.NONE,
+			transition = ZoomTransition.INSTANT,
 		)
 	),
 	CUSTOM(

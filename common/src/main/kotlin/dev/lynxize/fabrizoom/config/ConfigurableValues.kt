@@ -18,10 +18,10 @@ data class ConfigurableValuesV4(
 	var scrollToZoom: Boolean = true,
 	var scrollStep: Float = 1f,
 
-	var linearStep: Float = 0.2f,
-	var smoothMultiplier: Float = 0.4f,
-	var mouseSensitivity: Float = 30f,
-	var cinematicMouseMultiplier: Float = 4f,
+	var linearStep: Float = 0.3f,
+	var smoothMultiplier: Float = 0.7f,
+	var mouseSensitivity: Float = 0.4f,
+	var cinematicMouseMultiplier: Float = 0.6f,
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
@@ -29,7 +29,7 @@ data class ConfigurableValuesV4(
 
 	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
 	var customOverlayAlphaExpression: String = "if(zooming,1,0)",
-	var customMouseModeExpression: String = "mouse_delta*time_delta*vanilla_sensitivity*sensitivity",
+	var customMouseModeExpression: String = "mouse_delta*vanilla_sensitivity*sensitivity",
 
 	var enableDebug: Boolean = false
 ) : ConfigVersion {

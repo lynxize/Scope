@@ -103,12 +103,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					1.5f,
-					8f,
-					0.05f
-				)
+				FloatSliderController(option, 1f, 12f, 0.1f)
 			}
 			.build()
 	)
@@ -124,12 +119,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					1.5f,
-					4f,
-					0.05f
-				)
+				FloatSliderController(option, 1f, 12f, 0.1f)
 			}
 			.build()
 	)
@@ -145,12 +135,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					4f,
-					40f,
-					0.1f
-				)
+				FloatSliderController(option, 1f, 16f, 0.1f)
 			}
 			.build()
 	)
@@ -239,12 +224,7 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					1f,
-					100f,
-					1f
-				)
+				FloatSliderController(option, 0.05f, 1.5f, 0.01f)
 			}
 			.build()
 	)
@@ -260,12 +240,7 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					0.1f,
-					10.0f,
-					0.05f
-				)
+				FloatSliderController(option, 1f, 10f, 0.01f)
 			}
 			.build()
 	)
@@ -300,19 +275,11 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 				Binding.generic(
 					Presets.DEFAULT.values.linearStep,
 					{ ConfigHandler.values.linearStep },
-					{ value ->
-						ConfigHandler.values.linearStep =
-							value.coerceIn(0f, ConfigHandler.values.linearStep)
-					}
+					{ value -> ConfigHandler.values.linearStep = value }
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					0.05f,
-					5f,
-					0.01f
-				)
+				FloatSliderController(option, 0.05f, 5f, 0.01f)
 			}
 			.build()
 	)
@@ -328,12 +295,7 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(
-					option,
-					0.1f,
-					1f,
-					0.01f
-				)
+				FloatSliderController(option, 0.1f, 1f, 0.01f)
 			}
 			.build()
 	)
