@@ -184,6 +184,12 @@ object ZoomLogic {
 	}
 
 	@JvmStatic
+	fun calculateHudFov(vanillaFov: Float): Float {
+		return if (zoomFovMultiplier >= 0.99f || !values.zoomHud) vanillaFov
+		else vanillaFov * zoomFovMultiplier
+	}
+
+	@JvmStatic
 	fun extractZoomOverlay(
 		context: GuiGraphicsExtractor,
 		gui: Overlay

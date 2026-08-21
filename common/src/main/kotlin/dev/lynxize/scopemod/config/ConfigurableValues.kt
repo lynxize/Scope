@@ -15,6 +15,7 @@ data class ConfigurableValuesV4(
 	var maximumZoomDivisor: Float = 20f,
 
 	var playSoundOnZoom: Boolean = true,
+	var zoomHud: Boolean = true,
 	var scrollToZoom: Boolean = true,
 	var scrollMultiplier: Float = 1f,
 

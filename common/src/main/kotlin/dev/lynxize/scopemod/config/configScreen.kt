@@ -180,6 +180,22 @@ private fun generalOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Boolean>()
+			.name(Component.translatable("config.scope.general.zoomhud"))
+			.description(OptionDescription.of(Component.translatable("config.scope.general.zoomhud.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.zoomHud,
+					{ ConfigHandler.values.zoomHud },
+					{ value -> ConfigHandler.values.zoomHud = value }
+				)
+			)
+			.customController { option ->
+				TickBoxController(option)
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<Boolean>()
 			.name(Component.translatable("config.scope.general.zoomsound"))
 			.description(OptionDescription.of(Component.translatable("config.scope.general.zoomsound.description")))
 			.binding(

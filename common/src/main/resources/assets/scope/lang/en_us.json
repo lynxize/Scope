@@ -20,6 +20,8 @@
   "config.scope.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nPrevents scrolling moving the hotbar focus",
   "config.scope.general.scrollmultiplier": "Zoom Scroll Multiplier",
   "config.scope.general.scrollmultiplier.description": "Sensitivity multiplier for zoom scrolling. Higher is more sensitive",
+  "config.scope.general.zoomhud": "Zoom HUD",
+  "config.scope.general.zoomhud.description": "Whether zooming should also affect the HUD. This primarily affects the player hand",
   "config.scope.general.zoomsound": "Sound",
   "config.scope.general.zoomsound.description": "Whether to play the spyglass sound when zooming",
   "config.scope.general.overlay": "Overlay",
