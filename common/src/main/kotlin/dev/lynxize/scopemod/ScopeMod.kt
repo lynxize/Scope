@@ -22,7 +22,7 @@ object ScopeMod {
 
 
 	fun init(platform: Platform) {
-		logger.info("$MOD_ID on ${platform.platformName}!")
+		logger.info("Scope on ${platform.platformName} :3")
 		this.platform = platform
 
 		ConfigHandler.loadConfig()

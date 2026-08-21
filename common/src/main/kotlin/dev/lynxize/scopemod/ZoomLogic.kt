@@ -30,7 +30,7 @@ object ZoomLogic {
 		val previousOverlayAlpha = overlayAlpha
 
 		val targetZoomMultiplier = if (isZooming) 1f / targetZoomDivisor else 1f
-		val targetOverlayAlpha = if (isZooming) 1f else 0f
+		val targetOverlayAlpha = if (isZooming) 0.2f else 0f
 
 		val constants = mutableMapOf(
 			"zooming" to if (isZooming) 1f else -1f,
@@ -101,7 +101,7 @@ object ZoomLogic {
 
 		val expression = when(values.mouseMode) {
 			ZoomMouseMode.SENSITIVITY -> "mouse_delta*vanilla_sensitivity*sensitivity"
-			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta*vanilla_sensitivity,time_delta*cinematic_multiplier)"
+			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta*vanilla_sensitivity*sensitivity,time_delta*cinematic_multiplier)"
 			ZoomMouseMode.CUSTOM -> values.customMouseModeExpression
 		}
 

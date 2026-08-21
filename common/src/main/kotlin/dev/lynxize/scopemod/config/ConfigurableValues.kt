@@ -21,14 +21,14 @@ data class ConfigurableValuesV4(
 	var linearStep: Float = 0.3f,
 	var smoothMultiplier: Float = 0.7f,
 	var mouseSensitivity: Float = 0.4f,
-	var cinematicMouseMultiplier: Float = 0.6f,
+	var cinematicMouseMultiplier: Float = 5f,
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.LINEAR,
 
 	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
-	var customOverlayAlphaExpression: String = "if(zooming,1,0)",
+	var customOverlayAlphaExpression: String = "if(zooming,target,0)",
 	var customMouseModeExpression: String = "mouse_delta*vanilla_sensitivity*sensitivity",
 
 	var enableDebug: Boolean = false
