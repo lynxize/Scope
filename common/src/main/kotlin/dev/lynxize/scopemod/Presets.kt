@@ -16,6 +16,7 @@ enum class Presets(
 			mouseMode = ZoomMouseMode.CINEMATIC,
 			overlay = ZoomOverlay.VIGNETTE,
 			transition = ZoomTransition.SMOOTH,
+			playSoundOnZoom = true
 		)
 	),
 	QUICK_TOGGLE(
