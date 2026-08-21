@@ -1,33 +1,33 @@
 {
   "schemaVersion": 1,
-  "id": "fabrizoom",
+  "id": "scope",
   "version": "$version",
-  "name": "FabriZoom",
-  "description": "Lightweight, cross-platform, configurable zoom. Fork of OkZoomer v4",
+  "name": "Scope",
+  "description": "Lightweight and programmable zoom mod. Originally a fork of OkZoomer v4",
   "authors": [
     "lynxize",
     "EnnuiL"
   ],
   "contact": {
-    "issues": "https://github.com/lynxize/FabriZoom/issues",
-    "sources": "https://github.com/lynxize/FabriZoom"
+    "issues": "https://github.com/lynxize/scope/issues",
+    "sources": "https://github.com/lynxize/scope"
   },
   "license": "MIT",
-  "icon": "assets/fabrizoom/icon.png",
+  "icon": "assets/scope/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
       {
         "adapter": "kotlin",
-        "value": "dev.lynxize.fabrizoom.fabric.FabricEntrypoint"
+        "value": "dev.lynxize.scopemod.fabric.FabricEntrypoint"
       }
     ],
     "modmenu": [
-      "dev.lynxize.fabrizoom.fabric.ModMenuIntegration"
+      "dev.lynxize.scopemod.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [
-    "fabrizoom.mixins.json"
+    "scope.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.19",

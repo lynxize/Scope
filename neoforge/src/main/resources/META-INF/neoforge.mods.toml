@@ -1,34 +1,34 @@
 modLoader = "kotlinforforge"
 loaderVersion = "[6,)"
-issueTrackerURL = "https://github.com/lynxize/fabrizoom/issues"
+issueTrackerURL = "https://github.com/lynxize/scope/issues"
 license = "MIT"
 
 [[mods]]
-modId = "fabrizoom"
+modId = "scope"
 version = "$mod_version"
-displayName = "FabriZoom"
+displayName = "Scope"
 authors = "lynxize, EnnuiL"
-description = "Lightweight, cross-platform, configurable zoom. Fork of OkZoomer v4"
-logoFile = "assets/fabrizoom/icon.png"
+description = "Lightweight and programmable zoom mod. Originally a fork of OkZoomer v4"
+logoFile = "assets/scope/icon.png"
 
 [[mixins]]
-config = "fabrizoom.mixins.json"
+config = "scope.mixins.json"
 
-[[dependencies.fabrizoom]]
+[[dependencies.scope]]
 modId = "neoforge"
 mandatory = true
 versionRange = "[26.2.0.0,)"
 ordering = "NONE"
 side = "CLIENT"
 
-[[dependencies.fabrizoom]]
+[[dependencies.scope]]
 modId = "minecraft"
 mandatory = true
 versionRange = "[26.2]"
 ordering = "NONE"
 side = "CLIENT"
 
-[[dependencies.fabrizoom]]
+[[dependencies.scope]]
 modId = "yet_another_config_lib_v3"
 mandatory = true
 versionRange = "[3.9,)"

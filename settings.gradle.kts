@@ -16,6 +16,6 @@ pluginManagement {
 	}
 }
 
-rootProject.name = "fabrizoom"
+rootProject.name = "Scope"
 
 include("common", "fabric", "neoforge")
