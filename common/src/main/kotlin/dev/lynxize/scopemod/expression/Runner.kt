@@ -44,19 +44,19 @@ object Runner {
 	@Suppress("NOTHING_TO_INLINE")
 	context(ctx: EvaluationContext)
 	private inline fun evalNode(node: AstNode): Float = when (node) {
-		is Constant -> return node.value
-		is Identifier -> return ctx.constants[node.name] ?: run {
+		is AstNode.Constant -> return node.value
+		is AstNode.Identifier -> return ctx.constants[node.name] ?: run {
 			throw ExecutionError("Unknown constant '${node.name}'")
 		}
 
-		is PrefixExpression -> {
+		is AstNode.PrefixExpression -> {
 			when (node.type) {
 				TokenType.Minus -> return -eval(node.operand)
 				else -> throw ExecutionError("Unsupported prefix operator '${node.type}'")
 			}
 		}
 
-		is OperatorExpression -> {
+		is AstNode.OperatorExpression -> {
 			val left = eval(node.left)
 			val right = eval(node.right)
 
@@ -71,7 +71,7 @@ object Runner {
 			}
 		}
 
-		is FunctionCall -> {
+		is AstNode.FunctionCall -> {
 			val func =
 				ctx.functions[node.function] ?: throw ExecutionError("Unknown function '${node.function}'")
 
