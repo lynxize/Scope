@@ -3,7 +3,7 @@
   "id": "scope",
   "version": "$version",
   "name": "Scope",
-  "description": "Lightweight and programmable zoom mod. Originally a fork of OkZoomer v4",
+  "description": "Lightweight and programmable zoom mod",
   "authors": [
     "lynxize",
     "EnnuiL"
@@ -13,7 +13,7 @@
     "sources": "https://github.com/lynxize/scope"
   },
   "license": "MIT",
-  "icon": "assets/scope/icon.png",
+  "icon": "assets/scope/scope.png",
   "environment": "client",
   "entrypoints": {
     "client": [

@@ -8,8 +8,8 @@ modId = "scope"
 version = "$mod_version"
 displayName = "Scope"
 authors = "lynxize, EnnuiL"
-description = "Lightweight and programmable zoom mod. Originally a fork of OkZoomer v4"
-logoFile = "assets/scope/icon.png"
+description = "Lightweight and programmable zoom mod"
+logoFile = "assets/scope/scope.png"
 
 [[mixins]]
 config = "scope.mixins.json"
