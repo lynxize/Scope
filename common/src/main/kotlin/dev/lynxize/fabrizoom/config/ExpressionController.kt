@@ -5,7 +5,7 @@ import dev.isxander.yacl3.gui.controllers.string.IStringController
 import dev.lynxize.fabrizoom.expression.Expressions
 import net.minecraft.network.chat.Component
 
-// syntax highlighting for the expressions
+// provides syntax highlighting for the expressions
 class ExpressionController(
 	val option: Option<String>,
 	val extraConstants: Set<String>,

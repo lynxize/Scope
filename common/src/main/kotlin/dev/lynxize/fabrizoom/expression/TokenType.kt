@@ -8,5 +8,5 @@ enum class TokenType {
 	Number,
 	Identifier,
 
-	Eof,
+	End,
 }

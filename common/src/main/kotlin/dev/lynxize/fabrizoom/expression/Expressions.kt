@@ -140,7 +140,7 @@ object Expressions {
 				TokenType.Number -> TextColor.LIGHT_PURPLE
 				TokenType.Minus, TokenType.Plus, TokenType.Caret, TokenType.Slash, TokenType.Star -> TextColor.GOLD
 				TokenType.LeftParen, TokenType.RightParen, TokenType.Comma -> TextColor.GRAY
-				TokenType.Eof -> TextColor.BLACK
+				TokenType.End -> TextColor.BLACK
 				TokenType.Identifier -> {
 					// best effort, not perfect because there's no great way to tell
 					// whether this ident is a function call or constant
