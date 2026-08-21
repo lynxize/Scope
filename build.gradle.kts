@@ -33,7 +33,7 @@ subprojects {
 	}
 
 	tasks.withType<Jar> {
-		from("LICENSE")
+		from(rootProject.projectDir.resolve("LICENSE"))
 		archiveClassifier.set("dev")
 	}
 }

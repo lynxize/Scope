@@ -14,7 +14,6 @@ dependencies {
 	implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:${property("kotlinx_json_version")}")
 }
 
-// todo: this shouldn't be needed, figure out why it's trying to add so many entries
 tasks.shadowJar {
-	isZip64 = true
+	enabled = false
 }
