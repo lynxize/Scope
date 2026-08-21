@@ -13,6 +13,7 @@ object Parser {
 		TokenType.Minus to BinaryOperatorParseRule(Precedence.Sum),
 		TokenType.Star to BinaryOperatorParseRule(Precedence.Product),
 		TokenType.Slash to BinaryOperatorParseRule(Precedence.Product),
+		TokenType.Percent to BinaryOperatorParseRule(Precedence.Product),
 		TokenType.Caret to BinaryOperatorParseRule(Precedence.Exponent, true),
 		TokenType.LeftParen to FunctionCallParseRule()
 	)

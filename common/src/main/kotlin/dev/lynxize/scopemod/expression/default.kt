@@ -4,7 +4,9 @@ import net.minecraft.util.Mth.approach
 import net.minecraft.util.Mth.lerp
 import java.lang.Math.clamp
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.cos
+import kotlin.math.floor
 import kotlin.math.log
 import kotlin.math.max
 import kotlin.math.min
@@ -32,6 +34,14 @@ val defaultFunctions = arrayOf(
 		name = "clamp",
 		argCount = 3
 	) { args -> clamp(args[0], args[1], args[2]) },
+	Function(
+		name = "ceil",
+		argCount = 1
+	) { args -> ceil(args[0])},
+	Function(
+		name = "floor",
+		argCount = 1
+	) { args -> floor(args[0])},
 	Function(
 		name = "sqrt",
 		argCount = 1

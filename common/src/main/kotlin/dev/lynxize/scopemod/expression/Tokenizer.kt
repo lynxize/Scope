@@ -31,6 +31,7 @@ object Tokenizer {
 		'*' -> addToken(TokenType.Star)
 		'^' -> addToken(TokenType.Caret)
 		'/' -> addToken(TokenType.Slash)
+		'%' -> addToken(TokenType.Percent)
 		else if c.isWhitespace() -> {}
 		else -> {
 			if (c.isDigit()) scanNumber()

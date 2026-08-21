@@ -65,6 +65,7 @@ object Runner {
 				TokenType.Minus -> left - right
 				TokenType.Star -> left * right
 				TokenType.Slash -> left / right
+				TokenType.Percent -> left % right
 				TokenType.Caret -> left.toDouble().pow(right.toDouble()).toFloat()
 				else -> throw ExecutionError("Unsupported infix operator '${node.type}'")
 			}
