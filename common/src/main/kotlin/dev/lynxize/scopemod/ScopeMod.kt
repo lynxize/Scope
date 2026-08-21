@@ -41,24 +41,5 @@ object ScopeMod {
 			client.setScreenAndShow(createConfigScreen(null))
 			shouldOpenConfigScreen = false
 		}
-
-		// todo: should probably check this more often than per tick for responsiveness
-		// (though stepping would need to account for frame time)
-		if (ZoomLogic.isZooming) {
-			if (Keybinds.decreaseZoom.isDown) ZoomLogic.stepZoomDivisor(false)
-			if (Keybinds.increaseZoom.isDown) ZoomLogic.stepZoomDivisor(true)
-			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
-				ZoomLogic.targetZoomDivisor = ConfigHandler.values.targetZoomDivisor
-		}
-
-		if (ConfigHandler.values.playSoundOnZoom) {
-			if (!ZoomLogic.isZooming && Keybinds.zoom.isDown)
-				client.player?.playSound(SoundEvents.SPYGLASS_USE, 1f, 1f)
-
-			if (ZoomLogic.isZooming && !Keybinds.zoom.isDown)
-				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
-		}
-
-		ZoomLogic.isZooming = Keybinds.zoom.isDown
 	}
 }

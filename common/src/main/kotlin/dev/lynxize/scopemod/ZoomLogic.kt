@@ -4,7 +4,9 @@ import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Function
+import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.SmoothDouble
 import org.joml.Vector2d
 
@@ -21,18 +23,42 @@ object ZoomLogic {
 	private var mouseSmootherY = SmoothDouble()
 
 	fun update(delta: Float) {
+		updateZoomState(delta)
+		updateZoomMultiplier(delta)
+		updateOverlayAlpha(delta)
+
 		if (!isZooming) {
 			this.mouseSmootherX.reset()
 			this.mouseSmootherY.reset()
 		}
+	}
 
+	fun updateZoomState(delta: Float) {
+		if (isZooming) {
+			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta)
+			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(delta)
+			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
+				targetZoomDivisor = values.targetZoomDivisor
+		}
+
+		if (values.playSoundOnZoom) {
+			val client = Minecraft.getInstance()
+
+			if (!isZooming && Keybinds.zoom.isDown)
+				client.player?.playSound(SoundEvents.SPYGLASS_USE, 1f, 1f)
+
+			if (isZooming && !Keybinds.zoom.isDown)
+				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
+		}
+
+		isZooming = Keybinds.zoom.isDown
+	}
+
+	fun updateZoomMultiplier(delta: Float) {
 		val previousZoomFovMultiplier = zoomFovMultiplier
-		val previousOverlayAlpha = overlayAlpha
-
 		val targetZoomMultiplier = if (isZooming) 1f / targetZoomDivisor else 1f
-		val targetOverlayAlpha = if (isZooming) 0.2f else 0f
 
-		val constants = mutableMapOf(
+		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
 			"previous" to previousZoomFovMultiplier,
 			"current" to zoomFovMultiplier,
@@ -53,11 +79,22 @@ object ZoomLogic {
 			zoomMultiplierExpression,
 			constants
 		) ?: previousZoomFovMultiplier
+	}
 
-		constants["target"] = targetOverlayAlpha
-		constants["previous"] = previousOverlayAlpha
-		constants["current"] = overlayAlpha
-		constants["target_zoom_multiplier"] = targetZoomMultiplier
+	fun updateOverlayAlpha(delta: Float) {
+		val previousOverlayAlpha = overlayAlpha
+		val targetOverlayAlpha = if (isZooming) 0.2f else 0f
+
+		val constants = mapOf(
+			"zooming" to if (isZooming) 1f else -1f,
+			"previous" to previousOverlayAlpha,
+			"current" to overlayAlpha,
+			"target" to  targetOverlayAlpha,
+			"linear_step" to values.linearStep,
+			"smooth_multiplier" to values.smoothMultiplier,
+			"time_delta" to delta,
+			"target_zoom_multiplier" to if (isZooming) 1f / targetZoomDivisor else 1f
+		)
 
 		val overlayAlphaExpression = when (values.transition) {
 			ZoomTransition.INSTANT -> "target"
@@ -132,12 +169,10 @@ object ZoomLogic {
 	}
 
 	@JvmStatic
-	fun stepZoomDivisor(increase: Boolean) {
+	fun stepZoomDivisor(delta: Float) {
 		if (!isZooming) return
 
-		val newZoomDivisor = targetZoomDivisor +
-				if (increase) values.scrollStep
-				else -values.scrollStep
+		val newZoomDivisor = targetZoomDivisor + delta * values.scrollMultiplier
 
 		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}

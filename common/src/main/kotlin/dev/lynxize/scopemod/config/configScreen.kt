@@ -147,24 +147,6 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			.build()
 	)
 	.option(
-		Option.createBuilder<ZoomOverlay>()
-			.name(Component.translatable("config.scope.general.overlay"))
-			.description(OptionDescription.of(Component.translatable("config.scope.general.overlay.description")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values.overlay,
-					{ ConfigHandler.values.overlay },
-					{ value -> ConfigHandler.values.overlay = value }
-				)
-			)
-			.controller { option ->
-				EnumControllerBuilder.create(option)
-					.enumClass(ZoomOverlay::class.java)
-					.formatValue { e: ZoomOverlay -> Component.translatable(e.translationKey) }
-			}
-			.build()
-	)
-	.option(
 		Option.createBuilder<Boolean>()
 			.name(Component.translatable("config.scope.general.zoomscroll"))
 			.description(OptionDescription.of(Component.translatable("config.scope.general.zoomscroll.description")))
@@ -181,6 +163,22 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			.build()
 	)
 	.option(
+		Option.createBuilder<Float>()
+			.name(Component.translatable("config.scope.general.scrollmultiplier"))
+			.description(OptionDescription.of(Component.translatable("config.scope.general.scrollmultiplier.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.scrollMultiplier,
+					{ ConfigHandler.values.scrollMultiplier },
+					{ value -> ConfigHandler.values.scrollMultiplier = value }
+				)
+			)
+			.customController { option ->
+				FloatSliderController(option, 0.1f, 3f, 0.1f)
+			}
+			.build()
+	)
+	.option(
 		Option.createBuilder<Boolean>()
 			.name(Component.translatable("config.scope.general.zoomsound"))
 			.description(OptionDescription.of(Component.translatable("config.scope.general.zoomsound.description")))
@@ -193,6 +191,24 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			)
 			.customController { option ->
 				TickBoxController(option)
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<ZoomOverlay>()
+			.name(Component.translatable("config.scope.general.overlay"))
+			.description(OptionDescription.of(Component.translatable("config.scope.general.overlay.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.overlay,
+					{ ConfigHandler.values.overlay },
+					{ value -> ConfigHandler.values.overlay = value }
+				)
+			)
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(ZoomOverlay::class.java)
+					.formatValue { e: ZoomOverlay -> Component.translatable(e.translationKey) }
 			}
 			.build()
 	)

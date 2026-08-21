@@ -16,7 +16,7 @@ data class ConfigurableValuesV4(
 
 	var playSoundOnZoom: Boolean = true,
 	var scrollToZoom: Boolean = true,
-	var scrollStep: Float = 1f,
+	var scrollMultiplier: Float = 1f,
 
 	var linearStep: Float = 0.3f,
 	var smoothMultiplier: Float = 0.7f,
@@ -71,7 +71,7 @@ data class ConfigurableValuesV3(
 		maximumZoomDivisor = maximumZoomDivisor,
 		playSoundOnZoom = zoomSound,
 		smoothMultiplier = smoothMultiplier,
-		scrollStep = scrollStep,
+		scrollMultiplier = scrollStep,
 		scrollToZoom = zoomScroll,
 		overlay = zoomOverlay,
 		transition = transition,

@@ -29,7 +29,7 @@ public class ScrollWheelHandlerMixin {
 		if (this.accumulatedScrollY == 0.0 || !ZoomLogic.isZooming() || !ConfigHandler.getValues().getScrollToZoom())
 			return;
 
-		ZoomLogic.stepZoomDivisor(this.accumulatedScrollY > 0.0);
+		ZoomLogic.stepZoomDivisor((float) this.accumulatedScrollY);
 		ci.cancel();
 	}
 }
