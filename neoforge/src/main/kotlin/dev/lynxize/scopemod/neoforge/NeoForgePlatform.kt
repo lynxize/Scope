@@ -2,12 +2,13 @@ package dev.lynxize.scopemod.neoforge
 
 import dev.lynxize.scopemod.Keybinds
 import dev.lynxize.scopemod.ModPlatform
+import dev.lynxize.scopemod.ScopeMod
 import dev.lynxize.scopemod.commands
-import dev.lynxize.scopemod.config.createConfigScreen
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.commands.CommandSourceStack
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.fml.ModContainer
+import net.neoforged.fml.ModList
 import net.neoforged.fml.ModLoadingContext
 import net.neoforged.fml.loading.FMLPaths
 import net.neoforged.neoforge.client.event.ClientTickEvent
@@ -35,6 +36,10 @@ class NeoForgePlatform : ModPlatform {
 		onFrameCallback = onFrame
 	}
 
+	override fun isYaclPresent(): Boolean {
+		return ModList.get().isLoaded("yet_another_config_lib_v3")
+	}
+
 	override fun init() {
 		NeoForge.EVENT_BUS.register(object {
 			@SubscribeEvent
@@ -60,7 +65,7 @@ class NeoForgePlatform : ModPlatform {
 
 		ModLoadingContext.get().registerExtensionPoint(IConfigScreenFactory::class.java) {
 			IConfigScreenFactory { _: ModContainer, parent: Screen? ->
-				createConfigScreen(parent)
+				ScopeMod.getConfigScreen(parent)
 			}
 		}
 	}

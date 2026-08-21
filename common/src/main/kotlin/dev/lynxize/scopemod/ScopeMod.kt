@@ -1,10 +1,11 @@
 package dev.lynxize.scopemod
 
+import dev.lynxize.scopemod.config.ConfigFallbackScreen
 import dev.lynxize.scopemod.config.ConfigHandler
-import dev.lynxize.scopemod.config.createConfigScreen
+import dev.lynxize.scopemod.config.createYaclConfigScreen
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.screens.Screen
 import net.minecraft.resources.Identifier
-import net.minecraft.sounds.SoundEvents
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 
@@ -34,12 +35,16 @@ object ScopeMod {
 	}
 
 	private fun onClientTick() {
-		val client = Minecraft.getInstance()
-
+		// exists because opening a screen in the context of a command is pain
 		if (shouldOpenConfigScreen) {
-			// exists because opening a screen in the context of a command is pain
-			client.setScreenAndShow(createConfigScreen(null))
+			val client = Minecraft.getInstance()
+			client.setScreenAndShow(getConfigScreen())
 			shouldOpenConfigScreen = false
 		}
+	}
+
+	fun getConfigScreen(parent: Screen? = null): Screen {
+		return if (platform.isYaclPresent()) createYaclConfigScreen(parent)
+		else ConfigFallbackScreen(parent)
 	}
 }

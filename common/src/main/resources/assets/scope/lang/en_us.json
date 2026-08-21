@@ -62,6 +62,12 @@
   "config.scope.advanced.debug": "Enable Debug Mode",
   "config.scope.advanced.debug.description": "Enables debug commands, among other things",
 
+  "config.scope.fallback.title": "YetAnotherConfigLib Required",
+  "config.scope.fallback.description.1": "Scope's config screen requires YACL, which was not found.",
+  "config.scope.fallback.description.2": "Though not recommended, you can also edit the config file directly.",
+  "config.scope.fallback.getyacl": "Download YACL",
+  "config.scope.fallback.close": "Close",
+
   "transition.scope.linear": "Linear",
   "transition.scope.smooth": "Smooth",
   "transition.scope.custom": "Custom",

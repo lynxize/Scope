@@ -28,6 +28,10 @@ class FabricPlatform : ModPlatform {
 		onFrameCallback = onFrame
 	}
 
+	override fun isYaclPresent(): Boolean {
+		return FabricLoader.getInstance().isModLoaded("yet_another_config_lib_v3")
+	}
+
 	override fun init() {
 		ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
 			dispatcher.register(commands<FabricClientCommandSource>(

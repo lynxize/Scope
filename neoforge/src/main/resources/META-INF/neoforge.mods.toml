@@ -16,21 +16,19 @@ config = "scope.mixins.json"
 
 [[dependencies.scope]]
 modId = "neoforge"
-mandatory = true
 versionRange = "[26.2.0.0,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.scope]]
 modId = "minecraft"
-mandatory = true
 versionRange = "[26.2]"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.scope]]
 modId = "yet_another_config_lib_v3"
-mandatory = true
+type = "optional"
 versionRange = "[3.9,)"
 ordering = "NONE"
 side = "CLIENT"

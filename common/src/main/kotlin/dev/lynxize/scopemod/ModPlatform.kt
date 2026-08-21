@@ -7,6 +7,7 @@ interface ModPlatform {
 
 	fun init()
 	fun getConfigPath(): Path
+	fun isYaclPresent(): Boolean
 	fun setTickCallback(onTick: () -> Unit)
 	fun setFrameCallback(onFrame: (Float) -> Unit)
 }

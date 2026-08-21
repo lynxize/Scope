@@ -35,7 +35,7 @@ import net.minecraft.network.chat.TextColor
 // todo: I don't like having global state like this tbh
 private var selectedPreset = Presets.DEFAULT
 
-fun createConfigScreen(parent: Screen?): Screen {
+internal fun createYaclConfigScreen(parent: Screen?): Screen {
 	return YetAnotherConfigLib.createBuilder()
 		.title(Component.literal("config.scope.title"))
 		.category(
