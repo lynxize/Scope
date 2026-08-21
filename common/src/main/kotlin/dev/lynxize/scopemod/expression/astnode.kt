@@ -11,17 +11,17 @@ data class OperatorExpression(
 	val type: TokenType,
 	val left: AstNode,
 	val right: AstNode
-): AstNode
+) : AstNode
 
 data class Identifier(
 	val name: String
-): AstNode
+) : AstNode
 
 data class Constant(
 	val value: Float,
-): AstNode
+) : AstNode
 
 data class FunctionCall(
 	val function: String,
 	val arguments: List<AstNode>
-): AstNode
+) : AstNode

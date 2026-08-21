@@ -3,7 +3,7 @@ package dev.lynxize.scopemod
 import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
-import dev.lynxize.scopemod.expression.Runner
+import dev.lynxize.scopemod.expression.Function
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.util.SmoothDouble
 import org.joml.Vector2d
@@ -88,7 +88,7 @@ object ZoomLogic {
 		// the smoothers are a bit annoying because they have state and aren't really possible
 		// to emulate through plain expressions, so we just expose it as a function
 		val functions = mutableMapOf(
-			"smooth" to Runner.Function(
+			"smooth" to Function(
 				name = "smooth",
 				argCount = 2
 			) { args ->
@@ -99,7 +99,7 @@ object ZoomLogic {
 			}
 		)
 
-		val expression = when(values.mouseMode) {
+		val expression = when (values.mouseMode) {
 			ZoomMouseMode.SENSITIVITY -> "mouse_delta*vanilla_sensitivity*sensitivity"
 			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta*vanilla_sensitivity*sensitivity,time_delta*cinematic_multiplier)"
 			ZoomMouseMode.CUSTOM -> values.customMouseModeExpression
@@ -113,7 +113,7 @@ object ZoomLogic {
 
 		// swap out x for y
 		constants["mouse_delta"] = vanillaDeltaY.toFloat()
-		functions["smooth"] = Runner.Function(
+		functions["smooth"] = Function(
 			name = "smooth",
 			argCount = 2
 		) { args ->
@@ -136,8 +136,8 @@ object ZoomLogic {
 		if (!isZooming) return
 
 		val newZoomDivisor = targetZoomDivisor +
-			if (increase) values.scrollStep
-			else -values.scrollStep
+				if (increase) values.scrollStep
+				else -values.scrollStep
 
 		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}

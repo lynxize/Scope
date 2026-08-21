@@ -2,7 +2,7 @@ package dev.lynxize.scopemod
 
 import java.nio.file.Path
 
-interface Platform {
+interface ModPlatform {
 	val platformName: String
 
 	fun init()

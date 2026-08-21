@@ -25,6 +25,7 @@ object Parser {
 		return result
 	}
 
+	@Suppress("CanBeParameter")
 	class ParseContext(val tokens: List<Token>) {
 		val iter = tokens.iterator()
 		val read = ArrayDeque<Token>()
@@ -35,7 +36,8 @@ object Parser {
 	fun parseExpression(precedence: Precedence = Precedence.lowest): AstNode {
 		var token = consumeToken()
 
-		val prefixRule = prefixParseRules[token.type] ?: throw ParseError("Couldn't parse token '${token.lexeme}' (${token.type})")
+		val prefixRule =
+			prefixParseRules[token.type] ?: throw ParseError("Couldn't parse token '${token.lexeme}' (${token.type})")
 		var left = prefixRule.parse(this, token)
 
 		while (precedence < ctx.currentPrecedence) {
@@ -50,7 +52,7 @@ object Parser {
 	context(ctx: ParseContext)
 	fun consumeExpectedToken(type: TokenType): Token {
 		val found = peekToken()
-		if(found.type != type) throw ParseError("Expected $type found $found")
+		if (found.type != type) throw ParseError("Expected $type found $found")
 
 		return consumeToken()
 	}

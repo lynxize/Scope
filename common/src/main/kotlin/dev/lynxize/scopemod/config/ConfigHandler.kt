@@ -5,13 +5,10 @@ import dev.lynxize.scopemod.ScopeMod.logger
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
-import kotlinx.serialization.json.encodeToStream
-import java.nio.file.StandardOpenOption
-import kotlin.io.path.outputStream
 import kotlin.io.path.readText
+import kotlin.io.path.writeText
 
 
-@OptIn(ExperimentalSerializationApi::class)
 object ConfigHandler {
 	@JvmStatic
 	var values: ConfigurableValues = ConfigurableValues()
@@ -21,6 +18,7 @@ object ConfigHandler {
 		allowTrailingComma = true
 		prettyPrint = true
 		ignoreUnknownKeys = true
+		@OptIn(ExperimentalSerializationApi::class)
 		namingStrategy = JsonNamingStrategy.SnakeCase
 	}
 
@@ -30,12 +28,8 @@ object ConfigHandler {
 
 	fun saveConfig() {
 		try {
-			json.encodeToStream(
-				values,
-				ScopeMod.platform.getConfigPath().outputStream(
-					StandardOpenOption.TRUNCATE_EXISTING,
-					StandardOpenOption.CREATE
-				)
+			ScopeMod.platform.getConfigPath().writeText(
+				json.encodeToString(values)
 			)
 			logger.info("Saved configuration")
 		} catch (e: Exception) {

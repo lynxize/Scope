@@ -17,7 +17,9 @@ import dev.lynxize.scopemod.ZoomMouseMode
 import dev.lynxize.scopemod.ZoomOverlay
 import dev.lynxize.scopemod.ZoomTransition
 import dev.lynxize.scopemod.expression.Expressions
-import dev.lynxize.scopemod.expression.Runner
+import dev.lynxize.scopemod.expression.Function
+import dev.lynxize.scopemod.expression.defaultConstants
+import dev.lynxize.scopemod.expression.defaultFunctions
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
@@ -63,11 +65,13 @@ private fun presetOptions() = OptionGroup.createBuilder()
 		Option.createBuilder<Presets>()
 			.name(Component.translatable("config.scope.preset.select"))
 			.description(OptionDescription.of(Component.translatable("config.scope.preset.select.description")))
-			.stateManager(StateManager.createInstant(Binding.generic(
-				Presets.CUSTOM,
-				{ selectedPreset },
-				{ value -> selectedPreset = value }
-			)))
+			.stateManager(StateManager.createInstant(
+				Binding.generic(
+					Presets.CUSTOM,
+					{ selectedPreset },
+					{ value -> selectedPreset = value }
+				)
+			))
 			.controller { option ->
 				EnumControllerBuilder.create(option)
 					.enumClass(Presets::class.java)
@@ -307,12 +311,26 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 
 private fun customExpressionOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.scope.expression.title"))
-	.description(OptionDescription.of(Component.translatable("config.scope.expression.overview")
-		.append(Component.translatable("config.scope.expression.default_functions").withStyle(ChatFormatting.BOLD))
-		.append(Component.literal(Runner.defaultFunctions.keys.joinToString("\n") {"  $it"}).withColor(TextColor.GREEN))
-		.append(Component.translatable("config.scope.expression.default_constants").withStyle(ChatFormatting.BOLD))
-		.append(Component.literal(Runner.defaultConstants.keys.joinToString("\n") {"  $it"}).withColor(TextColor.AQUA))
-	))
+	.description(
+		OptionDescription.of(
+			Component.translatable("config.scope.expression.overview")
+				.append(
+					Component.translatable("config.scope.expression.default_functions").withStyle(ChatFormatting.BOLD)
+				)
+				.append(
+					Component.literal(defaultFunctions.keys.joinToString("\n") { "  $it" })
+						.withColor(TextColor.GREEN)
+				)
+				.append(
+					Component.translatable("config.scope.expression.default_constants")
+						.withStyle(ChatFormatting.BOLD)
+				)
+				.append(
+					Component.literal(defaultConstants.keys.joinToString("\n") { "  $it" })
+						.withColor(TextColor.AQUA)
+				)
+		)
+	)
 	.option(
 		expressionOption(
 			Component.translatable("config.scope.expression.zoommultiplier"),
@@ -323,7 +341,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			),
 			listOf(
-					"target", "current", "previous", "zooming", "linear_step", "smooth_multiplier", "time_delta"
+				"target", "current", "previous", "zooming", "linear_step", "smooth_multiplier", "time_delta"
 			)
 		)
 	)
@@ -393,25 +411,27 @@ private fun expressionOption(
 		builder.text(baseDescription)
 
 		// build dummy functions to validate with
-		val validationExtraFunctions = mutableMapOf<String, Runner.Function>()
+		val validationExtraFunctions = mutableMapOf<String, Function>()
 		if (functions.isNotEmpty()) {
 			builder.text(Component.literal("\n"))
-			builder.text(Component
-				.translatable("config.scope.expression.additional_functions")
-				.withStyle(ChatFormatting.BOLD)
+			builder.text(
+				Component
+					.translatable("config.scope.expression.additional_functions")
+					.withStyle(ChatFormatting.BOLD)
 			)
 		}
 		for ((name, argCount) in functions) {
 			builder.text(Component.literal("  $name").withColor(TextColor.GREEN))
-			validationExtraFunctions[name] = Runner.Function(name, argCount) { it -> 0f }
+			validationExtraFunctions[name] = Function(name, argCount) { 0f }
 		}
 
 		val validationExtraConstants = mutableMapOf<String, Float>()
 		if (constants.isNotEmpty()) {
 			builder.text(Component.literal("\n"))
-			builder.text(Component
-				.translatable("config.scope.expression.additional_constants")
-				.withStyle(ChatFormatting.BOLD)
+			builder.text(
+				Component
+					.translatable("config.scope.expression.additional_constants")
+					.withStyle(ChatFormatting.BOLD)
 			)
 		}
 		for (name in constants) {
@@ -421,7 +441,7 @@ private fun expressionOption(
 
 		builder.text(Component.literal("\n"))
 		builder.text(Component.translatable("config.scope.expression.status").withStyle(ChatFormatting.BOLD))
-		if(!Expressions.validate(src, validationExtraConstants, validationExtraFunctions)) {
+		if (!Expressions.validate(src, validationExtraConstants, validationExtraFunctions)) {
 			builder.text(Component.literal(Expressions.getErrorMessage(src)!!).withColor(TextColor.RED))
 		} else {
 			builder.text(Component.literal("Valid").withColor(TextColor.GREEN))
@@ -429,10 +449,12 @@ private fun expressionOption(
 
 		builder.build()
 	}
-	.customController { option -> ExpressionController(
-		option,
-		constants.toSet(),
-		functions.map { it.first }.toSet()
-	)}
+	.customController { option ->
+		ExpressionController(
+			option,
+			constants.toSet(),
+			functions.map { it.first }.toSet()
+		)
+	}
 	.binding(binding)
 	.build()

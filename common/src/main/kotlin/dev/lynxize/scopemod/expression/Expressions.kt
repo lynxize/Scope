@@ -22,7 +22,7 @@ object Expressions {
 	private class TwoMapsInATrenchcoat<K, V>(
 		val base: Map<K, V>,
 		var additional: Map<K, V>
-	): Map<K, V> {
+	) : Map<K, V> {
 		override fun containsKey(key: K) = base.containsKey(key) || additional.containsKey(key)
 		override fun containsValue(value: V) = base.containsValue(value) || additional.containsValue(value)
 		override fun get(key: K): V? = additional[key] ?: base[key]
@@ -34,12 +34,12 @@ object Expressions {
 	}
 
 	private var functions = TwoMapsInATrenchcoat(
-		Runner.defaultFunctions,
+		defaultFunctions,
 		emptyMap(),
 	)
 
 	private var constants = TwoMapsInATrenchcoat(
-		Runner.defaultConstants,
+		defaultConstants,
 		emptyMap(),
 	)
 
@@ -65,7 +65,7 @@ object Expressions {
 	fun evaluate(
 		src: String,
 		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Runner.Function> = emptyMap(),
+		extraFunctions: Map<String, Function> = emptyMap(),
 	): Float? {
 		val ast = getOrParse(src) ?: return null
 
@@ -85,7 +85,7 @@ object Expressions {
 	fun validate(
 		src: String,
 		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Runner.Function> = emptyMap()
+		extraFunctions: Map<String, Function> = emptyMap()
 	): Boolean {
 		// this works well enough for now. since there isn't real control flow
 		// everything is evaluated so this should be fine
@@ -96,7 +96,7 @@ object Expressions {
 	fun getErrorMessage(
 		src: String,
 		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Runner.Function> = emptyMap()
+		extraFunctions: Map<String, Function> = emptyMap()
 	): String? {
 		return try {
 			constants.additional = extraConstants
@@ -136,19 +136,21 @@ object Expressions {
 			if (spaces > 0) component.append(" ".repeat(spaces))
 			remainingSrc = trimmed.removePrefix(lexeme)
 
-			component.append(Component.literal(lexeme).withColor(when (type) {
-				TokenType.Number -> TextColor.LIGHT_PURPLE
-				TokenType.Minus, TokenType.Plus, TokenType.Caret, TokenType.Slash, TokenType.Star -> TextColor.GOLD
-				TokenType.LeftParen, TokenType.RightParen, TokenType.Comma -> TextColor.GRAY
-				TokenType.End -> TextColor.BLACK
-				TokenType.Identifier -> {
-					// best effort, not perfect because there's no great way to tell
-					// whether this ident is a function call or constant
-					if (constants.base.containsKey(lexeme) || extraConstants.contains(lexeme)) TextColor.AQUA
-					else if (functions.base.containsKey(lexeme) || extraFunctions.contains(lexeme)) TextColor.GREEN
-					else TextColor.RED
+			component.append(Component.literal(lexeme).withColor(
+				when (type) {
+					TokenType.Number -> TextColor.LIGHT_PURPLE
+					TokenType.Minus, TokenType.Plus, TokenType.Caret, TokenType.Slash, TokenType.Star -> TextColor.GOLD
+					TokenType.LeftParen, TokenType.RightParen, TokenType.Comma -> TextColor.GRAY
+					TokenType.End -> TextColor.BLACK
+					TokenType.Identifier -> {
+						// best effort, not perfect because there's no great way to tell
+						// whether this ident is a function call or constant
+						if (constants.base.containsKey(lexeme) || extraConstants.contains(lexeme)) TextColor.AQUA
+						else if (functions.base.containsKey(lexeme) || extraFunctions.contains(lexeme)) TextColor.GREEN
+						else TextColor.RED
+					}
 				}
-			}))
+			))
 		}
 
 		return component

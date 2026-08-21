@@ -1,7 +1,7 @@
 package dev.lynxize.scopemod.neoforge
 
 import dev.lynxize.scopemod.Keybinds
-import dev.lynxize.scopemod.Platform
+import dev.lynxize.scopemod.ModPlatform
 import dev.lynxize.scopemod.commands
 import dev.lynxize.scopemod.config.createConfigScreen
 import net.minecraft.client.gui.screens.Screen
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.common.NeoForge
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_CONTEXT
 import java.nio.file.Path
 
-class NeoForgePlatform : Platform {
+class NeoForgePlatform : ModPlatform {
 	override val platformName: String = "NeoForge"
 
 	private var onTickCallback: (() -> Unit)? = null

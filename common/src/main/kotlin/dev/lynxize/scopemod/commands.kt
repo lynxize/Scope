@@ -23,68 +23,77 @@ import kotlin.time.measureTime
 inline fun <reified T> commands(
 	crossinline sendMessage: T.(Component) -> Unit
 ): LiteralArgumentBuilder<T> = literal<T>(ScopeMod.MOD_ID)
-	.then(literal<T>("debug")
-		.requires { values.enableDebug }
-		.then(literal<T>("tokenize")
-			.then(argument<T, String>("src", StringArgumentType.string())
-				.executes { ctx ->
-					val src = ctx.getArgument("src", String::class.java)
-					val tokens = Tokenizer.tokenize(src)
+	.then(
+		literal<T>("debug")
+			.requires { values.enableDebug }
+			.then(
+				literal<T>("tokenize")
+				.then(
+					argument<T, String>("src", StringArgumentType.string())
+						.executes { ctx ->
+							val src = ctx.getArgument("src", String::class.java)
+							val tokens = Tokenizer.tokenize(src)
 
-					ctx.source.sendMessage(Component.literal(tokens.joinToString("\n")))
-					Command.SINGLE_SUCCESS
-				}
-			)
-		)
-		.then(literal<T>("parse")
-			.then(argument<T, String>("src", StringArgumentType.string())
-				.executes { ctx ->
-					val src = ctx.getArgument("src", String::class.java)
-					val tokens = Tokenizer.tokenize(src)
-					val ast = Parser.parse(tokens)
-
-					ctx.source.sendMessage(Component.literal(indentNested(ast.toString())))
-					Command.SINGLE_SUCCESS
-				}
-			)
-		)
-		.then(literal<T>("eval")
-			.then(argument<T, String>("src", StringArgumentType.string())
-				.executes { ctx ->
-					val src = ctx.getArgument("src", String::class.java)
-					val tokens = Tokenizer.tokenize(src)
-					val ast = Parser.parse(tokens)
-					val res = Runner.evaluate(ast)
-
-					ctx.source.sendMessage(Component.literal("Result: $res"))
-					Command.SINGLE_SUCCESS
-				}
-				.then(argument<T, Int>("runs", IntegerArgumentType.integer(1))
-					.executes { ctx ->
-						val src = ctx.getArgument("src", String::class.java)
-						val count = ctx.getArgument("runs", Int::class.java)
-
-						var res: Float? = null
-						val time = measureTime {
-							repeat(count) {
-								res = Expressions.evaluate(src)
-							}
+							ctx.source.sendMessage(Component.literal(tokens.joinToString("\n")))
+							Command.SINGLE_SUCCESS
 						}
-
-						ctx.source.sendMessage(Component.literal("Result: $res"))
-						ctx.source.sendMessage(Component.literal("$count runs took ${time.inWholeMicroseconds / 1000f}ms"))
-
-						Command.SINGLE_SUCCESS
-					}
 				)
 			)
-		)
+			.then(
+				literal<T>("parse")
+				.then(
+					argument<T, String>("src", StringArgumentType.string())
+						.executes { ctx ->
+							val src = ctx.getArgument("src", String::class.java)
+							val tokens = Tokenizer.tokenize(src)
+							val ast = Parser.parse(tokens)
+
+							ctx.source.sendMessage(Component.literal(indentNested(ast.toString())))
+							Command.SINGLE_SUCCESS
+						}
+				)
+			)
+			.then(
+				literal<T>("eval")
+				.then(
+					argument<T, String>("src", StringArgumentType.string())
+						.executes { ctx ->
+							val src = ctx.getArgument("src", String::class.java)
+							val tokens = Tokenizer.tokenize(src)
+							val ast = Parser.parse(tokens)
+							val res = Runner.evaluate(ast)
+
+							ctx.source.sendMessage(Component.literal("Result: $res"))
+							Command.SINGLE_SUCCESS
+						}
+						.then(
+							argument<T, Int>("runs", IntegerArgumentType.integer(1))
+								.executes { ctx ->
+									val src = ctx.getArgument("src", String::class.java)
+									val count = ctx.getArgument("runs", Int::class.java)
+
+									var res: Float? = null
+									val time = measureTime {
+										repeat(count) {
+											res = Expressions.evaluate(src)
+										}
+									}
+
+									ctx.source.sendMessage(Component.literal("Result: $res"))
+									ctx.source.sendMessage(Component.literal("$count runs took ${time.inWholeMicroseconds / 1000f}ms"))
+
+									Command.SINGLE_SUCCESS
+								}
+						)
+				)
+			)
 	)
-	.then(literal<T>("config")
-		.executes {
-			ScopeMod.shouldOpenConfigScreen = true
-			Command.SINGLE_SUCCESS
-		}
+	.then(
+		literal<T>("config")
+			.executes {
+				ScopeMod.shouldOpenConfigScreen = true
+				Command.SINGLE_SUCCESS
+			}
 	)
 
 

@@ -1,7 +1,7 @@
 package dev.lynxize.scopemod.fabric
 
 import dev.lynxize.scopemod.Keybinds
-import dev.lynxize.scopemod.Platform
+import dev.lynxize.scopemod.ModPlatform
 import dev.lynxize.scopemod.commands
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
@@ -12,7 +12,7 @@ import net.fabricmc.loader.api.FabricLoader
 import java.nio.file.Path
 
 
-class FabricPlatform : Platform {
+class FabricPlatform : ModPlatform {
 	override val platformName = "Fabric"
 
 	private var onTickCallback: (() -> Unit)? = null
@@ -35,8 +35,8 @@ class FabricPlatform : Platform {
 			))
 		}
 
-		LevelExtractionEvents.END_EXTRACTION.register { it ->
-			val delta = it.deltaTracker().realtimeDeltaTicks
+		LevelExtractionEvents.END_EXTRACTION.register { ctx ->
+			val delta = ctx.deltaTracker().realtimeDeltaTicks
 			onFrameCallback?.invoke(delta)
 		}
 

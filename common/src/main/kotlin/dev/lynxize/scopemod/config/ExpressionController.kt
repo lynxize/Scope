@@ -10,7 +10,7 @@ class ExpressionController(
 	val option: Option<String>,
 	val extraConstants: Set<String>,
 	val extraFunctions: Set<String>,
-): IStringController<String> {
+) : IStringController<String> {
 	override fun option(): Option<String> = option
 	override fun getString(): String = option.pendingValue()
 	override fun setFromString(value: String) = option.requestSet(value)

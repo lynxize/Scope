@@ -1,6 +1,6 @@
 package dev.lynxize.scopemod.expression
 
-enum class Precedence: Comparable<Precedence> {
+enum class Precedence : Comparable<Precedence> {
 	None,
 	Sum,
 	Product,

@@ -12,7 +12,7 @@ object ScopeMod {
 	const val MOD_ID = "scope"
 	val logger: Logger = LoggerFactory.getLogger("Scope")
 
-	lateinit var platform: Platform
+	lateinit var platform: ModPlatform
 
 	val ZOOM_OVERLAY = identifier("textures/zoom_overlay.png")
 
@@ -21,7 +21,9 @@ object ScopeMod {
 	fun identifier(path: String) = Identifier.fromNamespaceAndPath(MOD_ID, path)
 
 
-	fun init(platform: Platform) {
+	fun init(platform: ModPlatform) {
+		check(!this::platform.isInitialized)
+
 		logger.info("Scope on ${platform.platformName} :3")
 		this.platform = platform
 
@@ -40,7 +42,7 @@ object ScopeMod {
 			shouldOpenConfigScreen = false
 		}
 
-		// todo: might want to check this more often than per tick
+		// todo: should probably check this more often than per tick for responsiveness
 		// (though stepping would need to account for frame time)
 		if (ZoomLogic.isZooming) {
 			if (Keybinds.decreaseZoom.isDown) ZoomLogic.stepZoomDivisor(false)
