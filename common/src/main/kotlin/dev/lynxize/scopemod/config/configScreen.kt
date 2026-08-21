@@ -473,8 +473,9 @@ private fun expressionOption(
 
 		builder.text(Component.literal("\n"))
 		builder.text(Component.translatable("config.scope.expression.status").withStyle(ChatFormatting.BOLD))
-		if (!Expressions.validate(src, validationExtraConstants, validationExtraFunctions)) {
-			builder.text(Component.literal(Expressions.getErrorMessage(src)!!).withColor(TextColor.RED))
+		val msg = Expressions.validate(src, validationExtraConstants, validationExtraFunctions)
+		if (msg != null) {
+			builder.text(Component.literal(msg).withColor(TextColor.RED))
 		} else {
 			builder.text(Component.literal("Valid").withColor(TextColor.GREEN))
 		}

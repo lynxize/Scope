@@ -82,22 +82,13 @@ object Expressions {
 		}
 	}
 
+	/** Returns null if [src] is valid, otherwise returns an error message */
 	fun validate(
 		src: String,
 		extraConstants: Map<String, Float> = emptyMap(),
 		extraFunctions: Map<String, Function> = emptyMap()
-	): Boolean {
-		// this works well enough for now. since there isn't real control flow
-		// everything is evaluated so this should be fine
-		return evaluate(src, extraConstants, extraFunctions) != null
-	}
-
-	// maybe validate() should do this...
-	fun getErrorMessage(
-		src: String,
-		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Function> = emptyMap()
 	): String? {
+		// this is a lot slower than evaluate() since we're ignoring the cache
 		return try {
 			constants.additional = extraConstants
 			functions.additional = extraFunctions
