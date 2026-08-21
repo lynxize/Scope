@@ -25,7 +25,7 @@ data class ConfigurableValuesV4(
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
-	var transition: ZoomTransition = ZoomTransition.LINEAR,
+	var transition: ZoomTransition = ZoomTransition.SMOOTH,
 
 	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
 	var customOverlayAlphaExpression: String = "if(zooming,target,0)",
