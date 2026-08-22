@@ -26,6 +26,18 @@ enum class Presets(
 			overlay = ZoomOverlay.NONE,
 			transition = ZoomTransition.INSTANT,
 		)
+	),
+	OPTIFINE(
+		// honestly optifine's zoom is kinda gross
+		// not sure why anyone would actually want this
+		"preset.scope.optifine",
+		ConfigurableValues(
+			mouseMode = ZoomMouseMode.CINEMATIC,
+			transition = ZoomTransition.INSTANT,
+			scrollToZoom = false,
+			targetZoomDivisor = 4.5f,
+			cinematicMouseMultiplier = 3f
+		)
 	);
 
 	fun next(): Presets { // used for toggle button in gui
