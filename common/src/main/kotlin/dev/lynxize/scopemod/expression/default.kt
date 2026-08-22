@@ -37,11 +37,11 @@ val defaultFunctions = arrayOf(
 	Function(
 		name = "ceil",
 		argCount = 1
-	) { args -> ceil(args[0])},
+	) { args -> ceil(args[0]) },
 	Function(
 		name = "floor",
 		argCount = 1
-	) { args -> floor(args[0])},
+	) { args -> floor(args[0]) },
 	Function(
 		name = "sqrt",
 		argCount = 1

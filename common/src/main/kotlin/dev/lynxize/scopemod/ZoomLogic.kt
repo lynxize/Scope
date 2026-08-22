@@ -89,7 +89,7 @@ object ZoomLogic {
 			"zooming" to if (isZooming) 1f else -1f,
 			"previous" to previousOverlayAlpha,
 			"current" to overlayAlpha,
-			"target" to  targetOverlayAlpha,
+			"target" to targetOverlayAlpha,
 			"linear_step" to values.linearStep,
 			"smooth_multiplier" to values.smoothMultiplier,
 			"time_delta" to delta,
@@ -191,23 +191,19 @@ object ZoomLogic {
 
 	@JvmStatic
 	fun extractZoomOverlay(
-		context: GuiGraphicsExtractor,
-		gui: Overlay
+		graphics: GuiGraphicsExtractor,
+		overlayExtractor: OverlayExtractor
 	) = when (values.overlay) {
 		ZoomOverlay.VIGNETTE if zoomFovMultiplier < 0.99f ->
-			gui.invokeExtractTextureOverlay(context, ZOOM_OVERLAY, overlayAlpha)
+			overlayExtractor.invokeExtractTextureOverlay(graphics, ZOOM_OVERLAY, overlayAlpha)
 
 		// spyglass overlay temporarily handled in hud mixin, see comment there
 		/*
 		ZoomOverlay.SPYGLASS if isZooming -> {
 			// spyglass ignores alpha and instead has a scaling effect
 			// this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
-			val scale = Mth.clamp(
-				(1f / (values.targetZoomDivisor * zoomFovMultiplier)) + 0.125f,
-				0.5f,
-				1.125f
-			)
-			gui.invokeExtractSpyglassOverlay(context, scale)
+			val scale = Mth.clamp((1f / (values.targetZoomDivisor * zoomFovMultiplier)) + 0.125f, 0.5f, 1.125f)
+			overlayExtractor.invokeExtractSpyglassOverlay(context, scale)
 		}
 		 */
 		else -> {}

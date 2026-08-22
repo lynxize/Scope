@@ -1,7 +1,7 @@
 package dev.lynxize.scopemod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import dev.lynxize.scopemod.Overlay;
+import dev.lynxize.scopemod.OverlayExtractor;
 import dev.lynxize.scopemod.ZoomLogic;
 import dev.lynxize.scopemod.ZoomOverlay;
 import dev.lynxize.scopemod.config.ConfigHandler;
@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Hud.class)
-public abstract class HudMixin implements Overlay {
+public abstract class HudMixin implements OverlayExtractor {
 
 	@Invoker
 	public abstract void invokeExtractSpyglassOverlay(GuiGraphicsExtractor context, float scale);
