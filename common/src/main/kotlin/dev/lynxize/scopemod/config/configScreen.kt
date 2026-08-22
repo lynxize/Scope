@@ -90,7 +90,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 1f, 12f, 0.1f)
+				FloatSliderController(option, 1f, 4.5f, 0.1f)
 			}
 			.build()
 	)
@@ -106,7 +106,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 1f, 16f, 0.1f)
+				FloatSliderController(option, 5f, 16f, 0.1f)
 			}
 			.build()
 	)
