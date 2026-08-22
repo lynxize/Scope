@@ -19,17 +19,17 @@ data class ConfigurableValuesV4(
 	var scrollToZoom: Boolean = true,
 	var scrollMultiplier: Float = 1f,
 
-	var transitionTime: Float = 1.5f,
+	var transitionTime: Float = 0.3f,
 	var mouseSensitivity: Float = 1f,
 	var cinematicMouseMultiplier: Float = 5f,
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.BASIC,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
-	var transition: ZoomTransition = ZoomTransition.SMOOTH,
+	var transition: ZoomTransition = ZoomTransition.CUBIC,
 
-	var customZoomMultiplierExpression: String = ZoomTransition.LINEAR.expression!!,
-	var customOverlayAlphaExpression: String = ZoomTransition.SMOOTH.expression!!,
-	var customMouseModeExpression: String = ZoomMouseMode.SENSITIVITY.expression!!,
+	var customZoomMultiplierExpression: String = ZoomTransition.CUBIC.expression!!,
+	var customOverlayAlphaExpression: String = ZoomTransition.LINEAR.expression!!,
+	var customMouseModeExpression: String = ZoomMouseMode.BASIC.expression!!,
 
 	var enableDebug: Boolean = false
 ) : ConfigVersion {
@@ -74,7 +74,7 @@ data class ConfigurableValuesV3(
 		scrollToZoom = zoomScroll,
 		overlay = zoomOverlay,
 		transition = transition,
-		mouseMode = if (cinematicCameraEnabled) ZoomMouseMode.CINEMATIC else ZoomMouseMode.SENSITIVITY,
+		mouseMode = if (cinematicCameraEnabled) ZoomMouseMode.CINEMATIC else ZoomMouseMode.BASIC,
 	)
 
 }

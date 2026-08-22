@@ -15,14 +15,14 @@ enum class Presets(
 		ConfigurableValues(
 			mouseMode = ZoomMouseMode.CINEMATIC,
 			overlay = ZoomOverlay.VIGNETTE,
-			transition = ZoomTransition.SMOOTH,
+			transition = ZoomTransition.CUBIC,
 			playSoundOnZoom = true
 		)
 	),
 	QUICK_TOGGLE(
 		"preset.scope.quicktoggle",
 		ConfigurableValues(
-			mouseMode = ZoomMouseMode.SENSITIVITY,
+			mouseMode = ZoomMouseMode.BASIC,
 			overlay = ZoomOverlay.NONE,
 			transition = ZoomTransition.INSTANT,
 		)

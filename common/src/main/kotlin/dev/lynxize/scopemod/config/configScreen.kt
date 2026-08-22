@@ -366,7 +366,8 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 			),
 			// todo: I don't like having to duplicate these here, it's annoying to keep in sync
 			listOf(
-				"target", "current", "previous", "zooming", "transition_time", "time_delta", "time"
+				"zooming", "target", "current", "start",
+				"transition_time", "frame_delta", "time", "time_progress"
 			)
 		)
 	)
@@ -380,7 +381,8 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
 			),
 			listOf(
-				"target", "current", "previous", "target_zoom", "zooming", "transition_time", "time_delta", "time"
+				"zooming", "target", "current", "start",
+				"target_zoom", "transition_time", "frame_delta", "time", "time_progress"
 			)
 		)
 	)

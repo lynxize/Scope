@@ -31,7 +31,7 @@
 
   "config.scope.transition.title": "Transition Options",
   "config.scope.transition": "Zoom Transition",
-  "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom in linearly\nSmooth - ease in/out zoom",
+  "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom linearly\nCubic - ease in/out cubic\nSine - ease in/out with cosine",
   "config.scope.transition.time": "Transition Time",
   "config.scope.transition.time.description": "The amount of time zooming in and out should take, in seconds",
 
@@ -68,7 +68,7 @@
 
   "transition.scope.custom": "Custom",
   "transition.scope.linear": "Linear",
-  "transition.scope.smooth": "Smooth",
+  "transition.scope.cubic": "Cubic",
   "transition.scope.sine": "Sine",
   "transition.scope.instant": "Instant",
 

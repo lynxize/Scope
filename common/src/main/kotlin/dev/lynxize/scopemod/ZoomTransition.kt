@@ -11,15 +11,15 @@ enum class ZoomTransition(
 	),
 	LINEAR(
 		"transition.scope.linear",
-		"lerp(time/transition_time,current,target)"
+		"start+(target-start)*time_progress"
 	),
-	SMOOTH(
-		"transition.scope.smooth",
-		"current+(target-current)*(time/transition_time)"
+	CUBIC(
+		"transition.scope.cubic",
+		"start+(target-start)*if(time_progress-0.5,1-((-2*time_progress+2)^3)/2,4*time_progress^3)",
 	),
 	SINE(
 		"transition.scope.sine",
-		"previous+(target-previous)*(1-cos(pi*time/transition_time))*0.5"
+		"start+(target-start)*(1-cos(pi*time_progress))*0.5"
 	),
 	INSTANT(
 		"transition.scope.instant",

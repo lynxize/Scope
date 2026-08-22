@@ -1,5 +1,6 @@
 package dev.lynxize.scopemod
 
+import com.google.common.collect.Comparators.min
 import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
@@ -9,6 +10,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.SmoothDouble
 import org.joml.Vector2d
+import kotlin.math.abs
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TimeMark
@@ -22,9 +24,12 @@ object ZoomLogic {
 	private var zoomStateChangeTime: TimeMark = TimeSource.Monotonic.markNow()
 	private var lastUpdateTime: TimeMark = TimeSource.Monotonic.markNow()
 
-	private var targetZoomDivisor = values.targetZoomDivisor
-
+	private var targetZoomFovMultiplier = 1.0f
+	private var startingZoomFovMultiplier = 1.0f
 	private var zoomFovMultiplier = 1.0f
+
+	private val reachedTargetMultiplier get() = abs(targetZoomFovMultiplier - zoomFovMultiplier) < 0.005
+
 	private var overlayAlpha = 0f
 
 	private var mouseSmootherX = SmoothDouble()
@@ -38,7 +43,7 @@ object ZoomLogic {
 		updateZoomState(delta)
 
 		// cutoff so we aren't constantly running expressions when not zooming
-		if (isZooming || zoomFovMultiplier < 0.99f) {
+		if (isZooming || !reachedTargetMultiplier) {
 			updateZoomMultiplier(delta)
 			updateOverlayAlpha(delta)
 		} else {
@@ -53,7 +58,7 @@ object ZoomLogic {
 			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
 			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(delta.milliseconds / 50)
 			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
-				targetZoomDivisor = values.targetZoomDivisor
+				targetZoomFovMultiplier = 1f / values.targetZoomDivisor
 		}
 
 		if (values.playSoundOnZoom) {
@@ -69,48 +74,72 @@ object ZoomLogic {
 		if (isZooming != Keybinds.zoom.isDown) {
 			isZooming = Keybinds.zoom.isDown
 			zoomStateChangeTime = TimeSource.Monotonic.markNow()
+			startingZoomFovMultiplier = zoomFovMultiplier
+			targetZoomFovMultiplier = if (isZooming) 1f / values.targetZoomDivisor else 1f
 		}
 	}
 
 	fun updateZoomMultiplier(delta: Duration) {
 		val previousZoomFovMultiplier = zoomFovMultiplier
-		val targetZoomMultiplier = if (isZooming) 1f / targetZoomDivisor else 1f
 
+		val transitionTime = values.transitionTime * 1000
+		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
 		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
-			"previous" to previousZoomFovMultiplier,
+			"start" to startingZoomFovMultiplier,
 			"current" to zoomFovMultiplier,
-			"target" to targetZoomMultiplier,
-			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
-			"time_delta" to delta.milliseconds,
-			"transition_time" to values.transitionTime * 1000,
+			"target" to targetZoomFovMultiplier,
+			"frame_delta" to delta.milliseconds,
+			"time" to elapsedTime,
+			"transition_time" to transitionTime,
+			// common enough it's worth precaculating
+			"time_progress" to min(elapsedTime / transitionTime, 1f),
 		)
 
-		zoomFovMultiplier = Expressions.evaluate(
+		val newZoomFovMultiplier = Expressions.evaluate(
 			values.transition.expression ?: values.customZoomMultiplierExpression,
 			constants
 		) ?: previousZoomFovMultiplier
+
+		// sanity clamp
+		zoomFovMultiplier =
+			if (newZoomFovMultiplier.isNaN()) previousZoomFovMultiplier
+			else newZoomFovMultiplier.coerceIn(0f, 100f)
 	}
 
 	fun updateOverlayAlpha(delta: Duration) {
+		val maxAlpha = 0.2f
 		val previousOverlayAlpha = overlayAlpha
-		val targetOverlayAlpha = if (isZooming) 0.2f else 0f
+		val targetOverlayAlpha = if (isZooming) maxAlpha else 0f
 
+		// since this isn't actually stored, approximate it
+		val startOverlayAlpha =
+			// prevent changing the zoom target while zooming from resetting alpha
+			if (isZooming) (if (1 / startingZoomFovMultiplier > 2) maxAlpha else 0f)
+			else maxAlpha
+
+		val transitionTime = values.transitionTime * 1000
+		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
 		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
-			"previous" to previousOverlayAlpha,
 			"current" to overlayAlpha,
 			"target" to targetOverlayAlpha,
-			"target_zoom" to if (isZooming) 1f / targetZoomDivisor else 1f,
-			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
-			"time_delta" to delta.milliseconds,
-			"transition_time" to values.transitionTime * 1000,
+			"start" to startOverlayAlpha,
+			"target_zoom" to targetZoomFovMultiplier,
+			"frame_delta" to delta.milliseconds,
+			"time" to elapsedTime,
+			"transition_time" to transitionTime,
+			"time_progress" to min(elapsedTime / transitionTime, 1f),
 		)
 
-		overlayAlpha = Expressions.evaluate(
+		val newOverlayAlpha = Expressions.evaluate(
 			values.transition.expression ?: values.customOverlayAlphaExpression,
 			constants
 		) ?: previousOverlayAlpha
+
+		overlayAlpha =
+			if (newOverlayAlpha.isNaN()) previousOverlayAlpha
+			else newOverlayAlpha.coerceIn(0f, 1f)
 	}
 
 	@JvmStatic
@@ -174,25 +203,26 @@ object ZoomLogic {
 	fun stepZoomDivisor(delta: Float) {
 		if (!isZooming) return
 
-		val newZoomDivisor = targetZoomDivisor + delta * values.scrollMultiplier
-		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
+		val newZoomDivisor = (1f / targetZoomFovMultiplier) + delta * values.scrollMultiplier
+		targetZoomFovMultiplier = 1f / newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 
 		// if we don't reset the start time, some expressions do *weird* things
 		// pretending we're halfway done makes transitions that start slow actually function
 		// so that holding the increase/decrease keys actually works
 		// todo: this is jank, do better
 		zoomStateChangeTime = TimeSource.Monotonic.markNow() - (values.transitionTime * 1000).toInt().milliseconds / 2
+		startingZoomFovMultiplier = zoomFovMultiplier
 	}
 
 	@JvmStatic
 	fun calculateZoomFov(vanillaFov: Float): Float {
-		return if (zoomFovMultiplier >= 0.99f) vanillaFov
+		return if (!isZooming && reachedTargetMultiplier) vanillaFov
 		else vanillaFov * zoomFovMultiplier
 	}
 
 	@JvmStatic
 	fun calculateHudFov(vanillaFov: Float): Float {
-		return if (zoomFovMultiplier >= 0.99f || !values.zoomHud) vanillaFov
+		return if (!values.zoomHud || (!isZooming && reachedTargetMultiplier)) vanillaFov
 		else vanillaFov * zoomFovMultiplier
 	}
 
@@ -201,7 +231,7 @@ object ZoomLogic {
 		graphics: GuiGraphicsExtractor,
 		overlayExtractor: OverlayExtractor
 	) = when (values.overlay) {
-		ZoomOverlay.VIGNETTE if zoomFovMultiplier < 0.99f ->
+		ZoomOverlay.VIGNETTE if (isZooming || !reachedTargetMultiplier) ->
 			overlayExtractor.invokeExtractTextureOverlay(graphics, ZOOM_OVERLAY, overlayAlpha)
 
 		// spyglass overlay temporarily handled in hud mixin, see comment there
