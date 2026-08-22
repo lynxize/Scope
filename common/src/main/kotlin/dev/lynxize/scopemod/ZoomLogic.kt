@@ -1,6 +1,7 @@
 package dev.lynxize.scopemod
 
 import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
+import dev.lynxize.scopemod.ScopeMod.logger
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Function
@@ -9,12 +10,20 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.SmoothDouble
 import org.joml.Vector2d
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 object ZoomLogic {
 	@JvmStatic
 	var isZooming = false
 
-	var targetZoomDivisor = values.targetZoomDivisor
+	// rather than fight with Minecraft's deltaTicks, it's easier just to track delta ourselves
+	private var zoomStateChangeTime: TimeMark = TimeSource.Monotonic.markNow()
+	private var lastUpdateTime: TimeMark = TimeSource.Monotonic.markNow()
+
+	private var targetZoomDivisor = values.targetZoomDivisor
 
 	private var zoomFovMultiplier = 1.0f
 	private var overlayAlpha = 0f
@@ -22,10 +31,16 @@ object ZoomLogic {
 	private var mouseSmootherX = SmoothDouble()
 	private var mouseSmootherY = SmoothDouble()
 
-	fun update(delta: Float) {
+	fun update() {
+		// sorry to anyone under 30fps
+		val delta = lastUpdateTime.elapsedNow().coerceAtMost(32.milliseconds)
+		lastUpdateTime = TimeSource.Monotonic.markNow()
+
 		updateZoomState(delta)
-		updateZoomMultiplier(delta)
-		updateOverlayAlpha(delta)
+		if (isZooming || zoomFovMultiplier < 0.99f) {
+			updateZoomMultiplier(delta)
+			updateOverlayAlpha(delta)
+		}
 
 		if (!isZooming) {
 			this.mouseSmootherX.reset()
@@ -33,10 +48,11 @@ object ZoomLogic {
 		}
 	}
 
-	fun updateZoomState(delta: Float) {
+	fun updateZoomState(delta: Duration) {
 		if (isZooming) {
-			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta)
-			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(delta)
+			// dividing by 50 behaves better with scrollMultiplier
+			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
+			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
 			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
 				targetZoomDivisor = values.targetZoomDivisor
 		}
@@ -51,10 +67,14 @@ object ZoomLogic {
 				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
 		}
 
-		isZooming = Keybinds.zoom.isDown
+		val isNowZooming = Keybinds.zoom.isDown
+		if (isZooming != isNowZooming) {
+			isZooming = isNowZooming
+			zoomStateChangeTime = TimeSource.Monotonic.markNow()
+		}
 	}
 
-	fun updateZoomMultiplier(delta: Float) {
+	fun updateZoomMultiplier(delta: Duration) {
 		val previousZoomFovMultiplier = zoomFovMultiplier
 		val targetZoomMultiplier = if (isZooming) 1f / targetZoomDivisor else 1f
 
@@ -65,13 +85,14 @@ object ZoomLogic {
 			"target" to targetZoomMultiplier,
 			"linear_step" to values.linearStep,
 			"smooth_multiplier" to values.smoothMultiplier,
-			"time_delta" to delta
+			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
+			"time_delta" to delta.milliseconds
 		)
 
 		val zoomMultiplierExpression = when (values.transition) {
 			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta/100)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta/100"
 			ZoomTransition.CUSTOM -> values.customZoomMultiplierExpression
 		}
 
@@ -81,7 +102,7 @@ object ZoomLogic {
 		) ?: previousZoomFovMultiplier
 	}
 
-	fun updateOverlayAlpha(delta: Float) {
+	fun updateOverlayAlpha(delta: Duration) {
 		val previousOverlayAlpha = overlayAlpha
 		val targetOverlayAlpha = if (isZooming) 0.2f else 0f
 
@@ -92,14 +113,15 @@ object ZoomLogic {
 			"target" to targetOverlayAlpha,
 			"linear_step" to values.linearStep,
 			"smooth_multiplier" to values.smoothMultiplier,
-			"time_delta" to delta,
-			"target_zoom_multiplier" to if (isZooming) 1f / targetZoomDivisor else 1f
+			"target_zoom_multiplier" to if (isZooming) 1f / targetZoomDivisor else 1f,
+			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
+			"time_delta" to delta.milliseconds
 		)
 
 		val overlayAlphaExpression = when (values.transition) {
 			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta"
+			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta/100)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta/100"
 			ZoomTransition.CUSTOM -> values.customOverlayAlphaExpression
 		}
 
@@ -173,7 +195,6 @@ object ZoomLogic {
 		if (!isZooming) return
 
 		val newZoomDivisor = targetZoomDivisor + delta * values.scrollMultiplier
-
 		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
 	}
 
@@ -208,4 +229,6 @@ object ZoomLogic {
 		 */
 		else -> {}
 	}
+
+	private val Duration.milliseconds get() = this.inWholeNanoseconds / 1_000_000f
 }

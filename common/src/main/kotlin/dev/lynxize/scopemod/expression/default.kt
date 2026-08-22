@@ -4,6 +4,9 @@ import net.minecraft.util.Mth.approach
 import net.minecraft.util.Mth.lerp
 import java.lang.Math.clamp
 import kotlin.math.abs
+import kotlin.math.acos
+import kotlin.math.asin
+import kotlin.math.atan
 import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.floor
@@ -79,7 +82,19 @@ val defaultFunctions = arrayOf(
 		argCount = 1
 	) { args -> tan(args[0]) },
 	Function(
+		name = "asin",
+		argCount = 1
+	) { args -> asin(args[0]) },
+	Function(
+		name = "acos",
+		argCount = 1
+	) { args -> acos(args[0]) },
+	Function(
+		name = "atan",
+		argCount = 1
+	) { args -> atan(args[0]) },
+	Function(
 		name = "if",
 		argCount = 3,
-	) { args -> if (args[0] > 0) args[1] else args[2] }
+	) { args -> if (args[0] > 0) args[1] else args[2] },
 ).associateBy { it.name }

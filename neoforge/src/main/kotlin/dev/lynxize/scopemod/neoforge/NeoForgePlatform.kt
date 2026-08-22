@@ -24,7 +24,7 @@ class NeoForgePlatform : ModPlatform {
 	override val platformName: String = "NeoForge"
 
 	private var onTickCallback: (() -> Unit)? = null
-	private var onFrameCallback: ((Float) -> Unit)? = null
+	private var onFrameCallback: (() -> Unit)? = null
 
 	override fun getConfigPath(): Path = FMLPaths.CONFIGDIR.get().resolve("scope.json")
 
@@ -32,7 +32,7 @@ class NeoForgePlatform : ModPlatform {
 		onTickCallback = onTick
 	}
 
-	override fun setFrameCallback(onFrame: (Float) -> Unit) {
+	override fun setFrameCallback(onFrame: () -> Unit) {
 		onFrameCallback = onFrame
 	}
 
@@ -40,6 +40,7 @@ class NeoForgePlatform : ModPlatform {
 		return ModList.get().isLoaded("yet_another_config_lib_v3")
 	}
 
+	@Suppress("unused")
 	override fun init() {
 		NeoForge.EVENT_BUS.register(object {
 			@SubscribeEvent
@@ -49,7 +50,7 @@ class NeoForgePlatform : ModPlatform {
 
 			@SubscribeEvent
 			fun onExtractRenderState(event: ExtractLevelRenderStateEvent) {
-				onFrameCallback?.invoke(event.deltaTracker.realtimeDeltaTicks)
+				onFrameCallback?.invoke()
 			}
 
 			@SubscribeEvent

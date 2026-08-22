@@ -334,7 +334,7 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.1f, 1f, 0.01f)
+				FloatSliderController(option, 0.1f, 3f, 0.01f)
 			}
 			.build()
 	)
@@ -373,7 +373,8 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			),
 			listOf(
-				"target", "current", "previous", "zooming", "linear_step", "smooth_multiplier", "time_delta"
+				"target", "current", "previous", "zooming", "linear_step",
+				"smooth_multiplier", "time_delta", "time"
 			)
 		)
 	)
@@ -388,7 +389,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 			),
 			listOf(
 				"target", "current", "previous", "target_zoom_multiplier", "zooming",
-				"linear_step", "smooth_multiplier", "time_delta"
+				"linear_step", "smooth_multiplier", "time_delta", "time"
 			)
 		)
 	)
@@ -401,7 +402,9 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ ConfigHandler.values.customMouseModeExpression },
 				{ value -> ConfigHandler.values.customMouseModeExpression = value }
 			),
-			listOf("mouse_delta", "time_delta", "vanilla_sensitivity", "sensitivity", "cinematic_multiplier"),
+			listOf(
+				"mouse_delta", "time_delta", "vanilla_sensitivity", "sensitivity", "cinematic_multiplier"
+			),
 			listOf("smooth" to 2)
 		)
 	)

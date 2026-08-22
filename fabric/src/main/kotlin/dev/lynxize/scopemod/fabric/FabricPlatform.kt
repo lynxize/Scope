@@ -16,7 +16,7 @@ class FabricPlatform : ModPlatform {
 	override val platformName = "Fabric"
 
 	private var onTickCallback: (() -> Unit)? = null
-	private var onFrameCallback: ((Float) -> Unit)? = null
+	private var onFrameCallback: (() -> Unit)? = null
 
 	override fun getConfigPath(): Path = FabricLoader.getInstance().configDir.resolve("scope.json")
 
@@ -24,7 +24,7 @@ class FabricPlatform : ModPlatform {
 		onTickCallback = onTick
 	}
 
-	override fun setFrameCallback(onFrame: (Float) -> Unit) {
+	override fun setFrameCallback(onFrame: () -> Unit) {
 		onFrameCallback = onFrame
 	}
 
@@ -39,9 +39,8 @@ class FabricPlatform : ModPlatform {
 			))
 		}
 
-		LevelExtractionEvents.END_EXTRACTION.register { ctx ->
-			val delta = ctx.deltaTracker().realtimeDeltaTicks
-			onFrameCallback?.invoke(delta)
+		LevelExtractionEvents.END_EXTRACTION.register { _ ->
+			onFrameCallback?.invoke()
 		}
 
 		ClientTickEvents.END_CLIENT_TICK.register { _ ->

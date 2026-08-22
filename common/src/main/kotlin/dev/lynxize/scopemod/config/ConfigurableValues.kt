@@ -19,8 +19,8 @@ data class ConfigurableValuesV4(
 	var scrollToZoom: Boolean = true,
 	var scrollMultiplier: Float = 1f,
 
-	var linearStep: Float = 0.3f,
-	var smoothMultiplier: Float = 0.7f,
+	var linearStep: Float = 0.6f,
+	var smoothMultiplier: Float = 1.4f,
 	var mouseSensitivity: Float = 0.4f,
 	var cinematicMouseMultiplier: Float = 5f,
 
