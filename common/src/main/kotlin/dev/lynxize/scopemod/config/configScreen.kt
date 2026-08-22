@@ -356,6 +356,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ ConfigHandler.values.customZoomMultiplierExpression },
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			),
+			// todo: I don't like having to duplicate these here, it's annoying to keep in sync
 			listOf(
 				"target", "current", "previous", "zooming", "transition_time", "time_delta", "time"
 			)

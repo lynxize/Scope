@@ -66,9 +66,10 @@
   "config.scope.fallback.getyacl": "Download YACL",
   "config.scope.fallback.close": "Close",
 
+  "transition.scope.custom": "Custom",
   "transition.scope.linear": "Linear",
   "transition.scope.smooth": "Smooth",
-  "transition.scope.custom": "Custom",
+  "transition.scope.sine": "Sine",
   "transition.scope.instant": "Instant",
 
   "overlay.scope.none": "None",

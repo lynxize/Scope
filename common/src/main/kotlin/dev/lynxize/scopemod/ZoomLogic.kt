@@ -1,7 +1,6 @@
 package dev.lynxize.scopemod
 
 import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
-import dev.lynxize.scopemod.ScopeMod.logger
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Function
@@ -88,15 +87,8 @@ object ZoomLogic {
 			"transition_time" to values.transitionTime * 1000,
 		)
 
-		val zoomMultiplierExpression = when (values.transition) {
-			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "lerp(time/transition_time,current,target)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*(time/transition_time)"
-			ZoomTransition.CUSTOM -> values.customZoomMultiplierExpression
-		}
-
 		zoomFovMultiplier = Expressions.evaluate(
-			zoomMultiplierExpression,
+			values.transition.expression ?: values.customZoomMultiplierExpression,
 			constants
 		) ?: previousZoomFovMultiplier
 	}
@@ -116,14 +108,10 @@ object ZoomLogic {
 			"transition_time" to values.transitionTime * 1000,
 		)
 
-		val overlayAlphaExpression = when (values.transition) {
-			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "lerp(time/transition_time,current,target)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*(time/transition_time)"
-			ZoomTransition.CUSTOM -> values.customOverlayAlphaExpression
-		}
-
-		overlayAlpha = Expressions.evaluate(overlayAlphaExpression, constants) ?: previousOverlayAlpha
+		overlayAlpha = Expressions.evaluate(
+			values.transition.expression ?: values.customOverlayAlphaExpression,
+			constants
+		) ?: previousOverlayAlpha
 	}
 
 	@JvmStatic
@@ -156,14 +144,8 @@ object ZoomLogic {
 			}
 		)
 
-		val expression = when (values.mouseMode) {
-			ZoomMouseMode.SENSITIVITY -> "mouse_delta*vanilla_sensitivity*sensitivity"
-			ZoomMouseMode.CINEMATIC -> "smooth(mouse_delta*vanilla_sensitivity*sensitivity,time_delta*cinematic_multiplier)"
-			ZoomMouseMode.CUSTOM -> values.customMouseModeExpression
-		}
-
 		val deltaX = Expressions.evaluate(
-			expression,
+			values.mouseMode.expression ?: values.customMouseModeExpression,
 			constants,
 			functions
 		)?.toDouble() ?: vanillaDeltaX
@@ -180,7 +162,7 @@ object ZoomLogic {
 			).toFloat()
 		}
 		val deltaY = Expressions.evaluate(
-			expression,
+			values.mouseMode.expression ?: values.customMouseModeExpression,
 			constants,
 			functions
 		)?.toDouble() ?: vanillaDeltaY
