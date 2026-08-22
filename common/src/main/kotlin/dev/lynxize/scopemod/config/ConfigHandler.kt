@@ -41,12 +41,12 @@ object ConfigHandler {
 	fun loadConfig() {
 		try {
 			var config = json.decodeFromString(
-				ConfigVersion.serializer(),
+				VersionedConfig.serializer(),
 				ScopeMod.platform.getConfigPath().readText()
 			)
 
 			// migrate if necessary
-			val current = ConfigVersion.currentVersion
+			val current = VersionedConfig.currentVersion
 			if (config.CONFIG_VERSION != current) {
 				logger.warn("Config version mismatch! Found: ${config.CONFIG_VERSION}, current: $current")
 				check(config.CONFIG_VERSION < current) { "Cannot migrate config backward" }
@@ -58,7 +58,7 @@ object ConfigHandler {
 				}
 			}
 
-			check(ConfigVersion.versions[current]!!.isInstance(config))
+			check(VersionedConfig.versions[current]!!.isInstance(config))
 
 			values = config as ConfigurableValues
 			logger.info("Loaded existing configuration")

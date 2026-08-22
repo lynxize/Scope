@@ -14,19 +14,19 @@ import org.spongepowered.asm.mixin.injection.At;
 public class MouseHandlerMixin {
 
 	@SuppressWarnings("NameDoesntMatchTargetClass")
-    @WrapOperation(
-			method = "turnPlayer(D)V",
-			at = @At(
-					value = "INVOKE",
-					target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"
-			)
+	@WrapOperation(
+		method = "turnPlayer(D)V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/client/player/LocalPlayer;turn(DD)V"
+		)
 	)
 	private void modifyPlayerTurn(
-			LocalPlayer instance,
-			double x, double y,
-			Operation<Void> original,
-			@Local(name="sens") double sensitivity,
-			@Local(name = "mousea", argsOnly = true) double delta
+		LocalPlayer instance,
+		double x, double y,
+		Operation<Void> original,
+		@Local(name = "sens") double sensitivity,
+		@Local(name = "mousea", argsOnly = true) double delta
 	) {
 		if (ZoomLogic.isZooming()) {
 			Vector2d result = ZoomLogic.applyMouseModifier(x, y, sensitivity, delta);

@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 public class ScrollWheelHandlerMixin {
 
 	@ModifyReturnValue(
-			at = @At(value = "RETURN", ordinal = 1),
-			method = "onMouseScroll"
+		at = @At(value = "RETURN", ordinal = 1),
+		method = "onMouseScroll"
 	)
 	private Vector2i onMouseScroll(Vector2i original) {
 		if (original.y == 0 || !ZoomLogic.isZooming() || !ConfigHandler.getValues().getScrollToZoom())

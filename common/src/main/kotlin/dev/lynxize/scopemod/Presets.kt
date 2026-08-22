@@ -15,7 +15,6 @@ enum class Presets(
 		ConfigurableValues(
 			mouseMode = ZoomMouseMode.CINEMATIC,
 			overlay = ZoomOverlay.VIGNETTE,
-			transition = ZoomTransition.CUBIC,
 			playSoundOnZoom = true
 		)
 	),

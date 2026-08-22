@@ -32,7 +32,7 @@ data class ConfigurableValuesV4(
 	var customMouseModeExpression: String = ZoomMouseMode.BASIC.expression!!,
 
 	var enableDebug: Boolean = false
-) : ConfigVersion {
+) : VersionedConfig {
 	@EncodeDefault
 	override val CONFIG_VERSION: Int = 4
 
@@ -59,7 +59,7 @@ data class ConfigurableValuesV3(
 	// (tbh I don't really care)
 	var zoomOverlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.LINEAR
-) : ConfigVersion {
+) : VersionedConfig {
 	@EncodeDefault
 	override val CONFIG_VERSION: Int = 3
 

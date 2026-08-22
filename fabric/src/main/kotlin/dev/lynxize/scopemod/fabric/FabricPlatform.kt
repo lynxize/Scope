@@ -36,9 +36,9 @@ class FabricPlatform : ModPlatform {
 
 	override fun init() {
 		ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
-			dispatcher.register(commands<FabricClientCommandSource>(
-				FabricClientCommandSource::sendFeedback
-			))
+			dispatcher.register(
+				commands<FabricClientCommandSource>(FabricClientCommandSource::sendFeedback)
+			)
 		}
 
 		LevelExtractionEvents.END_EXTRACTION.register { _ ->

@@ -17,8 +17,11 @@ import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 
 object ZoomLogic {
+	// whether the player is currently trying to zoom in
+	// (this is false when zooming out)
 	@JvmStatic
 	var isZooming = false
+		private set
 
 	// rather than fight with Minecraft's deltaTicks, it's easier just to track delta ourselves
 	private var zoomStateChangeTime: TimeMark = TimeSource.Monotonic.markNow()
@@ -52,7 +55,7 @@ object ZoomLogic {
 		}
 	}
 
-	fun updateZoomState(delta: Duration) {
+	private fun updateZoomState(delta: Duration) {
 		if (isZooming) {
 			// dividing by 50 behaves better with scrollMultiplier
 			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
@@ -79,7 +82,7 @@ object ZoomLogic {
 		}
 	}
 
-	fun updateZoomMultiplier(delta: Duration) {
+	private fun updateZoomMultiplier(delta: Duration) {
 		val previousZoomFovMultiplier = zoomFovMultiplier
 
 		val transitionTime = values.transitionTime * 1000
@@ -107,7 +110,7 @@ object ZoomLogic {
 			else newZoomFovMultiplier.coerceIn(0f, 100f)
 	}
 
-	fun updateOverlayAlpha(delta: Duration) {
+	private fun updateOverlayAlpha(delta: Duration) {
 		val maxAlpha = 0.2f
 		val previousOverlayAlpha = overlayAlpha
 		val targetOverlayAlpha = if (isZooming) maxAlpha else 0f

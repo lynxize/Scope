@@ -138,7 +138,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.1f, 3f, 0.01f){
+				FloatSliderController(option, 0.1f, 3f, 0.01f) {
 					Component.literal("%.2fx".format(it))
 				}
 			}
