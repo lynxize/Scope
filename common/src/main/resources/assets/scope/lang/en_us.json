@@ -38,10 +38,8 @@
   "config.scope.transition.title": "Transition Options",
   "config.scope.transition": "Zoom Transition",
   "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom in linearly\nSmooth - ease in/out zoom",
-  "config.scope.transition.linearstep": "Linear Step",
-  "config.scope.transition.linearstep.description": "Step size for the linear transition. Higher is faster",
-  "config.scope.transition.smoothmultiplier": "Smoothing Multiplier",
-  "config.scope.transition.smoothmultiplier.description": "Multiplier for the smooth transition. Higher is faster",
+  "config.scope.transition.time": "Transition Time",
+  "config.scope.transition.time.description": "The amount of time zooming in and out should take, in seconds",
 
   "config.scope.expression.title": "Custom Expressions",
   "config.scope.expression.zoommultiplier": "Zoom Multiplier",

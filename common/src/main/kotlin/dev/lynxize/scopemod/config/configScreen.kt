@@ -308,33 +308,17 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.scope.transition.linearstep"))
-			.description(OptionDescription.of(Component.translatable("config.scope.transition.linearstep.description")))
+			.name(Component.translatable("config.scope.transition.time"))
+			.description(OptionDescription.of(Component.translatable("config.scope.transition.time.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.linearStep,
-					{ ConfigHandler.values.linearStep },
-					{ value -> ConfigHandler.values.linearStep = value }
+					Presets.DEFAULT.values.transitionTime,
+					{ ConfigHandler.values.transitionTime },
+					{ value -> ConfigHandler.values.transitionTime = value }
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.05f, 5f, 0.01f)
-			}
-			.build()
-	)
-	.option(
-		Option.createBuilder<Float>()
-			.name(Component.translatable("config.scope.transition.smoothmultiplier"))
-			.description(OptionDescription.of(Component.translatable("config.scope.transition.smoothmultiplier.description")))
-			.binding(
-				Binding.generic(
-					Presets.DEFAULT.values.smoothMultiplier,
-					{ ConfigHandler.values.smoothMultiplier },
-					{ value -> ConfigHandler.values.smoothMultiplier = value }
-				)
-			)
-			.customController { option ->
-				FloatSliderController(option, 0.1f, 3f, 0.01f)
+				FloatSliderController(option, 0.05f, 4f, 0.01f)
 			}
 			.build()
 	)
@@ -373,8 +357,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			),
 			listOf(
-				"target", "current", "previous", "zooming", "linear_step",
-				"smooth_multiplier", "time_delta", "time"
+				"target", "current", "previous", "zooming", "transition_time", "time_delta", "time"
 			)
 		)
 	)
@@ -388,8 +371,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customOverlayAlphaExpression = value }
 			),
 			listOf(
-				"target", "current", "previous", "target_zoom_multiplier", "zooming",
-				"linear_step", "smooth_multiplier", "time_delta", "time"
+				"target", "current", "previous", "target_zoom", "zooming", "transition_time", "time_delta", "time"
 			)
 		)
 	)

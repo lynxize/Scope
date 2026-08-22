@@ -83,16 +83,15 @@ object ZoomLogic {
 			"previous" to previousZoomFovMultiplier,
 			"current" to zoomFovMultiplier,
 			"target" to targetZoomMultiplier,
-			"linear_step" to values.linearStep,
-			"smooth_multiplier" to values.smoothMultiplier,
 			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
-			"time_delta" to delta.milliseconds
+			"time_delta" to delta.milliseconds,
+			"transition_time" to values.transitionTime * 1000,
 		)
 
 		val zoomMultiplierExpression = when (values.transition) {
 			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta/100)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta/100"
+			ZoomTransition.LINEAR -> "lerp(time/transition_time,current,target)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*(time/transition_time)"
 			ZoomTransition.CUSTOM -> values.customZoomMultiplierExpression
 		}
 
@@ -111,17 +110,16 @@ object ZoomLogic {
 			"previous" to previousOverlayAlpha,
 			"current" to overlayAlpha,
 			"target" to targetOverlayAlpha,
-			"linear_step" to values.linearStep,
-			"smooth_multiplier" to values.smoothMultiplier,
-			"target_zoom_multiplier" to if (isZooming) 1f / targetZoomDivisor else 1f,
+			"target_zoom" to if (isZooming) 1f / targetZoomDivisor else 1f,
 			"time" to zoomStateChangeTime.elapsedNow().milliseconds,
-			"time_delta" to delta.milliseconds
+			"time_delta" to delta.milliseconds,
+			"transition_time" to values.transitionTime * 1000,
 		)
 
 		val overlayAlphaExpression = when (values.transition) {
 			ZoomTransition.INSTANT -> "target"
-			ZoomTransition.LINEAR -> "approach(current,target,linear_step*time_delta/100)"
-			ZoomTransition.SMOOTH -> "current+(target-current)*smooth_multiplier*time_delta/100"
+			ZoomTransition.LINEAR -> "lerp(time/transition_time,current,target)"
+			ZoomTransition.SMOOTH -> "current+(target-current)*(time/transition_time)"
 			ZoomTransition.CUSTOM -> values.customOverlayAlphaExpression
 		}
 

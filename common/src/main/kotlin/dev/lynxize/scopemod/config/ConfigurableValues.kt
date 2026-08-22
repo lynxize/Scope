@@ -19,8 +19,7 @@ data class ConfigurableValuesV4(
 	var scrollToZoom: Boolean = true,
 	var scrollMultiplier: Float = 1f,
 
-	var linearStep: Float = 0.6f,
-	var smoothMultiplier: Float = 1.4f,
+	var transitionTime: Float = 1.5f,
 	var mouseSensitivity: Float = 0.4f,
 	var cinematicMouseMultiplier: Float = 5f,
 
@@ -28,7 +27,7 @@ data class ConfigurableValuesV4(
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.SMOOTH,
 
-	var customZoomMultiplierExpression: String = "approach(current,target,linear_step*time_delta)",
+	var customZoomMultiplierExpression: String = "lerp(time/transition_time,current,target)",
 	var customOverlayAlphaExpression: String = "if(zooming,target,0)",
 	var customMouseModeExpression: String = "mouse_delta*vanilla_sensitivity*sensitivity",
 
@@ -71,7 +70,6 @@ data class ConfigurableValuesV3(
 		minimumZoomDivisor = minimumZoomDivisor,
 		maximumZoomDivisor = maximumZoomDivisor,
 		playSoundOnZoom = zoomSound,
-		smoothMultiplier = smoothMultiplier,
 		scrollMultiplier = scrollStep,
 		scrollToZoom = zoomScroll,
 		overlay = zoomOverlay,
