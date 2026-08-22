@@ -68,6 +68,7 @@
 
   "transition.scope.custom": "Custom",
   "transition.scope.linear": "Linear",
+  "transition.scope.smooth": "Smooth",
   "transition.scope.cubic": "Cubic",
   "transition.scope.sine": "Sine",
   "transition.scope.instant": "Instant",

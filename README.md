@@ -19,7 +19,7 @@ Don't like any of the provided options? Scope includes a custom expression parse
 - (NeoForge only) [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge)
 
 ## Contributing
-All contributions are welcome, including translations. [The source code](https://github.com/lynxize/scope) is licensed under the MIT license. 
+Contributions are welcome, including translations. [The source code](https://github.com/lynxize/scope) is licensed under the MIT license. 
 Feel free to report bugs or suggest new features on [the issue tracker](https://github.com/lynxize/scope/issues).
 
 Originally a fork of [OkZoomer](https://modrinth.com/mod/ok-zoomer) v4, multiple rewrites ago. 

@@ -325,6 +325,7 @@ private fun presetOptions() = OptionGroup.createBuilder()
 					customZoomMultiplierExpression = ConfigHandler.values.customZoomMultiplierExpression,
 					customOverlayAlphaExpression = ConfigHandler.values.customOverlayAlphaExpression,
 					customMouseModeExpression = ConfigHandler.values.customMouseModeExpression,
+					enableDebug = ConfigHandler.values.enableDebug
 				)
 				ConfigHandler.saveConfig()
 				screen?.onClose()

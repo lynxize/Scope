@@ -13,6 +13,10 @@ enum class ZoomTransition(
 		"transition.scope.linear",
 		"start+(target-start)*time_progress"
 	),
+	SMOOTH(
+		"transition.scope.smooth",
+		"start+(target-start)*(1-2^(-10*time_progress))"
+	),
 	CUBIC(
 		"transition.scope.cubic",
 		"start+(target-start)*if(time_progress-0.5,1-((-2*time_progress+2)^3)/2,4*time_progress^3)",

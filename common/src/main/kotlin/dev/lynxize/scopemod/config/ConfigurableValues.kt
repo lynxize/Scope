@@ -19,15 +19,15 @@ data class ConfigurableValuesV4(
 	var scrollToZoom: Boolean = true,
 	var scrollMultiplier: Float = 1f,
 
-	var transitionTime: Float = 0.3f,
+	var transitionTime: Float = 0.4f,
 	var mouseSensitivity: Float = 1f,
 	var cinematicMouseMultiplier: Float = 5f,
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.BASIC,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
-	var transition: ZoomTransition = ZoomTransition.CUBIC,
+	var transition: ZoomTransition = ZoomTransition.SMOOTH,
 
-	var customZoomMultiplierExpression: String = ZoomTransition.CUBIC.expression!!,
+	var customZoomMultiplierExpression: String = ZoomTransition.SMOOTH.expression!!,
 	var customOverlayAlphaExpression: String = ZoomTransition.LINEAR.expression!!,
 	var customMouseModeExpression: String = ZoomMouseMode.BASIC.expression!!,
 
