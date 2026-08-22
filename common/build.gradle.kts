@@ -13,7 +13,3 @@ dependencies {
 
 	implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:${property("kotlinx_json_version")}")
 }
-
-tasks.shadowJar {
-	enabled = false
-}
