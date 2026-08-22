@@ -20,8 +20,8 @@ import kotlin.time.measureTime
 //
 // the only reason we care about the source is sending messages, so we just pass in the method.
 // bit jank, but it works
-inline fun <reified T> commands(
-	crossinline sendMessage: T.(Component) -> Unit
+fun <T> commands(
+	sendMessage: T.(Component) -> Unit
 ): LiteralArgumentBuilder<T> = literal<T>(ScopeMod.MOD_ID)
 	.then(
 		literal<T>("debug")

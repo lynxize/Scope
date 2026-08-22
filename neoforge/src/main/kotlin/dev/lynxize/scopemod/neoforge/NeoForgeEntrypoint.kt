@@ -5,7 +5,7 @@ import net.neoforged.fml.common.Mod
 import net.neoforged.fml.loading.FMLEnvironment
 
 
-@Mod("scope")
+@Mod(ScopeMod.MOD_ID)
 object NeoForgeEntrypoint {
 	init {
 		if (FMLEnvironment.getDist().isClient) {

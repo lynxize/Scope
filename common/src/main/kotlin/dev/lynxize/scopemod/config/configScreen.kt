@@ -138,7 +138,9 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.1f, 3f, 0.1f)
+				FloatSliderController(option, 0.1f, 3f, 0.01f){
+					Component.literal("%.2fx".format(it))
+				}
 			}
 			.build()
 	)
@@ -227,7 +229,9 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.05f, 4f, 0.01f)
+				FloatSliderController(option, 0.05f, 4f, 0.01f) {
+					Component.literal("%.2fx".format(it))
+				}
 			}
 			.build()
 	)
@@ -282,7 +286,9 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.05f, 4f, 0.01f)
+				FloatSliderController(option, 0.05f, 2f, 0.01f) {
+					Component.literal("%.2fs".format(it))
+				}
 			}
 			.build()
 	)

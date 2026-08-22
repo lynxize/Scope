@@ -9,8 +9,8 @@ enum class ZoomMouseMode(
 		"mousemode.scope.custom",
 		null
 	),
-	SENSITIVITY(
-		"mousemode.scope.sensitivity",
+	BASIC(
+		"mousemode.scope.basic",
 		"mouse_delta*vanilla_sensitivity*sensitivity*zoom_multiplier"
 	),
 	CINEMATIC(

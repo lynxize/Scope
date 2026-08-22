@@ -3,12 +3,6 @@
   "config.scope.category.basic": "Basic",
   "config.scope.category.advanced": "Advanced",
 
-  "config.scope.preset.title": "Presets",
-  "config.scope.preset.select": "Select Preset",
-  "config.scope.preset.select.description": "Available zoom presets:\n\nDefault - recommended configuration\nCinematic - uses cinematic mouse motion and smooth zoom transition\nQuick Toggle - snaps instantly to target zoom",
-  "config.scope.preset.apply": "Apply Preset",
-  "config.scope.preset.apply.description": "Apply the selected preset.\n\n§cTHIS WILL OVERRIDE THE CURRENT CONFIGURATION",
-
   "config.scope.general.title": "General Options",
   "config.scope.general.zoomdivisor": "Zoom Divisor",
   "config.scope.general.zoomdivisor.description": "The amount to zoom in. Higher is more zoom",
@@ -17,11 +11,11 @@
   "config.scope.general.maxzoomdivisor": "Maximum Zoom Divisor",
   "config.scope.general.maxzoomdivisor.description": "The maximum zoom divisor allowed when zooming in or out",
   "config.scope.general.zoomscroll": "Zoom Scrolling",
-  "config.scope.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nPrevents scrolling moving the hotbar focus",
+  "config.scope.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nWill prevent scrolling moving the hotbar focus",
   "config.scope.general.scrollmultiplier": "Zoom Scroll Multiplier",
   "config.scope.general.scrollmultiplier.description": "Sensitivity multiplier for zoom scrolling. Higher is more sensitive",
   "config.scope.general.zoomhud": "Zoom HUD",
-  "config.scope.general.zoomhud.description": "Whether zooming should also affect the HUD. This primarily affects the player hand",
+  "config.scope.general.zoomhud.description": "Whether zooming should also affect the HUD. (Primarily affects the player hand)",
   "config.scope.general.zoomsound": "Sound",
   "config.scope.general.zoomsound.description": "Whether to play the spyglass sound when zooming",
   "config.scope.general.overlay": "Overlay",
@@ -29,7 +23,7 @@
 
   "config.scope.mouse.title": "Mouse Options",
   "config.scope.mouse.mode": "Mouse Mode",
-  "config.scope.mouse.mode.description": "The mode to use to handle mouse movement while zooming.\n\nSensitivity - applies a basic sensitivity multiplier\nCinematic - causes motion to lag behind the mouse",
+  "config.scope.mouse.mode.description": "The mode to use to handle mouse movement while zooming.\n\nBasic - applies a simple sensitivity multiplier\nCinematic - causes motion to lag behind the mouse",
   "config.scope.mouse.sensitivity": "Sensitivity",
   "config.scope.mouse.sensitivity.description": "Additional mouse sensitivity factor applied on top of vanilla sensitivity. Higher is more sensitive",
   "config.scope.mouse.cinematicmultiplier": "Cinematic Multiplier",
@@ -40,6 +34,12 @@
   "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom in linearly\nSmooth - ease in/out zoom",
   "config.scope.transition.time": "Transition Time",
   "config.scope.transition.time.description": "The amount of time zooming in and out should take, in seconds",
+
+  "config.scope.preset.title": "Presets",
+  "config.scope.preset.select": "Select Preset",
+  "config.scope.preset.select.description": "Available zoom presets:\n\nDefault - recommended configuration\nCinematic - uses cinematic mouse motion and smooth zoom transition\nQuick Toggle - snaps instantly to target zoom\nOptifine - replicates Optifine's built-in zoom",
+  "config.scope.preset.apply": "Apply Preset",
+  "config.scope.preset.apply.description": "Apply the selected preset.\n\n§cTHIS WILL OVERRIDE THE CURRENT CONFIGURATION",
 
   "config.scope.expression.title": "Custom Expressions",
   "config.scope.expression.zoommultiplier": "Zoom Multiplier",
@@ -76,13 +76,14 @@
   "overlay.scope.vignette": "Vignette",
   "overlay.scope.spyglass": "Spyglass",
 
-  "mousemode.scope.sensitivity": "Sensitivity",
+  "mousemode.scope.basic": "Basic",
   "mousemode.scope.cinematic": "Cinematic",
   "mousemode.scope.custom": "Custom",
 
   "preset.scope.default": "Default",
   "preset.scope.cinematic": "Cinematic",
   "preset.scope.quicktoggle": "Quick Toggle",
+  "preset.scope.optifine": "Optifine",
   "preset.scope.custom": "Custom",
 
   "key.category.scope.general": "Scope",

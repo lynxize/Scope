@@ -1,5 +1,6 @@
 package dev.lynxize.scopemod.config
 
+import dev.lynxize.scopemod.ScopeMod
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -10,7 +11,7 @@ import net.minecraft.util.Util
 
 class ConfigFallbackScreen(
 	val parent: Screen? = null
-) : Screen(Component.literal("Scope Config Fallback")) {
+) : Screen(Component.literal("${ScopeMod.MOD_NAME} Config Fallback")) {
 	override fun init() {
 		val yaclButton = Button
 			.builder(Component.translatable("config.scope.fallback.getyacl"))

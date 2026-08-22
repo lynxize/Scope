@@ -26,7 +26,8 @@ class NeoForgePlatform : ModPlatform {
 	private var onTickCallback: (() -> Unit)? = null
 	private var onFrameCallback: (() -> Unit)? = null
 
-	override fun getConfigPath(): Path = FMLPaths.CONFIGDIR.get().resolve("scope.json")
+	override fun getConfigPath(): Path =
+		FMLPaths.CONFIGDIR.get().resolve("${ScopeMod.MOD_ID}.json")
 
 	override fun setTickCallback(onTick: () -> Unit) {
 		onTickCallback = onTick

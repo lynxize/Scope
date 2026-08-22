@@ -2,6 +2,7 @@ package dev.lynxize.scopemod.fabric
 
 import dev.lynxize.scopemod.Keybinds
 import dev.lynxize.scopemod.ModPlatform
+import dev.lynxize.scopemod.ScopeMod
 import dev.lynxize.scopemod.commands
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
@@ -18,7 +19,8 @@ class FabricPlatform : ModPlatform {
 	private var onTickCallback: (() -> Unit)? = null
 	private var onFrameCallback: (() -> Unit)? = null
 
-	override fun getConfigPath(): Path = FabricLoader.getInstance().configDir.resolve("scope.json")
+	override fun getConfigPath(): Path =
+		FabricLoader.getInstance().configDir.resolve("${ScopeMod.MOD_ID}.json")
 
 	override fun setTickCallback(onTick: () -> Unit) {
 		onTickCallback = onTick

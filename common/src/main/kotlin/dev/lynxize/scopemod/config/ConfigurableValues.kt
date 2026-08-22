@@ -23,7 +23,7 @@ data class ConfigurableValuesV4(
 	var mouseSensitivity: Float = 1f,
 	var cinematicMouseMultiplier: Float = 5f,
 
-	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
+	var mouseMode: ZoomMouseMode = ZoomMouseMode.BASIC,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.SMOOTH,
 

@@ -11,7 +11,9 @@ import org.slf4j.LoggerFactory
 
 object ScopeMod {
 	const val MOD_ID = "scope"
-	val logger: Logger = LoggerFactory.getLogger("Scope")
+	const val MOD_NAME = "Scope"
+
+	val logger: Logger = LoggerFactory.getLogger(MOD_NAME)
 
 	lateinit var platform: ModPlatform
 
@@ -25,7 +27,7 @@ object ScopeMod {
 	fun init(platform: ModPlatform) {
 		check(!this::platform.isInitialized)
 
-		logger.info("Scope on ${platform.platformName} :3")
+		logger.info("$MOD_NAME on ${platform.platformName} :3")
 		this.platform = platform
 
 		ConfigHandler.loadConfig()
