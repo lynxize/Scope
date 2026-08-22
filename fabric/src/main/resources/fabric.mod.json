@@ -3,7 +3,7 @@
   "id": "scope",
   "version": "$version",
   "name": "Scope",
-  "description": "Lightweight and programmable zoom mod",
+  "description": "Lightweight programmable zoom mod",
   "authors": [
     "lynxize",
     "EnnuiL"

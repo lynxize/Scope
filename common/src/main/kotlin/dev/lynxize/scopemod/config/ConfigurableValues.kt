@@ -20,16 +20,16 @@ data class ConfigurableValuesV4(
 	var scrollMultiplier: Float = 1f,
 
 	var transitionTime: Float = 1.5f,
-	var mouseSensitivity: Float = 0.4f,
+	var mouseSensitivity: Float = 1f,
 	var cinematicMouseMultiplier: Float = 5f,
 
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.SENSITIVITY,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 	var transition: ZoomTransition = ZoomTransition.SMOOTH,
 
-	var customZoomMultiplierExpression: String = "lerp(time/transition_time,current,target)",
-	var customOverlayAlphaExpression: String = "if(zooming,target,0)",
-	var customMouseModeExpression: String = "mouse_delta*vanilla_sensitivity*sensitivity",
+	var customZoomMultiplierExpression: String = ZoomTransition.LINEAR.expression!!,
+	var customOverlayAlphaExpression: String = ZoomTransition.SMOOTH.expression!!,
+	var customMouseModeExpression: String = ZoomMouseMode.SENSITIVITY.expression!!,
 
 	var enableDebug: Boolean = false
 ) : ConfigVersion {

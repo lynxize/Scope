@@ -4,7 +4,7 @@ import dev.lynxize.scopemod.config.ConfigurableValues
 
 enum class Presets(
 	val translationKey: String,
-	val values: ConfigurableValues?
+	val values: ConfigurableValues
 ) {
 	DEFAULT(
 		"preset.scope.default",
@@ -26,10 +26,6 @@ enum class Presets(
 			overlay = ZoomOverlay.NONE,
 			transition = ZoomTransition.INSTANT,
 		)
-	),
-	CUSTOM(
-		"preset.scope.custom",
-		null
 	);
 
 	fun next(): Presets { // used for toggle button in gui

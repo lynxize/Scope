@@ -9,7 +9,7 @@ Currently supports both Fabric and NeoForge.
 This mod adds a zoom keybind (by default `c`) that allows the user to zoom in their view.
 If you don't like the default "feel" of the zoom, you can configure it however you want.
 
-In addition to various presets, Scope includes a custom expression parser to allow near-infinite customizability.
+Don't like any of the provided options? Scope includes a custom expression parser to allow near-infinite customizability.
 
 ## Requirements
 - (All platforms) [YACL](https://modrinth.com/mod/yacl)

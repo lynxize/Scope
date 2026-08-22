@@ -36,12 +36,12 @@ object ZoomLogic {
 		lastUpdateTime = TimeSource.Monotonic.markNow()
 
 		updateZoomState(delta)
+
+		// cutoff so we aren't constantly running expressions when not zooming
 		if (isZooming || zoomFovMultiplier < 0.99f) {
 			updateZoomMultiplier(delta)
 			updateOverlayAlpha(delta)
-		}
-
-		if (!isZooming) {
+		} else {
 			this.mouseSmootherX.reset()
 			this.mouseSmootherY.reset()
 		}
@@ -51,7 +51,7 @@ object ZoomLogic {
 		if (isZooming) {
 			// dividing by 50 behaves better with scrollMultiplier
 			if (Keybinds.decreaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
-			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(-delta.milliseconds / 50)
+			if (Keybinds.increaseZoom.isDown) stepZoomDivisor(delta.milliseconds / 50)
 			if (Keybinds.resetZoom.isDown || !Keybinds.zoom.isDown)
 				targetZoomDivisor = values.targetZoomDivisor
 		}
@@ -66,9 +66,8 @@ object ZoomLogic {
 				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
 		}
 
-		val isNowZooming = Keybinds.zoom.isDown
-		if (isZooming != isNowZooming) {
-			isZooming = isNowZooming
+		if (isZooming != Keybinds.zoom.isDown) {
+			isZooming = Keybinds.zoom.isDown
 			zoomStateChangeTime = TimeSource.Monotonic.markNow()
 		}
 	}
@@ -128,6 +127,7 @@ object ZoomLogic {
 			"vanilla_sensitivity" to cursorSensitivity.toFloat(),
 			"sensitivity" to values.mouseSensitivity,
 			"cinematic_multiplier" to values.cinematicMouseMultiplier,
+			"zoom_multiplier" to zoomFovMultiplier,
 		)
 
 		// the smoothers are a bit annoying because they have state and aren't really possible
@@ -176,6 +176,12 @@ object ZoomLogic {
 
 		val newZoomDivisor = targetZoomDivisor + delta * values.scrollMultiplier
 		targetZoomDivisor = newZoomDivisor.coerceIn(values.minimumZoomDivisor, values.maximumZoomDivisor)
+
+		// if we don't reset the start time, some expressions do *weird* things
+		// pretending we're halfway done makes transitions that start slow actually function
+		// so that holding the increase/decrease keys actually works
+		// todo: this is jank, do better
+		zoomStateChangeTime = TimeSource.Monotonic.markNow() - (values.transitionTime * 1000).toInt().milliseconds / 2
 	}
 
 	@JvmStatic

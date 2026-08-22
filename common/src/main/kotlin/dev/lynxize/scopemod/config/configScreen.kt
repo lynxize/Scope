@@ -41,10 +41,10 @@ internal fun createYaclConfigScreen(parent: Screen?): Screen {
 		.category(
 			ConfigCategory.createBuilder()
 				.name(Component.translatable("config.scope.category.basic"))
-				.group(presetOptions())
 				.group(generalOptions())
 				.group(mouseOptions())
 				.group(transitionOptions())
+				.group(presetOptions())
 				.build()
 		)
 		.category(
@@ -59,42 +59,6 @@ internal fun createYaclConfigScreen(parent: Screen?): Screen {
 		.generateScreen(parent)
 }
 
-private fun presetOptions() = OptionGroup.createBuilder()
-	.name(Component.translatable("config.scope.preset.title"))
-	.option(
-		Option.createBuilder<Presets>()
-			.name(Component.translatable("config.scope.preset.select"))
-			.description(OptionDescription.of(Component.translatable("config.scope.preset.select.description")))
-			.stateManager(StateManager.createInstant(
-				Binding.generic(
-					Presets.CUSTOM,
-					{ selectedPreset },
-					{ value -> selectedPreset = value }
-				)
-			))
-			.controller { option ->
-				EnumControllerBuilder.create(option)
-					.enumClass(Presets::class.java)
-					.formatValue { e: Presets -> Component.translatable(e.translationKey) }
-			}
-			.build()
-	)
-	.option(
-		ButtonOption.createBuilder()
-			.name(Component.translatable("config.scope.preset.apply"))
-			.description(OptionDescription.of(Component.translatable("config.scope.preset.apply.description")))
-			.action { screen: YACLScreen?, _: ButtonOption? ->
-				ConfigHandler.values = selectedPreset.values?.copy(
-					// preserve custom expressions
-					customZoomMultiplierExpression = ConfigHandler.values.customZoomMultiplierExpression,
-					customOverlayAlphaExpression = ConfigHandler.values.customOverlayAlphaExpression,
-					customMouseModeExpression = ConfigHandler.values.customMouseModeExpression,
-				) ?: ConfigHandler.values
-				ConfigHandler.saveConfig()
-				screen?.onClose()
-			}
-			.build())
-	.build()
 
 private fun generalOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.scope.general.title"))
@@ -104,7 +68,7 @@ private fun generalOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.scope.general.zoomdivisor.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.targetZoomDivisor,
+					Presets.DEFAULT.values.targetZoomDivisor,
 					{ ConfigHandler.values.targetZoomDivisor },
 					{ value -> ConfigHandler.values.targetZoomDivisor = value }
 				)
@@ -239,7 +203,7 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.scope.mouse.mode.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.mouseMode,
+					Presets.DEFAULT.values.mouseMode,
 					{ ConfigHandler.values.mouseMode },
 					{ value -> ConfigHandler.values.mouseMode = value }
 				)
@@ -263,7 +227,7 @@ private fun mouseOptions() = OptionGroup.createBuilder()
 				)
 			)
 			.customController { option ->
-				FloatSliderController(option, 0.05f, 1.5f, 0.01f)
+				FloatSliderController(option, 0.05f, 4f, 0.01f)
 			}
 			.build()
 	)
@@ -294,7 +258,7 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.scope.transition.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.transition,
+					Presets.DEFAULT.values.transition,
 					{ ConfigHandler.values.transition },
 					{ value -> ConfigHandler.values.transition = value }
 				)
@@ -325,6 +289,44 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	.build()
 
 
+private fun presetOptions() = OptionGroup.createBuilder()
+	.name(Component.translatable("config.scope.preset.title"))
+	.option(
+		Option.createBuilder<Presets>()
+			.name(Component.translatable("config.scope.preset.select"))
+			.description(OptionDescription.of(Component.translatable("config.scope.preset.select.description")))
+			.stateManager(StateManager.createInstant(
+				Binding.generic(
+					Presets.DEFAULT,
+					{ selectedPreset },
+					{ value -> selectedPreset = value }
+				)
+			))
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(Presets::class.java)
+					.formatValue { e: Presets -> Component.translatable(e.translationKey) }
+			}
+			.build()
+	)
+	.option(
+		ButtonOption.createBuilder()
+			.name(Component.translatable("config.scope.preset.apply"))
+			.description(OptionDescription.of(Component.translatable("config.scope.preset.apply.description")))
+			.action { screen: YACLScreen?, _: ButtonOption? ->
+				ConfigHandler.values = selectedPreset.values.copy(
+					// preserve custom expressions
+					customZoomMultiplierExpression = ConfigHandler.values.customZoomMultiplierExpression,
+					customOverlayAlphaExpression = ConfigHandler.values.customOverlayAlphaExpression,
+					customMouseModeExpression = ConfigHandler.values.customMouseModeExpression,
+				)
+				ConfigHandler.saveConfig()
+				screen?.onClose()
+			}
+			.build())
+	.build()
+
+
 private fun customExpressionOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.scope.expression.title"))
 	.description(
@@ -352,7 +354,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 			Component.translatable("config.scope.expression.zoommultiplier"),
 			Component.translatable("config.scope.expression.zoommultiplier.description"),
 			Binding.generic(
-				Presets.DEFAULT.values!!.customZoomMultiplierExpression,
+				Presets.DEFAULT.values.customZoomMultiplierExpression,
 				{ ConfigHandler.values.customZoomMultiplierExpression },
 				{ value -> ConfigHandler.values.customZoomMultiplierExpression = value }
 			),
@@ -386,7 +388,8 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				{ value -> ConfigHandler.values.customMouseModeExpression = value }
 			),
 			listOf(
-				"mouse_delta", "time_delta", "vanilla_sensitivity", "sensitivity", "cinematic_multiplier"
+				"mouse_delta", "time_delta", "vanilla_sensitivity",
+				"sensitivity", "cinematic_multiplier", "zoom_multiplier"
 			),
 			listOf("smooth" to 2)
 		)
@@ -402,7 +405,7 @@ private fun miscAdvancedOptions() = OptionGroup.createBuilder()
 			.description(OptionDescription.of(Component.translatable("config.scope.advanced.debug.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values!!.enableDebug,
+					Presets.DEFAULT.values.enableDebug,
 					{ ConfigHandler.values.enableDebug },
 					{ value -> ConfigHandler.values.enableDebug = value }
 				)
