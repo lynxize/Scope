@@ -1,0 +1,42 @@
+plugins {
+	kotlin("jvm")
+	java
+	id("net.neoforged.gradle.userdev")
+	kotlin("plugin.serialization")
+}
+
+repositories {
+	maven(uri("https://thedarkcolour.github.io/KotlinForForge/"))
+	maven(uri("https://maven.isxander.dev/releases"))
+	mavenCentral()
+}
+
+version = property("mod_version") as String
+group = property("maven_group") as String
+base.archivesName = property("archives_base_name") as String
+
+val javaVersion = (property("java_version") as String).toInt()
+kotlin.jvmToolchain(javaVersion)
+java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
+
+dependencies {
+	implementation("net.neoforged:neoforge:${property("neoforge_version")}")
+
+	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-neoforge")
+	implementation("thedarkcolour:kotlinforforge-neoforge:${property("forge_kotlin_version")}")
+}
+
+sourceSets.main.get().kotlin.exclude("**/fabric/*")
+
+tasks {
+	processResources {
+		filesMatching("META-INF/neoforge.mods.toml") {
+			expand("mod_version" to project.version)
+		}
+		exclude("fabric.mod.json")
+	}
+
+	jar {
+		archiveClassifier.set("neoforge")
+	}
+}
