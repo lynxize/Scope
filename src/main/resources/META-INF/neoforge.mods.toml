@@ -1,5 +1,5 @@
 modLoader = "kotlinforforge"
-loaderVersion = "[6,)"
+loaderVersion = "[$forge_kotlin_version,)"
 issueTrackerURL = "https://github.com/lynxize/scope/issues"
 license = "MIT"
 
@@ -16,19 +16,19 @@ config = "scope.mixins.json"
 
 [[dependencies.scope]]
 modId = "neoforge"
-versionRange = "[26.2.0.0,)"
+versionRange = "[$neoforge_version,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.scope]]
 modId = "minecraft"
-versionRange = "[26.2]"
+versionRange = "$minecraft_version"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.scope]]
 modId = "yet_another_config_lib_v3"
 type = "optional"
-versionRange = "[3.9,)"
+versionRange = "[3,)"
 ordering = "NONE"
 side = "CLIENT"

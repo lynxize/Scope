@@ -36,8 +36,16 @@ sourceSets.main.get().kotlin.exclude("**/neoforge/*")
 
 tasks {
 	processResources {
+		fun prop(name: String) = project.property(name) as String
+
 		filesMatching("fabric.mod.json") {
-			expand("version" to project.version)
+			expand(
+				"mod_version" to project.version,
+				"minecraft_version" to prop("minecraft_version"),
+				"modmenu_version" to prop("fabric_mod_menu_version"),
+				"fabric_kotlin_version" to prop("fabric_kotlin_version"),
+				"fabric_loader_version" to prop("fabric_loader_version")
+			)
 		}
 		exclude("META-INF/neoforge.mods.toml")
 	}
