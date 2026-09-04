@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(net.minecraft.client.gui.Hud.class)
 public abstract class HudMixin implements OverlayExtractor {
 
-	//? if >=26.2 {
+	//? if >=26 {
 	@Invoker
 	public abstract void invokeExtractSpyglassOverlay(GuiGraphicsExtractor context, float scale);
 	@Invoker
@@ -41,7 +41,7 @@ public abstract class HudMixin implements OverlayExtractor {
 
 	@Inject(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"),
-		//? if >= 26.2 {
+		//? if >= 26 {
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 		//? } else {
 		/*method = "renderCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
@@ -51,7 +51,7 @@ public abstract class HudMixin implements OverlayExtractor {
 		ZoomLogic.extractZoomOverlay(graphics, this);
 	}
 
-	//? if >= 26.2 {
+	//? if >= 26 {
 	@ModifyExpressionValue(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"

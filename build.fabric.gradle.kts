@@ -13,7 +13,7 @@ repositories {
 }
 
 
-version = property("mod_version") as String
+version = property("mod_version") as String + "+" + property("minecraft_version")
 group = property("maven_group") as String
 base.archivesName = property("archives_base_name") as String
 
@@ -66,7 +66,7 @@ tasks {
 		exclude("META-INF/neoforge.mods.toml")
 	}
 
-	jar {
+	loomx.modJar {
 		archiveClassifier.set("fabric")
 	}
 }

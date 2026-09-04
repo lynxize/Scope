@@ -7,7 +7,7 @@ import net.minecraft.client.Camera;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-//? if >=26.2 {
+//? if >=26 {
 @Mixin(Camera.class)
 public class CameraMixin {
 	@ModifyReturnValue(
@@ -27,7 +27,9 @@ public class CameraMixin {
 	}
 }
  //?} else {
-/*@Mixin(net.minecraft.client.renderer.GameRenderer.class)
+/*// todo: I don't like that this is cosplaying as CameraMixin, there's probably
+// a better way to handle version-specific mixins with stonecutter
+@Mixin(net.minecraft.client.renderer.GameRenderer.class)
 public class CameraMixin {
 	@ModifyReturnValue(
 		at = @At(value = "RETURN"),

@@ -1,7 +1,7 @@
 package dev.lynxize.scopemod
 
 import net.minecraft.ChatFormatting
-//? if >26
+//? if >=26.2
 import net.minecraft.network.chat.TextColor
 
 // well this is moderately awful
@@ -9,7 +9,7 @@ import net.minecraft.network.chat.TextColor
 // without a lot of changes elsewhere. I really don't like this though
 // todo: delete this and go back to plain TextColor on dropping <26.2 support
 internal object Colors {
-	//? if >26 {
+	//? if >=26.2 {
 	val GREEN = TextColor.GREEN
 	val AQUA = TextColor.AQUA
 	val RED = TextColor.RED

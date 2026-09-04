@@ -39,9 +39,11 @@ class FabricPlatform : ModPlatform {
 			)
 		}
 
-		//? >=26.2
+		//? if >=26.2
 		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register { _ ->
-		//? <26.2
+		//? if =26.1
+		//net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.END_EXTRACTION.register { _ ->
+		//? if <26
 		//net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.END_EXTRACTION.register { _ ->
 			onFrameCallback?.invoke()
 		}
@@ -51,9 +53,9 @@ class FabricPlatform : ModPlatform {
 		}
 
 		Keybinds.all.forEach {
-			//? >=26.1
+			//? if >=26
 			net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(it)
-			//? <26.1
+			//? if <26
 			//net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(it)
 		}
 	}

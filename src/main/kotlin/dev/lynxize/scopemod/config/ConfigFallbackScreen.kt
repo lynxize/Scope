@@ -34,7 +34,7 @@ class ConfigFallbackScreen(
 		addRenderableWidget(closeButton)
 	}
 
-	//? if >=26.2 {
+	//? if >=26 {
 	override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
 		super.extractRenderState(graphics, mouseX, mouseY, a)
 	//? } else {
@@ -44,7 +44,7 @@ class ConfigFallbackScreen(
 
 
 	 *///?}
-		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
+		//$ if >=26 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.title")
@@ -52,14 +52,14 @@ class ConfigFallbackScreen(
 			40, 40 - this.font.lineHeight - 10,
 			0xFFFFFFFFu.toInt(), true
 		)
-		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
+		//$ if >=26 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.description.1"),
 			40, 80 - this.font.lineHeight - 10,
 			0x5FFFFFFFu.toInt(), true
 		)
-		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
+		//$ if >=26 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.description.2"),

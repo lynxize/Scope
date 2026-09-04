@@ -25,8 +25,8 @@ stonecutter {
 		fun mc(loader: String, vararg versions: String) = versions.forEach {
 			version("$it-$loader", it).buildscript = "build.$loader.gradle.kts"
 		}
-		mc("fabric","1.21.11", "26.2", "26.3")
-		mc("neoforge", /*"1.21.11",*/ "26.2")
+		mc("fabric","1.21.11", "26.1", "26.2", "26.3")
+		mc("neoforge", /*"1.21.11",*/ "26.1", "26.2")
 	}
 	create(rootProject)
 }
