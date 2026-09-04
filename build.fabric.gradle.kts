@@ -59,7 +59,8 @@ tasks {
 				"minecraft_version" to prop("minecraft_version"),
 				"modmenu_version" to prop("fabric_mod_menu_version"),
 				"fabric_kotlin_version" to prop("fabric_kotlin_version"),
-				"fabric_loader_version" to prop("fabric_loader_version")
+				"fabric_loader_version" to prop("fabric_loader_version"),
+				"fabric_key_api" to if (sc.current.parsed >= "26") "fabric-key-mapping-api-v1" else "fabric-key-binding-api-v1"
 			)
 		}
 		exclude("META-INF/neoforge.mods.toml")

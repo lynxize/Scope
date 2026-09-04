@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.lynxize.scopemod.ZoomLogic;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.player.LocalPlayer;
 import org.joml.Vector2d;
@@ -25,9 +26,18 @@ public class MouseHandlerMixin {
 		LocalPlayer instance,
 		double x, double y,
 		Operation<Void> original,
+		//? if >26 {
 		@Local(name = "sens") double sensitivity,
 		@Local(name = "mousea", argsOnly = true) double delta
+		 //? } else {
+		/*@Local(ordinal = 0, argsOnly = true) double delta
+		*///?}
 	) {
+		//? if <26 {
+		/*// capturing that local was annoying so just calcualte it ourselves
+		double a = Minecraft.getInstance().options.sensitivity().get() * 0.6 + 0.2;
+		double sensitivity = (a * a * a) * 8.0;
+		*///?}
 		if (ZoomLogic.isZooming()) {
 			Vector2d result = ZoomLogic.applyMouseModifier(x, y, sensitivity, delta);
 

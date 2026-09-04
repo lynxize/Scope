@@ -7,35 +7,61 @@ import dev.lynxize.scopemod.ZoomOverlay;
 import dev.lynxize.scopemod.config.ConfigHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.gen.Invoker;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Hud.class)
+//$ if >=26.2 '@Mixin(net.minecraft.client.gui.Hud.class)' else '@Mixin(net.minecraft.client.gui.Gui.class)'
+@Mixin(net.minecraft.client.gui.Hud.class)
 public abstract class HudMixin implements OverlayExtractor {
 
+	//? if >=26.2 {
 	@Invoker
 	public abstract void invokeExtractSpyglassOverlay(GuiGraphicsExtractor context, float scale);
-
 	@Invoker
 	public abstract void invokeExtractTextureOverlay(GuiGraphicsExtractor context, Identifier texture, float opacity);
+	 //?} else {
+	/*@Invoker
+	protected abstract void invokeRenderSpyglassOverlay(GuiGraphicsExtractor context, float scale);
+	@Invoker
+	protected abstract void invokeRenderTextureOverlay(GuiGraphicsExtractor context, Identifier texture, float opacity);
+	@Unique
+	public void invokeExtractSpyglassOverlay(GuiGraphicsExtractor context, float scale) {
+		invokeRenderSpyglassOverlay(context, scale);
+	}
+	@Unique
+	public void invokeExtractTextureOverlay(GuiGraphicsExtractor context, Identifier texture, float opacity) {
+		invokeRenderTextureOverlay(context, texture, opacity);
+	}
+	*///?}
 
 	@Inject(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"),
+		//? if >= 26.2 {
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+		//? } else {
+		/*method = "renderCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+		*///?}
 	)
 	public void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 		ZoomLogic.extractZoomOverlay(graphics, this);
 	}
 
+	//? if >= 26.2 {
 	@ModifyExpressionValue(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 	)
+	//? } else {
+	/*@ModifyExpressionValue(
+		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
+		method = "renderCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+	)
+	*///?}
 	private boolean forceSpyglassOverlay(boolean isScoping) {
 		// todo: be smarter than current me
 		// stupid workaround for weird alpha blending issues I don't understand

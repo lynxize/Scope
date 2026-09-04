@@ -12,6 +12,7 @@ import dev.isxander.yacl3.api.controller.EnumControllerBuilder
 import dev.isxander.yacl3.gui.YACLScreen
 import dev.isxander.yacl3.gui.controllers.TickBoxController
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController
+import dev.lynxize.scopemod.Colors
 import dev.lynxize.scopemod.Presets
 import dev.lynxize.scopemod.ZoomMouseMode
 import dev.lynxize.scopemod.ZoomOverlay
@@ -23,7 +24,6 @@ import dev.lynxize.scopemod.expression.defaultFunctions
 import net.minecraft.ChatFormatting
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.TextColor
 
 // Welcome to Builder Hell:tm:
 // Have fun!
@@ -344,7 +344,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				)
 				.append(
 					Component.literal(defaultFunctions.keys.joinToString("\n") { "  $it" })
-						.withColor(TextColor.GREEN)
+						.withColor(Colors.GREEN)
 				)
 				.append(
 					Component.translatable("config.scope.expression.default_constants")
@@ -352,7 +352,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 				)
 				.append(
 					Component.literal(defaultConstants.keys.joinToString("\n") { "  $it" })
-						.withColor(TextColor.AQUA)
+						.withColor(Colors.AQUA)
 				)
 		)
 	)
@@ -451,7 +451,7 @@ private fun expressionOption(
 			)
 		}
 		for ((name, argCount) in functions) {
-			builder.text(Component.literal("  $name").withColor(TextColor.GREEN))
+			builder.text(Component.literal("  $name").withColor(Colors.GREEN))
 			validationExtraFunctions[name] = Function(name, argCount) { 0f }
 		}
 
@@ -465,7 +465,7 @@ private fun expressionOption(
 			)
 		}
 		for (name in constants) {
-			builder.text(Component.literal("  $name").withColor(TextColor.AQUA))
+			builder.text(Component.literal("  $name").withColor(Colors.AQUA))
 			validationExtraConstants[name] = 0f
 		}
 
@@ -473,9 +473,9 @@ private fun expressionOption(
 		builder.text(Component.translatable("config.scope.expression.status").withStyle(ChatFormatting.BOLD))
 		val msg = Expressions.validate(src, validationExtraConstants, validationExtraFunctions)
 		if (msg != null) {
-			builder.text(Component.literal(msg).withColor(TextColor.RED))
+			builder.text(Component.literal(msg).withColor(Colors.RED))
 		} else {
-			builder.text(Component.literal("Valid").withColor(TextColor.GREEN))
+			builder.text(Component.literal("Valid").withColor(Colors.GREEN))
 		}
 
 		builder.build()

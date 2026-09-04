@@ -1,11 +1,13 @@
 package dev.lynxize.scopemod.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import dev.lynxize.scopemod.ZoomLogic;
 import net.minecraft.client.Camera;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
+//? if >=26.2 {
 @Mixin(Camera.class)
 public class CameraMixin {
 	@ModifyReturnValue(
@@ -24,3 +26,16 @@ public class CameraMixin {
 		return ZoomLogic.calculateHudFov(vanillaFov);
 	}
 }
+ //?} else {
+/*@Mixin(net.minecraft.client.renderer.GameRenderer.class)
+public class CameraMixin {
+	@ModifyReturnValue(
+		at = @At(value = "RETURN"),
+		method = "getFov(Lnet/minecraft/client/Camera;FZ)D"
+	)
+	private float getZoomFov(float vanillaFov, @Local(argsOnly = true) boolean bl) {
+		if (bl) return ZoomLogic.calculateZoomFov(vanillaFov);
+		else return ZoomLogic.calculateHudFov(vanillaFov);
+	}
+}
+*///?}

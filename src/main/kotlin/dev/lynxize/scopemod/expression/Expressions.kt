@@ -1,8 +1,8 @@
 package dev.lynxize.scopemod.expression
 
+import dev.lynxize.scopemod.Colors
 import dev.lynxize.scopemod.ScopeMod.logger
 import net.minecraft.network.chat.Component
-import net.minecraft.network.chat.TextColor
 
 // wrapper around the rest (Tokenizer/Parser/Runner) to make it nicer to use
 object Expressions {
@@ -129,17 +129,17 @@ object Expressions {
 
 			component.append(Component.literal(lexeme).withColor(
 				when (type) {
-					TokenType.Number -> TextColor.LIGHT_PURPLE
+					TokenType.Number -> Colors.LIGHT_PURPLE
 					TokenType.Minus, TokenType.Plus, TokenType.Caret,
-					TokenType.Slash, TokenType.Star, TokenType.Percent -> TextColor.GOLD
-					TokenType.LeftParen, TokenType.RightParen, TokenType.Comma -> TextColor.GRAY
-					TokenType.End -> TextColor.BLACK
+					TokenType.Slash, TokenType.Star, TokenType.Percent -> Colors.GOLD
+					TokenType.LeftParen, TokenType.RightParen, TokenType.Comma -> Colors.GRAY
+					TokenType.End -> Colors.BLACK
 					TokenType.Identifier -> {
 						// best effort, not perfect because there's no great way to tell
 						// whether this ident is a function call or constant
-						if (constants.base.containsKey(lexeme) || extraConstants.contains(lexeme)) TextColor.AQUA
-						else if (functions.base.containsKey(lexeme) || extraFunctions.contains(lexeme)) TextColor.GREEN
-						else TextColor.RED
+						if (constants.base.containsKey(lexeme) || extraConstants.contains(lexeme)) Colors.AQUA
+						else if (functions.base.containsKey(lexeme) || extraFunctions.contains(lexeme)) Colors.GREEN
+						else Colors.RED
 					}
 				}
 			))
