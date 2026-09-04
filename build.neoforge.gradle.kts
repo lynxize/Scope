@@ -38,6 +38,11 @@ tasks {
 	processResources {
 		fun prop(name: String) = project.property(name) as String
 
+		filesMatching("scope.mixins.json") {
+			expand(
+				"java_version" to prop("java_version"),
+			)
+		}
 		filesMatching("META-INF/neoforge.mods.toml") {
 			expand(
 				"mod_version" to project.version,
