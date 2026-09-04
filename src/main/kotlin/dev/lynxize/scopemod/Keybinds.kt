@@ -7,16 +7,15 @@ import net.minecraft.client.KeyMapping
 object Keybinds {
 	private val CATEGORY = KeyMapping.Category.register(identifier("general"))
 
-	//? if >=26.3
-	private val type = InputConstants.Type.KEYBOARD
-	//? if <26.3
-	//private val type = InputConstants.Type.KEYSYM
+	private val type =
+		//$ if >=26.3 'InputConstants.Type.KEYBOARD' else 'InputConstants.Type.KEYSYM'
+		InputConstants.Type.KEYBOARD
 
-	//? if >=26.3
-	val zoom = KeyMapping("key.scope.zoom", type, org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_C, CATEGORY)
-	//? if <26.3
-	//val zoom = KeyMapping("key.scope.zoom", type, org.lwjgl.glfw.GLFW.GLFW_KEY_C, CATEGORY)
+	private val c =
+		//$ if >=26.3 'org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_C' else 'org.lwjgl.glfw.GLFW.GLFW_KEY_C'
+		org.lwjgl.sdl.SDLScancode.SDL_SCANCODE_C
 
+	val zoom = KeyMapping("key.scope.zoom", type, c, CATEGORY)
 	val increaseZoom = KeyMapping("key.scope.increase", type, InputConstants.UNKNOWN.value, CATEGORY)
 	val decreaseZoom = KeyMapping("key.scope.decrease", type, InputConstants.UNKNOWN.value, CATEGORY)
 	val resetZoom = KeyMapping("key.scope.reset", type, InputConstants.UNKNOWN.value, CATEGORY)

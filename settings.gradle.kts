@@ -7,9 +7,11 @@ pluginManagement {
 	}
 
 	plugins {
+		id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 		kotlin("jvm") version providers.gradleProperty("kotlin_version").get()
 		kotlin("plugin.serialization") version providers.gradleProperty("kotlin_version").get()
-		id("net.neoforged.gradle.userdev") version providers.gradleProperty("neoforge_userdev_version").get()
+		//id("net.neoforged.gradle.userdev") version providers.gradleProperty("neoforge_userdev_version").get()
+		id("net.neoforged.moddev") version providers.gradleProperty("neoforge_moddev_version").get()
 	}
 }
 
@@ -26,7 +28,7 @@ stonecutter {
 			version("$it-$loader", it).buildscript = "build.$loader.gradle.kts"
 		}
 		mc("fabric","1.21.11", "26.1", "26.2", "26.3")
-		mc("neoforge", /*"1.21.11",*/ "26.1", "26.2")
+		mc("neoforge", "1.21.11", "26.1", "26.2")
 	}
 	create(rootProject)
 }

@@ -12,6 +12,7 @@ repositories {
 	mavenCentral()
 }
 
+sourceSets.main.get().kotlin.exclude("**/neoforge/*")
 
 version = property("mod_version") as String + "+" + property("minecraft_version")
 group = property("maven_group") as String
@@ -24,6 +25,7 @@ java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 stonecutter {
 	replacements.string(current.parsed < "26") {
 		replace("GuiGraphicsExtractor", "GuiGraphics")
+		replace("extractCameraOverlays", "renderCameraOverlays")
 	}
 }
 
@@ -41,8 +43,6 @@ dependencies {
 	modImplementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
 	modImplementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
 }
-
-sourceSets.main.get().kotlin.exclude("**/neoforge/*")
 
 tasks {
 	processResources {
@@ -68,5 +68,6 @@ tasks {
 
 	loomx.modJar {
 		archiveClassifier.set("fabric")
+		from(rootProject.projectDir.resolve("LICENSE"))
 	}
 }

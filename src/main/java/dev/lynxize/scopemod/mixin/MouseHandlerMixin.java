@@ -34,7 +34,7 @@ public class MouseHandlerMixin {
 		*///?}
 	) {
 		//? if <26 {
-		/*// capturing that local was annoying so just calcualte it ourselves
+		/*// capturing the sensitivity was annoying so just calculate it ourselves
 		double a = Minecraft.getInstance().options.sensitivity().get() * 0.6 + 0.2;
 		double sensitivity = (a * a * a) * 8.0;
 		*///?}

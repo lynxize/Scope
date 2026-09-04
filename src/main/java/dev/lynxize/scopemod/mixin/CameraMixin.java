@@ -33,7 +33,7 @@ public class CameraMixin {
 public class CameraMixin {
 	@ModifyReturnValue(
 		at = @At(value = "RETURN"),
-		method = "getFov(Lnet/minecraft/client/Camera;FZ)D"
+		method = "getFov"
 	)
 	private float getZoomFov(float vanillaFov, @Local(argsOnly = true) boolean bl) {
 		if (bl) return ZoomLogic.calculateZoomFov(vanillaFov);

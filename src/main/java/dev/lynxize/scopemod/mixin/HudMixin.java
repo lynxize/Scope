@@ -41,27 +41,16 @@ public abstract class HudMixin implements OverlayExtractor {
 
 	@Inject(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"),
-		//? if >= 26 {
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
-		//? } else {
-		/*method = "renderCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
-		*///?}
 	)
 	public void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
 		ZoomLogic.extractZoomOverlay(graphics, this);
 	}
 
-	//? if >= 26 {
 	@ModifyExpressionValue(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
 	)
-	//? } else {
-	/*@ModifyExpressionValue(
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
-		method = "renderCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
-	)
-	*///?}
 	private boolean forceSpyglassOverlay(boolean isScoping) {
 		// todo: be smarter than current me
 		// stupid workaround for weird alpha blending issues I don't understand

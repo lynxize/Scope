@@ -1,7 +1,8 @@
 plugins {
 	kotlin("jvm")
 	java
-	id("net.neoforged.gradle.userdev")
+	id("net.neoforged.moddev")
+	//id("net.neoforged.gradle.userdev")
 	kotlin("plugin.serialization")
 }
 
@@ -10,6 +11,8 @@ repositories {
 	maven(uri("https://maven.isxander.dev/releases"))
 	mavenCentral()
 }
+
+sourceSets.main.get().kotlin.exclude("**/fabric/*")
 
 version = property("mod_version") as String + "+" + property("minecraft_version")
 group = property("maven_group") as String
@@ -22,17 +25,26 @@ java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 stonecutter {
 	replacements.string(current.parsed < "26") {
 		replace("GuiGraphicsExtractor", "GuiGraphics")
+		replace("extractCameraOverlays", "renderCameraOverlays")
+	}
+}
+
+// moddevgradle nonsense (remove on going back to neogradle)
+neoForge {
+	version = property("neoforge_version") as String
+	runs.create("client").client()
+
+	mods {
+		create("scope").modSourceSets.add(sourceSets.main)
 	}
 }
 
 dependencies {
-	implementation("net.neoforged:neoforge:${property("neoforge_version")}")
+	//implementation("net.neoforged:neoforge:${property("neoforge_version")}")
 
 	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-neoforge")
 	implementation("thedarkcolour:kotlinforforge-neoforge:${property("forge_kotlin_version")}")
 }
-
-sourceSets.main.get().kotlin.exclude("**/fabric/*")
 
 tasks {
 	processResources {
@@ -56,5 +68,6 @@ tasks {
 
 	jar {
 		archiveClassifier.set("neoforge")
+		from(rootProject.projectDir.resolve("LICENSE"))
 	}
 }
