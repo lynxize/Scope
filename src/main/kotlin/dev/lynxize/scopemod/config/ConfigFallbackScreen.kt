@@ -21,7 +21,12 @@ class ConfigFallbackScreen(
 
 		val closeButton = Button
 			.builder(Component.translatable("config.scope.fallback.close"))
-			{ button -> Minecraft.getInstance().gui.setScreen(parent) }
+			{ button ->
+				//? if >=26.2
+				Minecraft.getInstance().gui.setScreen(parent)
+				//? if <26.2
+				//Minecraft.getInstance().setScreen(parent)
+			}
 			.bounds(170, 120, 120, 20)
 			.build()
 
@@ -29,9 +34,17 @@ class ConfigFallbackScreen(
 		addRenderableWidget(closeButton)
 	}
 
+	//? if >=26.2 {
 	override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
 		super.extractRenderState(graphics, mouseX, mouseY, a)
+	//? } else {
+	
+	/*override fun render(graphics: GuiGraphicsExtractor, x: Int, y: Int, a: Float) {
+		super.render(graphics, x, y, a)
 
+
+	 *///?}
+		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.title")
@@ -39,12 +52,14 @@ class ConfigFallbackScreen(
 			40, 40 - this.font.lineHeight - 10,
 			0xFFFFFFFFu.toInt(), true
 		)
+		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.description.1"),
 			40, 80 - this.font.lineHeight - 10,
 			0x5FFFFFFFu.toInt(), true
 		)
+		//$ if >=26.2 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
 			Component.translatable("config.scope.fallback.description.2"),

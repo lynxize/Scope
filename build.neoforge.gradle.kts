@@ -19,6 +19,12 @@ val javaVersion = (property("java_version") as String).toInt()
 kotlin.jvmToolchain(javaVersion)
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 
+stonecutter {
+	replacements.string(current.parsed < "26") {
+		replace("GuiGraphicsExtractor", "GuiGraphics")
+	}
+}
+
 dependencies {
 	implementation("net.neoforged:neoforge:${property("neoforge_version")}")
 

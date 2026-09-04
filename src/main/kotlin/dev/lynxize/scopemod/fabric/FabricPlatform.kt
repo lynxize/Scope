@@ -7,8 +7,6 @@ import dev.lynxize.scopemod.commands
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents
 import net.fabricmc.loader.api.FabricLoader
 import java.nio.file.Path
 
@@ -41,7 +39,10 @@ class FabricPlatform : ModPlatform {
 			)
 		}
 
-		LevelExtractionEvents.END_EXTRACTION.register { _ ->
+		//? >=26.2
+		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register { _ ->
+		//? <26.2
+		//net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.END_EXTRACTION.register { _ ->
 			onFrameCallback?.invoke()
 		}
 
@@ -49,6 +50,11 @@ class FabricPlatform : ModPlatform {
 			onTickCallback?.invoke()
 		}
 
-		Keybinds.all.forEach { KeyMappingHelper.registerKeyMapping(it) }
+		Keybinds.all.forEach {
+			//? >=26.1
+			net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(it)
+			//? <26.1
+			//net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(it)
+		}
 	}
 }

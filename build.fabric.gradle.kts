@@ -1,5 +1,5 @@
 plugins {
-	id("net.fabricmc.fabric-loom")
+	id("dev.kikugie.loom-back-compat")
 	kotlin("jvm")
 	kotlin("plugin.serialization")
 	java
@@ -21,15 +21,25 @@ val javaVersion = (property("java_version") as String).toInt()
 kotlin.jvmToolchain(javaVersion)
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 
+stonecutter {
+	replacements.string(current.parsed < "26") {
+		replace("GuiGraphicsExtractor", "GuiGraphics")
+	}
+}
+
 dependencies {
-	minecraft("net.minecraft:minecraft:${property("minecraft_version")}")
+	minecraft("com.mojang:minecraft:${property("minecraft_version")}")
 
-	implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
-	implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
-	implementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
+	if(sc.current.parsed < "26") {
+		mappings(loom.officialMojangMappings())
+	}
 
-	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
-	implementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
+	modImplementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
+	modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
+	modImplementation("net.fabricmc:fabric-language-kotlin:${property("fabric_kotlin_version")}")
+
+	modImplementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-fabric")
+	modImplementation("com.terraformersmc:modmenu:${property("fabric_mod_menu_version")}")
 }
 
 sourceSets.main.get().kotlin.exclude("**/neoforge/*")
