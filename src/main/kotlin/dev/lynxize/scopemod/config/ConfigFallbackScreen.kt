@@ -1,5 +1,6 @@
 package dev.lynxize.scopemod.config
 
+import com.mojang.blaze3d.Blaze3D
 import dev.lynxize.scopemod.ScopeMod
 import net.minecraft.ChatFormatting
 import net.minecraft.client.Minecraft
@@ -8,6 +9,7 @@ import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
 import net.minecraft.util.Util
+import java.net.URI
 
 class ConfigFallbackScreen(
 	val parent: Screen? = null
@@ -15,7 +17,10 @@ class ConfigFallbackScreen(
 	override fun init() {
 		val yaclButton = Button
 			.builder(Component.translatable("config.scope.fallback.getyacl"))
-			{ _ -> Util.getPlatform().openUri("https://modrinth.com/mod/yacl") }
+			//? if <26.3
+			//{ _ -> Util.getPlatform().openUri("https://modrinth.com/mod/yacl") }
+			//? if >=26.3
+			{ _ -> Blaze3D.openUri(URI("https://modrinth.com/mod/yacl")) }
 			.bounds(40, 120, 120, 20)
 			.build()
 
@@ -38,12 +43,10 @@ class ConfigFallbackScreen(
 	override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
 		super.extractRenderState(graphics, mouseX, mouseY, a)
 	//? } else {
-	
 	/*override fun render(graphics: GuiGraphicsExtractor, x: Int, y: Int, a: Float) {
 		super.render(graphics, x, y, a)
-
-
 	 *///?}
+
 		//$ if >=26 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
 			this.font,
