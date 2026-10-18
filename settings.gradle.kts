@@ -28,7 +28,7 @@ stonecutter {
 			version("$it-$loader", it).buildscript = "build.$loader.gradle.kts"
 		}
 		mc("fabric","1.21.11", "26.1", "26.2", "26.3")
-		mc("neoforge", "1.21.11", "26.1", "26.2")
+		mc("neoforge", "1.21.11", "26.1", "26.2", "26.3")
 	}
 	create(rootProject)
 }
