@@ -41,15 +41,18 @@ public abstract class HudMixin implements OverlayExtractor {
 
 	@Inject(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"),
-		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+		//$ if >=26.4 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"' else 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"'
+		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
 	)
-	public void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	//$ if >=26.4 'public void injectZoomOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {' else 'public void injectZoomOverlay(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {'
+	public void injectZoomOverlay(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		ZoomLogic.extractZoomOverlay(graphics, this);
 	}
 
 	@ModifyExpressionValue(
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"),
-		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"
+		//$ if >=26.4 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"' else 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"'
+		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
 	)
 	private boolean forceSpyglassOverlay(boolean isScoping) {
 		// todo: be smarter than current me

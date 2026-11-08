@@ -14,7 +14,7 @@ Have you ever thought to yourself "I wish my zoom mod had a custom expression pa
 - Optifine*, quick toggle, and cinematic presets
 - Custom expression parser (literally infinite customizability)
 - Multiplatform support (Fabric and NeoForge)
-- Multiversion support (1.21.11 through 26.3)
+- Multiversion support (1.21.11 through 26.4)
 - Very bored developer who will probably add whatever features you want
 
 \**If you're using the Optifine preset I really do question your taste in zoom, Optifine's zoom feels awful*.

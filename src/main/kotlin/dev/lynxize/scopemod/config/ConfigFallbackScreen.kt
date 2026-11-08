@@ -39,13 +39,16 @@ class ConfigFallbackScreen(
 		addRenderableWidget(closeButton)
 	}
 
-	//? if >=26 {
-	override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
+	//? if >=26.4 {
+	override fun extractRenderState(graphics: GuiGraphicsExtractor) {
+		super.extractRenderState(graphics)
+	//? } elif >=26 {
+	/*override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, a: Float) {
 		super.extractRenderState(graphics, mouseX, mouseY, a)
-	//? } else {
+	*///? } else {
 	/*override fun render(graphics: GuiGraphicsExtractor, x: Int, y: Int, a: Float) {
 		super.render(graphics, x, y, a)
-	 *///?}
+	*///?}
 
 		//$ if >=26 'graphics.text(' else 'graphics.drawString('
 		graphics.text(
