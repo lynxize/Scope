@@ -40,7 +40,11 @@ public abstract class HudMixin implements OverlayExtractor {
 	*///?}
 
 	@Inject(
+		//? if >=1.21.11 {
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemBySlot(Lnet/minecraft/world/entity/EquipmentSlot;)Lnet/minecraft/world/item/ItemStack;"),
+		//? } else {
+		/*at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getInventory()Lnet/minecraft/world/entity/player/Inventory;"),
+		*///? }
 		//$ if >=26.4 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"' else 'method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"'
 		method = "extractCameraOverlays(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"
 	)

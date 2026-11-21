@@ -40,6 +40,7 @@ object ScopeMod {
 		// exists because opening a screen in the context of a command is pain
 		if (shouldOpenConfigScreen) {
 			val client = Minecraft.getInstance()
+			//$ if 1.21.1 'client.setScreen(getConfigScreen())' else 'client.setScreenAndShow(getConfigScreen())'
 			client.setScreenAndShow(getConfigScreen())
 			shouldOpenConfigScreen = false
 		}

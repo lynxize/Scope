@@ -5,7 +5,9 @@ import dev.lynxize.scopemod.ScopeMod.identifier
 import net.minecraft.client.KeyMapping
 
 object Keybinds {
-	private val CATEGORY = KeyMapping.Category.register(identifier("general"))
+	private val CATEGORY =
+		//$ if >1.21.1 'KeyMapping.Category.register(identifier("general"))' else '"key.category.scope.general"'
+		KeyMapping.Category.register(identifier("general"))
 
 	private val type =
 		//$ if >=26.3 'InputConstants.Type.KEYBOARD' else 'InputConstants.Type.KEYSYM'

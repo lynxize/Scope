@@ -41,10 +41,12 @@ class FabricPlatform : ModPlatform {
 
 		//? if >=26.2
 		net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents.END_EXTRACTION.register { _ ->
-		//? if =26.1
+		//? if 26.1
 		//net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.END_EXTRACTION.register { _ ->
-		//? if <26
+		//? if >1.21.1 <26
 		//net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.END_EXTRACTION.register { _ ->
+		//? if 1.21.1
+		//net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.END.register { _ ->
 			onFrameCallback?.invoke()
 		}
 

@@ -35,7 +35,12 @@ public class CameraMixin {
 		at = @At(value = "RETURN"),
 		method = "getFov"
 	)
-	private float getZoomFov(float vanillaFov, @Local(argsOnly = true) boolean bl) {
+	//? if 1.21.1 {
+	/^private double getZoomFov(double original, @Local(argsOnly = true) boolean bl) {
+		float vanillaFov = (float) original;
+	^///? } else {
+	 private float getZoomFov(float vanillaFov, @Local(argsOnly = true) boolean bl) {
+	//? }
 		if (bl) return ZoomLogic.calculateZoomFov(vanillaFov);
 		else return ZoomLogic.calculateHudFov(vanillaFov);
 	}

@@ -8,8 +8,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.components.Button
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.network.chat.Component
-import net.minecraft.util.Util
 import java.net.URI
+
+//$ if >1.21.1 'import net.minecraft.util.Util' else 'import net.minecraft.Util'
+import net.minecraft.util.Util
 
 class ConfigFallbackScreen(
 	val parent: Screen? = null
