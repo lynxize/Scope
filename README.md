@@ -14,7 +14,7 @@ Have you ever thought to yourself "I wish my zoom mod had a custom expression pa
 - Optifine*, quick toggle, and cinematic presets
 - Custom expression parser (literally infinite customizability)
 - Multiplatform support (Fabric and NeoForge)
-- Multiversion support (1.21.11 through 26.4)
+- Multiversion support (1.21.1 through 26.4)
 - Very bored developer who will probably add whatever features you want
 
 \**If you're using the Optifine preset I really do question your taste in zoom, Optifine's zoom feels awful*.
@@ -26,7 +26,7 @@ Have you ever thought to yourself "I wish my zoom mod had a custom expression pa
 - (NeoForge only) [Kotlin for Forge](https://modrinth.com/mod/kotlin-for-forge)
 - (All platforms) [YACL](https://modrinth.com/mod/yacl) (optional)
 
-Note that pre-3.0 versions (for Minecraft 1.21.1 and older) are ancient relics of the past and are unsupported.
+Note that pre-3.0 versions are ancient relics of the past and are unsupported.
 
 ## Usage
 The default keybind is `C`, which can be changed through the normal Minecraft keybind options.
