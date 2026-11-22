@@ -95,6 +95,37 @@ fun <T> commands(
 				Command.SINGLE_SUCCESS
 			}
 	)
+	.then(
+		literal<T>("calc")
+			.then(
+				argument<T, String>("src", StringArgumentType.greedyString())
+					.suggests { ctx, builder ->
+						try {
+							val src = ctx.getArgument("src", String::class.java)
+							val err = Expressions.validate(src)
+							val high = Expressions.highlight(src)
+
+							builder.suggest(err ?: "Result: ${Expressions.evaluate(src)}", high)
+						}
+						catch (_: IllegalArgumentException) {} // neoforge, sometimes
+						builder.buildFuture()
+					}
+					.executes { ctx ->
+						val src = ctx.getArgument("src", String::class.java)
+						val err = Expressions.validate(src)
+						val high = Expressions.highlight(src)
+
+						ctx.source.sendMessage(
+							if (err != null)
+								Component.literal(err).withColor(Colors.RED)
+							else high.copy()
+								.append(Component.literal(" -> "))
+								.append(Expressions.highlight(Expressions.evaluate(src).toString()))
+						)
+						Command.SINGLE_SUCCESS
+					}
+			)
+	)
 
 
 fun indentNested(string: String): String {
