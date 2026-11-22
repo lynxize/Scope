@@ -27,6 +27,7 @@ stonecutter {
 	replacements.string(current.parsed < "26") {
 		replace("GuiGraphicsExtractor", "GuiGraphics")
 		replace("extractCameraOverlays", "renderCameraOverlays")
+		replace("extractTextureOverlay", "renderTextureOverlay")
 	}
 	replacements.string(current.parsed < "1.21.11") {
 		replace("Identifier", "ResourceLocation")

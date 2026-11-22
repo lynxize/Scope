@@ -1,12 +1,10 @@
 package dev.lynxize.scopemod
 
 import com.google.common.collect.Comparators.min
-import dev.lynxize.scopemod.ScopeMod.ZOOM_OVERLAY
 import dev.lynxize.scopemod.config.ConfigHandler.values
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Function
 import net.minecraft.client.Minecraft
-import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.util.SmoothDouble
 import org.joml.Vector2d
@@ -31,9 +29,12 @@ object ZoomLogic {
 	private var startingZoomFovMultiplier = 1.0f
 	private var zoomFovMultiplier = 1.0f
 
-	private val reachedTargetMultiplier get() = abs(targetZoomFovMultiplier - zoomFovMultiplier) < 0.005
+	@JvmStatic
+	val reachedTargetMultiplier get() = abs(targetZoomFovMultiplier - zoomFovMultiplier) < 0.005
 
-	private var overlayAlpha = 0f
+	@JvmStatic
+	var textureOverlayAlpha = 0f
+		private set
 
 	private var mouseSmootherX = SmoothDouble()
 	private var mouseSmootherY = SmoothDouble()
@@ -112,7 +113,7 @@ object ZoomLogic {
 
 	private fun updateOverlayAlpha(delta: Duration) {
 		val maxAlpha = 0.2f
-		val previousOverlayAlpha = overlayAlpha
+		val previousOverlayAlpha = textureOverlayAlpha
 		val targetOverlayAlpha = if (isZooming) maxAlpha else 0f
 
 		// since this isn't actually stored, approximate it
@@ -125,7 +126,7 @@ object ZoomLogic {
 		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
 		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
-			"current" to overlayAlpha,
+			"current" to textureOverlayAlpha,
 			"target" to targetOverlayAlpha,
 			"start" to startOverlayAlpha,
 			"target_zoom" to targetZoomFovMultiplier,
@@ -140,7 +141,7 @@ object ZoomLogic {
 			constants
 		) ?: previousOverlayAlpha
 
-		overlayAlpha =
+		textureOverlayAlpha =
 			if (newOverlayAlpha.isNaN()) previousOverlayAlpha
 			else newOverlayAlpha.coerceIn(0f, 1f)
 	}
@@ -227,26 +228,6 @@ object ZoomLogic {
 	fun calculateHudFov(vanillaFov: Float): Float {
 		return if (!values.zoomHud || (!isZooming && reachedTargetMultiplier)) vanillaFov
 		else vanillaFov * zoomFovMultiplier
-	}
-
-	@JvmStatic
-	fun extractZoomOverlay(
-		graphics: GuiGraphicsExtractor,
-		overlayExtractor: OverlayExtractor
-	) = when (values.overlay) {
-		ZoomOverlay.VIGNETTE if (isZooming || !reachedTargetMultiplier) ->
-			overlayExtractor.invokeExtractTextureOverlay(graphics, ZOOM_OVERLAY, overlayAlpha)
-
-		// spyglass overlay temporarily handled in hud mixin, see comment there
-		/*
-		ZoomOverlay.SPYGLASS if isZooming -> {
-			// spyglass ignores alpha and instead has a scaling effect
-			// this is jank, but the vanilla spyglass lerps from 0.5 to 1.125
-			val scale = Mth.clamp((1f / (values.targetZoomDivisor * zoomFovMultiplier)) + 0.125f, 0.5f, 1.125f)
-			overlayExtractor.invokeExtractSpyglassOverlay(context, scale)
-		}
-		 */
-		else -> {}
 	}
 
 	private val Duration.milliseconds get() = this.inWholeNanoseconds / 1_000_000f
