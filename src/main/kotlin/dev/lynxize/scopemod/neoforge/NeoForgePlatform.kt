@@ -12,7 +12,6 @@ import net.neoforged.fml.ModList
 import net.neoforged.fml.ModLoadingContext
 import net.neoforged.fml.loading.FMLPaths
 import net.neoforged.neoforge.client.event.ClientTickEvent
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory
@@ -50,7 +49,10 @@ class NeoForgePlatform : ModPlatform {
 			}
 
 			@SubscribeEvent
-			fun onExtractRenderState(event: ExtractLevelRenderStateEvent) {
+			fun onExtractRenderState(
+				//$ if >=1.21.11 'event: net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent' else 'event: net.neoforged.neoforge.client.event.RenderLevelStageEvent'
+				event: net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent
+			) {
 				onFrameCallback?.invoke()
 			}
 
