@@ -32,6 +32,8 @@ stonecutter {
 	replacements.string(current.parsed < "1.21.11") {
 		replace("Identifier", "ResourceLocation")
 	}
+	val loader = "neoforge"
+	constants.match(loader, "fabric", "neoforge")
 }
 
 // moddevgradle nonsense (remove on going back to neogradle)

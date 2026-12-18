@@ -99,6 +99,8 @@ fun <T> commands(
 		literal<T>("calc")
 			.then(
 				argument<T, String>("src", StringArgumentType.greedyString())
+					// todo: fix on neoforge?
+					//? if !(neoforge && >=26.4) {
 					.suggests { ctx, builder ->
 						try {
 							val src = ctx.getArgument("src", String::class.java)
@@ -110,6 +112,7 @@ fun <T> commands(
 						catch (_: IllegalArgumentException) {} // neoforge, sometimes
 						builder.buildFuture()
 					}
+					//? }
 					.executes { ctx ->
 						val src = ctx.getArgument("src", String::class.java)
 						val err = Expressions.validate(src)
