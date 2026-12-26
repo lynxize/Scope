@@ -25,7 +25,7 @@
 
   "config.scope.mouse.title": "Mouse Options",
   "config.scope.mouse.mode": "Mouse Mode",
-  "config.scope.mouse.mode.description": "The mode to use to handle mouse movement while zooming.\n\nBasic - applies a simple sensitivity multiplier\nCinematic - causes motion to lag behind the mouse",
+  "config.scope.mouse.mode.description": "The mode to use to handle mouse movement while zooming.\n\nBasic - applies a sensitivity multiplier that scales with zoom\nCinematic - causes motion to lag behind the mouse\nNone - does not modify mouse motion",
   "config.scope.mouse.sensitivity": "Mouse Sensitivity",
   "config.scope.mouse.sensitivity.description": "Additional mouse sensitivity factor applied on top of vanilla sensitivity. Higher is more sensitive",
   "config.scope.mouse.cinematicmultiplier": "Cinematic Multiplier",
@@ -85,6 +85,7 @@
   "overlay.scope.spyglass": "Spyglass",
 
   "mousemode.scope.basic": "Basic",
+  "mousemode.scope.none": "None",
   "mousemode.scope.cinematic": "Cinematic",
   "mousemode.scope.custom": "Custom",
 
