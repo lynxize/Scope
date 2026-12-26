@@ -39,6 +39,12 @@ object ZoomLogic {
 	private var mouseSmootherX = SmoothDouble()
 	private var mouseSmootherY = SmoothDouble()
 
+	val transition: ZoomTransition get() = if (startingZoomFovMultiplier > targetZoomFovMultiplier)
+		values.inTransition else values.outTransition
+
+	val transitionTime get() = (if (startingZoomFovMultiplier > targetZoomFovMultiplier)
+		values.inTransitionTime else values.outTransitionTime) * 1000
+
 	fun update() {
 		// sorry to anyone under 30fps
 		val delta = lastUpdateTime.elapsedNow().coerceAtMost(32.milliseconds)
@@ -86,7 +92,6 @@ object ZoomLogic {
 	private fun updateZoomMultiplier(delta: Duration) {
 		val previousZoomFovMultiplier = zoomFovMultiplier
 
-		val transitionTime = values.transitionTime * 1000
 		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
 		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
@@ -101,7 +106,7 @@ object ZoomLogic {
 		)
 
 		val newZoomFovMultiplier = Expressions.evaluate(
-			values.transition.expression ?: values.customZoomMultiplierExpression,
+			transition.expression ?: values.customZoomMultiplierExpression,
 			constants
 		) ?: previousZoomFovMultiplier
 
@@ -122,7 +127,6 @@ object ZoomLogic {
 			if (isZooming) (if (1 / startingZoomFovMultiplier > 2) maxAlpha else 0f)
 			else maxAlpha
 
-		val transitionTime = values.transitionTime * 1000
 		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
 		val constants = mapOf(
 			"zooming" to if (isZooming) 1f else -1f,
@@ -137,7 +141,7 @@ object ZoomLogic {
 		)
 
 		val newOverlayAlpha = Expressions.evaluate(
-			values.transition.expression ?: values.customOverlayAlphaExpression,
+			transition.expression ?: values.customOverlayAlphaExpression,
 			constants
 		) ?: previousOverlayAlpha
 
@@ -214,7 +218,7 @@ object ZoomLogic {
 		// pretending we're halfway done makes transitions that start slow actually function
 		// so that holding the increase/decrease keys actually works
 		// todo: this is jank, do better
-		zoomStateChangeTime = TimeSource.Monotonic.markNow() - (values.transitionTime * 1000).toInt().milliseconds / 2
+		zoomStateChangeTime = TimeSource.Monotonic.markNow() - transitionTime.toInt().milliseconds / 2
 		startingZoomFovMultiplier = zoomFovMultiplier
 	}
 

@@ -6,7 +6,40 @@ import dev.lynxize.scopemod.ZoomTransition
 import kotlinx.serialization.EncodeDefault
 import kotlinx.serialization.Serializable
 
-typealias ConfigurableValues = ConfigurableValuesV4
+typealias ConfigurableValues = ConfigurableValuesV5
+
+@Serializable
+data class ConfigurableValuesV5(
+	var targetZoomDivisor: Float = 4f,
+	var minimumZoomDivisor: Float = 3f,
+	var maximumZoomDivisor: Float = 20f,
+
+	var playSoundOnZoom: Boolean = false,
+	var zoomHud: Boolean = true,
+	var scrollToZoom: Boolean = true,
+	var scrollMultiplier: Float = 1f,
+
+	var mouseSensitivity: Float = 1f,
+	var cinematicMouseMultiplier: Float = 5f,
+
+	var mouseMode: ZoomMouseMode = ZoomMouseMode.BASIC,
+	var overlay: ZoomOverlay = ZoomOverlay.NONE,
+
+	var inTransition: ZoomTransition = ZoomTransition.SMOOTH,
+	var outTransition: ZoomTransition = ZoomTransition.SMOOTH,
+	var inTransitionTime: Float = 0.4f,
+	var outTransitionTime: Float = 0.4f,
+
+	var customZoomMultiplierExpression: String = ZoomTransition.SMOOTH.expression!!,
+	var customOverlayAlphaExpression: String = ZoomTransition.LINEAR.expression!!,
+	var customMouseModeExpression: String = ZoomMouseMode.BASIC.expression!!,
+
+	var enableDebug: Boolean = false
+) : VersionedConfig {
+	@EncodeDefault
+	override val CONFIG_VERSION: Int = 5
+
+}
 
 @Serializable
 data class ConfigurableValuesV4(
@@ -35,6 +68,27 @@ data class ConfigurableValuesV4(
 ) : VersionedConfig {
 	@EncodeDefault
 	override val CONFIG_VERSION: Int = 4
+
+	override fun migrateForward() = ConfigurableValuesV5(
+		targetZoomDivisor = targetZoomDivisor,
+		minimumZoomDivisor = minimumZoomDivisor,
+		maximumZoomDivisor = maximumZoomDivisor,
+		playSoundOnZoom = playSoundOnZoom,
+		zoomHud = zoomHud,
+		scrollToZoom = scrollToZoom,
+		scrollMultiplier = scrollMultiplier,
+		inTransitionTime = transitionTime,
+		outTransitionTime = transitionTime,
+		mouseSensitivity = mouseSensitivity,
+		cinematicMouseMultiplier = cinematicMouseMultiplier,
+		mouseMode = mouseMode,
+		overlay = overlay,
+		inTransition = transition,
+		outTransition = transition,
+		customZoomMultiplierExpression = customZoomMultiplierExpression,
+		customOverlayAlphaExpression = customOverlayAlphaExpression,
+		customMouseModeExpression = customMouseModeExpression
+	)
 
 }
 

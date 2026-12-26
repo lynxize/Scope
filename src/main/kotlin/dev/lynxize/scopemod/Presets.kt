@@ -23,7 +23,8 @@ enum class Presets(
 		ConfigurableValues(
 			mouseMode = ZoomMouseMode.BASIC,
 			overlay = ZoomOverlay.NONE,
-			transition = ZoomTransition.INSTANT,
+			inTransition = ZoomTransition.INSTANT,
+			outTransition = ZoomTransition.INSTANT
 		)
 	),
 	OPTIFINE(
@@ -32,7 +33,8 @@ enum class Presets(
 		"preset.scope.optifine",
 		ConfigurableValues(
 			mouseMode = ZoomMouseMode.CINEMATIC,
-			transition = ZoomTransition.INSTANT,
+			inTransition = ZoomTransition.INSTANT,
+			outTransition = ZoomTransition.INSTANT,
 			scrollToZoom = false,
 			targetZoomDivisor = 4.5f,
 			cinematicMouseMultiplier = 3f

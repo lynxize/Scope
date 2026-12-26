@@ -258,13 +258,13 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	.name(Component.translatable("config.scope.transition.title"))
 	.option(
 		Option.createBuilder<ZoomTransition>()
-			.name(Component.translatable("config.scope.transition"))
+			.name(Component.translatable("config.scope.transition.in"))
 			.description(OptionDescription.of(Component.translatable("config.scope.transition.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.transition,
-					{ ConfigHandler.values.transition },
-					{ value -> ConfigHandler.values.transition = value }
+					Presets.DEFAULT.values.inTransition,
+					{ ConfigHandler.values.inTransition },
+					{ value -> ConfigHandler.values.inTransition = value }
 				)
 			)
 			.controller { option ->
@@ -276,13 +276,49 @@ private fun transitionOptions() = OptionGroup.createBuilder()
 	)
 	.option(
 		Option.createBuilder<Float>()
-			.name(Component.translatable("config.scope.transition.time"))
-			.description(OptionDescription.of(Component.translatable("config.scope.transition.time.description")))
+			.name(Component.translatable("config.scope.transition.time.in"))
+			.description(OptionDescription.of(Component.translatable("config.scope.transition.time.in.description")))
 			.binding(
 				Binding.generic(
-					Presets.DEFAULT.values.transitionTime,
-					{ ConfigHandler.values.transitionTime },
-					{ value -> ConfigHandler.values.transitionTime = value }
+					Presets.DEFAULT.values.inTransitionTime,
+					{ ConfigHandler.values.inTransitionTime },
+					{ value -> ConfigHandler.values.inTransitionTime = value }
+				)
+			)
+			.customController { option ->
+				FloatSliderController(option, 0.05f, 2f, 0.01f) {
+					Component.literal("%.2fs".format(it))
+				}
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<ZoomTransition>()
+			.name(Component.translatable("config.scope.transition.out"))
+			.description(OptionDescription.of(Component.translatable("config.scope.transition.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.outTransition,
+					{ ConfigHandler.values.outTransition },
+					{ value -> ConfigHandler.values.outTransition = value }
+				)
+			)
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(ZoomTransition::class.java)
+					.formatValue { e: ZoomTransition -> Component.translatable(e.translationKey) }
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<Float>()
+			.name(Component.translatable("config.scope.transition.time.out"))
+			.description(OptionDescription.of(Component.translatable("config.scope.transition.time.out.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.outTransitionTime,
+					{ ConfigHandler.values.outTransitionTime },
+					{ value -> ConfigHandler.values.outTransitionTime = value }
 				)
 			)
 			.customController { option ->
