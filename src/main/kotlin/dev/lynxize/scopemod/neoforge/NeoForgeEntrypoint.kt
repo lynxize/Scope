@@ -5,6 +5,7 @@ import net.neoforged.fml.common.Mod
 import net.neoforged.fml.loading.FMLEnvironment
 
 
+@Suppress("unused")
 @Mod(ScopeMod.MOD_ID)
 object NeoForgeEntrypoint {
 	init {

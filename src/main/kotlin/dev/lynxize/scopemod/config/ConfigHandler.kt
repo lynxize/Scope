@@ -2,7 +2,6 @@ package dev.lynxize.scopemod.config
 
 import dev.lynxize.scopemod.ScopeMod
 import dev.lynxize.scopemod.ScopeMod.logger
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNamingStrategy
 import kotlin.io.path.readText
@@ -18,7 +17,6 @@ object ConfigHandler {
 		allowTrailingComma = true
 		prettyPrint = true
 		ignoreUnknownKeys = true
-		@OptIn(ExperimentalSerializationApi::class)
 		namingStrategy = JsonNamingStrategy.SnakeCase
 	}
 

@@ -505,7 +505,7 @@ private fun expressionOption(
 					.withStyle(ChatFormatting.BOLD)
 			)
 		}
-		for ((name, argCount) in functions) {
+		for ([name, argCount] in functions) {
 			builder.text(Component.literal("  $name").withColor(Colors.GREEN))
 			validationExtraFunctions[name] = Function(name, argCount) { 0f }
 		}

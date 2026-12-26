@@ -1,14 +1,14 @@
 package dev.lynxize.scopemod.expression
 
 object Parser {
-	val prefixParseRules = mapOf<TokenType, PrefixParseRule>(
+	val prefixParseRules = mapOf(
 		TokenType.Minus to PrefixOperatorParseRule(),
 		TokenType.Identifier to IdentifierParseRule(),
 		TokenType.Number to ConstantParseRule(),
 		TokenType.LeftParen to ParenGroupParseRule(),
 	)
 
-	val infixParseRules = mapOf<TokenType, InfixParseRule>(
+	val infixParseRules = mapOf(
 		TokenType.Plus to BinaryOperatorParseRule(Precedence.Sum),
 		TokenType.Minus to BinaryOperatorParseRule(Precedence.Sum),
 		TokenType.Star to BinaryOperatorParseRule(Precedence.Product),

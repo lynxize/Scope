@@ -1,3 +1,5 @@
+@file:Suppress("unused")
+
 package dev.lynxize.scopemod.config
 
 import dev.lynxize.scopemod.ZoomKeyMode
