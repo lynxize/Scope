@@ -1,5 +1,6 @@
 package dev.lynxize.scopemod.config
 
+import dev.lynxize.scopemod.ZoomKeyMode
 import dev.lynxize.scopemod.ZoomMouseMode
 import dev.lynxize.scopemod.ZoomOverlay
 import dev.lynxize.scopemod.ZoomTransition
@@ -22,6 +23,7 @@ data class ConfigurableValuesV5(
 	var mouseSensitivity: Float = 1f,
 	var cinematicMouseMultiplier: Float = 5f,
 
+	var keyMode: ZoomKeyMode = ZoomKeyMode.HOLD,
 	var mouseMode: ZoomMouseMode = ZoomMouseMode.BASIC,
 	var overlay: ZoomOverlay = ZoomOverlay.NONE,
 
@@ -81,13 +83,14 @@ data class ConfigurableValuesV4(
 		outTransitionTime = transitionTime,
 		mouseSensitivity = mouseSensitivity,
 		cinematicMouseMultiplier = cinematicMouseMultiplier,
+		keyMode = ZoomKeyMode.HOLD,
 		mouseMode = mouseMode,
 		overlay = overlay,
 		inTransition = transition,
 		outTransition = transition,
 		customZoomMultiplierExpression = customZoomMultiplierExpression,
 		customOverlayAlphaExpression = customOverlayAlphaExpression,
-		customMouseModeExpression = customMouseModeExpression
+		customMouseModeExpression = customMouseModeExpression,
 	)
 
 }

@@ -39,6 +39,8 @@ object ZoomLogic {
 	private var mouseSmootherX = SmoothDouble()
 	private var mouseSmootherY = SmoothDouble()
 
+	private var zoomKeyWasDown = false
+
 	val transition: ZoomTransition get() = if (startingZoomFovMultiplier > targetZoomFovMultiplier)
 		values.inTransition else values.outTransition
 
@@ -71,21 +73,22 @@ object ZoomLogic {
 				targetZoomFovMultiplier = 1f / values.targetZoomDivisor
 		}
 
-		if (values.playSoundOnZoom) {
-			val client = Minecraft.getInstance()
+		val stateChanged = (values.keyMode == ZoomKeyMode.HOLD && isZooming != Keybinds.zoom.isDown) ||
+			// can't use consumeClick alone because holding down the key counts as repeated clicking
+			(values.keyMode == ZoomKeyMode.TOGGLE && Keybinds.zoom.consumeClick() && !zoomKeyWasDown)
 
-			if (!isZooming && Keybinds.zoom.isDown)
-				client.player?.playSound(SoundEvents.SPYGLASS_USE, 1f, 1f)
+		zoomKeyWasDown = Keybinds.zoom.isDown
 
-			if (isZooming && !Keybinds.zoom.isDown)
-				client.player?.playSound(SoundEvents.SPYGLASS_STOP_USING, 1f, 1f)
-		}
-
-		if (isZooming != Keybinds.zoom.isDown) {
-			isZooming = Keybinds.zoom.isDown
+		if (stateChanged) {
+			isZooming = !isZooming
 			zoomStateChangeTime = TimeSource.Monotonic.markNow()
 			startingZoomFovMultiplier = zoomFovMultiplier
 			targetZoomFovMultiplier = if (isZooming) 1f / values.targetZoomDivisor else 1f
+
+			if (values.playSoundOnZoom) Minecraft.getInstance().player?.playSound(
+				if (isZooming) SoundEvents.SPYGLASS_USE else SoundEvents.SPYGLASS_STOP_USING,
+				1f, 1f
+			)
 		}
 	}
 

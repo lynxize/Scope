@@ -14,6 +14,8 @@
   "config.scope.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nWill prevent scrolling moving the hotbar focus",
   "config.scope.general.scrollmultiplier": "Scrolling Sensitivity",
   "config.scope.general.scrollmultiplier.description": "Sensitivity multiplier for zoom scrolling. Higher is more sensitive",
+  "config.scope.general.keymode": "Key Mode",
+  "config.scope.general.keymode.description": "Behavior of the zoom keybind",
   "config.scope.general.zoomhud": "Zoom HUD",
   "config.scope.general.zoomhud.description": "Whether zooming should also affect the HUD. (Primarily affects the player hand)",
   "config.scope.general.zoomsound": "Sound",
@@ -24,7 +26,7 @@
   "config.scope.mouse.title": "Mouse Options",
   "config.scope.mouse.mode": "Mouse Mode",
   "config.scope.mouse.mode.description": "The mode to use to handle mouse movement while zooming.\n\nBasic - applies a simple sensitivity multiplier\nCinematic - causes motion to lag behind the mouse",
-  "config.scope.mouse.sensitivity": "Sensitivity",
+  "config.scope.mouse.sensitivity": "Mouse Sensitivity",
   "config.scope.mouse.sensitivity.description": "Additional mouse sensitivity factor applied on top of vanilla sensitivity. Higher is more sensitive",
   "config.scope.mouse.cinematicmultiplier": "Cinematic Multiplier",
   "config.scope.mouse.cinematicmultiplier.description": "Lag multiplier used for cinematic mouse mode.\nLower values cause more motion lag",
@@ -85,6 +87,9 @@
   "mousemode.scope.basic": "Basic",
   "mousemode.scope.cinematic": "Cinematic",
   "mousemode.scope.custom": "Custom",
+
+  "keymode.scope.toggle": "Toggle",
+  "keymode.scope.hold": "Hold",
 
   "preset.scope.default": "Default",
   "preset.scope.cinematic": "Cinematic",

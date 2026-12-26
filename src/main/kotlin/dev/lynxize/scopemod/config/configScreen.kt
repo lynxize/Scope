@@ -14,6 +14,7 @@ import dev.isxander.yacl3.gui.controllers.TickBoxController
 import dev.isxander.yacl3.gui.controllers.slider.FloatSliderController
 import dev.lynxize.scopemod.Colors
 import dev.lynxize.scopemod.Presets
+import dev.lynxize.scopemod.ZoomKeyMode
 import dev.lynxize.scopemod.ZoomMouseMode
 import dev.lynxize.scopemod.ZoomOverlay
 import dev.lynxize.scopemod.ZoomTransition
@@ -141,6 +142,24 @@ private fun generalOptions() = OptionGroup.createBuilder()
 				FloatSliderController(option, 0.1f, 3f, 0.01f) {
 					Component.literal("%.2fx".format(it))
 				}
+			}
+			.build()
+	)
+	.option(
+		Option.createBuilder<ZoomKeyMode>()
+			.name(Component.translatable("config.scope.general.keymode"))
+			.description(OptionDescription.of(Component.translatable("config.scope.general.keymode.description")))
+			.binding(
+				Binding.generic(
+					Presets.DEFAULT.values.keyMode,
+					{ ConfigHandler.values.keyMode },
+					{ value -> ConfigHandler.values.keyMode = value }
+				)
+			)
+			.controller { option ->
+				EnumControllerBuilder.create(option)
+					.enumClass(ZoomKeyMode::class.java)
+					.formatValue { e: ZoomKeyMode -> Component.translatable(e.translationKey) }
 			}
 			.build()
 	)
