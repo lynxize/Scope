@@ -19,7 +19,7 @@
   "config.scope.general.zoomsound": "Sound",
   "config.scope.general.zoomsound.description": "Whether to play the spyglass sound when zooming",
   "config.scope.general.overlay": "Overlay",
-  "config.scope.general.overlay.description": "The overlay to render while zooming.\n\nVignette - simple vignette effect\nSpyglass - emulates vanilla spyglass\nNone - none (none)",
+  "config.scope.general.overlay.description": "The overlay to render while zooming.\n\nVignette - simple vignette effect\nSpyglass - emulates vanilla spyglass\nNone - none (none) none!",
 
   "config.scope.mouse.title": "Mouse Options",
   "config.scope.mouse.mode": "Mouse Mode",
@@ -31,7 +31,7 @@
 
   "config.scope.transition.title": "Transition Options",
   "config.scope.transition": "Zoom Transition",
-  "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom linearly\nCubic - ease in/out cubic\nSine - ease in/out with cosine",
+  "config.scope.transition.description": "The transition to use while zooming in and out.\n\nInstant - no transition\nLinear - zoom linearly\nSmooth - exponential ease in/out\nCubic - cubic ease in/out\nSine - ease in/out with cosine",
   "config.scope.transition.time": "Transition Time",
   "config.scope.transition.time.description": "The amount of time zooming in and out should take, in seconds",
 
