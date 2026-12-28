@@ -1,8 +1,7 @@
 plugins {
 	kotlin("jvm")
 	java
-	id("net.neoforged.moddev")
-	//id("net.neoforged.gradle.userdev")
+	id("net.neoforged.gradle.userdev")
 	kotlin("plugin.serialization")
 }
 
@@ -36,18 +35,8 @@ stonecutter {
 	constants.match(loader, "fabric", "neoforge")
 }
 
-// moddevgradle nonsense (remove on going back to neogradle)
-neoForge {
-	version = property("neoforge_version") as String
-	runs.create("client").client()
-
-	mods {
-		create("scope").modSourceSets.add(sourceSets.main)
-	}
-}
-
 dependencies {
-	//implementation("net.neoforged:neoforge:${property("neoforge_version")}")
+	implementation("net.neoforged:neoforge:${property("neoforge_version")}")
 
 	implementation("dev.isxander:yet-another-config-lib:${property("yacl_version")}-neoforge")
 	implementation("thedarkcolour:kotlinforforge-neoforge:${property("forge_kotlin_version")}")

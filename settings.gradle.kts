@@ -13,8 +13,7 @@ pluginManagement {
 		id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 		kotlin("jvm") byProp "kotlin_version"
 		kotlin("plugin.serialization") byProp "kotlin_version"
-		//id("net.neoforged.gradle.userdev") byProp "neoforge_userdev_version"
-		id("net.neoforged.moddev") byProp "neoforge_moddev_version"
+		id("net.neoforged.gradle.userdev") byProp "neoforge_userdev_version"
 	}
 }
 
