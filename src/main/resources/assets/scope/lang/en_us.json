@@ -5,13 +5,13 @@
 
   "config.scope.general.title": "General Options",
   "config.scope.general.zoomdivisor": "Zoom Divisor",
-  "config.scope.general.zoomdivisor.description": "The amount to zoom in. Higher is more zoom",
+  "config.scope.general.zoomdivisor.description": "The default amount to zoom in. Higher is more zoom",
   "config.scope.general.minzoomdivisor": "Minimum Zoom",
   "config.scope.general.minzoomdivisor.description": "The minimum zoom divisor allowed when zooming in or out",
   "config.scope.general.maxzoomdivisor": "Maximum Zoom",
   "config.scope.general.maxzoomdivisor.description": "The maximum zoom divisor allowed when zooming in or out",
   "config.scope.general.zoomscroll": "Zoom Scrolling",
-  "config.scope.general.zoomscroll.description": "Whether scrolling while zooming should change the zoom amount.\n\nWill prevent scrolling moving the hotbar focus",
+  "config.scope.general.zoomscroll.description": "Whether mouse scrolling while zooming should change the zoom amount.\n\nWill prevent scrolling moving the hotbar focus",
   "config.scope.general.scrollmultiplier": "Scrolling Sensitivity",
   "config.scope.general.scrollmultiplier.description": "Sensitivity multiplier for zoom scrolling. Higher is more sensitive",
   "config.scope.general.keymode": "Key Mode",
@@ -68,7 +68,7 @@
   "config.scope.advanced.debug.description": "Enables debug commands, among other things",
 
   "config.scope.fallback.title": "YetAnotherConfigLib Required",
-  "config.scope.fallback.description.1": "Scope's config screen requires YACL, which was not found.",
+  "config.scope.fallback.description.1": "Scope's config screen requires YACL to function, which was not found.",
   "config.scope.fallback.description.2": "Though not recommended, you can also edit the config file directly.",
   "config.scope.fallback.getyacl": "Download YACL",
   "config.scope.fallback.close": "Close",
@@ -95,7 +95,7 @@
   "preset.scope.default": "Default",
   "preset.scope.cinematic": "Cinematic",
   "preset.scope.quicktoggle": "Quick Toggle",
-  "preset.scope.optifine": "Optifine",
+  "preset.scope.optifine": "OptiFine",
   "preset.scope.custom": "Custom",
 
   "key.category.scope.general": "Scope",
