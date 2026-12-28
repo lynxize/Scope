@@ -21,20 +21,6 @@ val javaVersion = (property("java_version") as String).toInt()
 kotlin.jvmToolchain(javaVersion)
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 
-// todo: don't duplicate these between here and fabric
-stonecutter {
-	replacements.string(current.parsed < "26") {
-		replace("GuiGraphicsExtractor", "GuiGraphics")
-		replace("extractCameraOverlays", "renderCameraOverlays")
-		replace("extractTextureOverlay", "renderTextureOverlay")
-	}
-	replacements.string(current.parsed < "1.21.11") {
-		replace("Identifier", "ResourceLocation")
-	}
-	val loader = "neoforge"
-	constants.match(loader, "fabric", "neoforge")
-}
-
 dependencies {
 	implementation("net.neoforged:neoforge:${property("neoforge_version")}")
 

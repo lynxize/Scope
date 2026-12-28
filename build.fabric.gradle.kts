@@ -22,20 +22,6 @@ val javaVersion = (property("java_version") as String).toInt()
 kotlin.jvmToolchain(javaVersion)
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(javaVersion))
 
-// todo: don't duplicate these between here and neoforge
-stonecutter {
-	replacements.string(current.parsed < "26") {
-		replace("GuiGraphicsExtractor", "GuiGraphics")
-		replace("extractCameraOverlays", "renderCameraOverlays")
-		replace("extractTextureOverlay", "renderTextureOverlay")
-	}
-	replacements.string(current.parsed < "1.21.11") {
-		replace("Identifier", "ResourceLocation")
-	}
-	val loader = "fabric"
-	constants.match(loader, "fabric", "neoforge")
-}
-
 dependencies {
 	minecraft("com.mojang:minecraft:${property("minecraft_version")}")
 
