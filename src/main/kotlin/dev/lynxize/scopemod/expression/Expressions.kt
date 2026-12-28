@@ -16,34 +16,7 @@ object Expressions {
 		}
 	}
 
-	// another silly "optimization" of sorts, avoids copying a lot of maps around when
-	// custom functions/constants are needed. (rough benchmark shows this is worth having)
-	// though there are definitely cleaner ways to work around this lol
-	private class TwoMapsInATrenchcoat<K, V>(
-		val base: Map<K, V>,
-		var additional: Map<K, V>
-	) : Map<K, V> {
-		override fun containsKey(key: K) = base.containsKey(key) || additional.containsKey(key)
-		override fun containsValue(value: V) = base.containsValue(value) || additional.containsValue(value)
-		override fun get(key: K): V? = additional[key] ?: base[key]
-		override fun isEmpty() = base.isEmpty() && additional.isEmpty()
-		override val size: Int get() = base.size + additional.size
-		override val entries: Set<Map.Entry<K, V>> get() = base.entries + additional.entries
-		override val keys: Set<K> get() = base.keys + additional.keys
-		override val values: Collection<V> get() = base.values + additional.values
-	}
-
-	private var functions = TwoMapsInATrenchcoat(
-		defaultFunctions,
-		emptyMap(),
-	)
-
-	private var constants = TwoMapsInATrenchcoat(
-		defaultConstants,
-		emptyMap(),
-	)
-
-	private fun getOrParse(src: String): AstNode? {
+	fun getOrParse(src: String): AstNode? {
 		if (cache.containsKey(src)) {
 			// removing and readding makes this the linkedhashmap's newest entry
 			val ast = cache.remove(src)!!
@@ -62,53 +35,27 @@ object Expressions {
 		}
 	}
 
-	fun evaluate(
-		src: String,
-		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Function> = emptyMap(),
-	): Float? {
-		val ast = getOrParse(src) ?: return null
-
-		return try {
-			constants.additional = extraConstants
-			functions.additional = extraFunctions
-			Runner.evaluate(ast, constants, functions)
-		} catch (e: ExpressionError) {
-			logger.warn("Error evaluating $src: $e")
-			null
-		} finally {
-			constants.additional = mapOf()
-			functions.additional = mapOf()
-		}
-	}
-
 	/** Returns null if [src] is valid, otherwise returns an error message */
 	fun validate(
 		src: String,
-		extraConstants: Map<String, Float> = emptyMap(),
-		extraFunctions: Map<String, Function> = emptyMap()
+		inputs: List<String>,
+		functions: List<Function>
 	): String? {
 		// this is a lot slower than evaluate() since we're ignoring the cache
 		return try {
-			constants.additional = extraConstants
-			functions.additional = extraFunctions
-
 			val tokens = Tokenizer.tokenize(src)
 			val ast = Parser.parse(tokens)
-			Runner.evaluate(ast, constants, functions)
+			val exp = Closureizer.closurize(ast, inputs, functions.associateBy { it.name })
 			null
 		} catch (e: ExpressionError) {
 			return e.message
-		} finally {
-			constants.additional = mapOf()
-			functions.additional = mapOf()
 		}
 	}
 
 	fun highlight(
 		src: String,
-		extraConstants: Set<String> = emptySet(),
-		extraFunctions: Set<String> = emptySet(),
+		inputs: List<String> = emptyList(),
+		functions: Set<String> = emptySet(),
 	): Component {
 		val tokens = try {
 			Tokenizer.tokenize(src)
@@ -137,8 +84,8 @@ object Expressions {
 					TokenType.Identifier -> {
 						// best effort, not perfect because there's no great way to tell
 						// whether this ident is a function call or constant
-						if (constants.base.containsKey(lexeme) || extraConstants.contains(lexeme)) Colors.AQUA
-						else if (functions.base.containsKey(lexeme) || extraFunctions.contains(lexeme)) Colors.GREEN
+						if (defaultConstants.containsKey(lexeme) || inputs.contains(lexeme)) Colors.AQUA
+						else if (defaultFunctionsByName.containsKey(lexeme) || functions.contains(lexeme)) Colors.GREEN
 						else Colors.RED
 					}
 				}

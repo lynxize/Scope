@@ -2,6 +2,7 @@ package dev.lynxize.scopemod
 
 import com.google.common.collect.Comparators.min
 import dev.lynxize.scopemod.config.ConfigHandler.values
+import dev.lynxize.scopemod.expression.Expression
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Function
 import net.minecraft.client.Minecraft
@@ -46,6 +47,16 @@ object ZoomLogic {
 
 	val transitionTime get() = (if (startingZoomFovMultiplier > targetZoomFovMultiplier)
 		values.inTransitionTime else values.outTransitionTime) * 1000
+
+	private val zoomExpression = Expression()
+	private val alphaExpression = Expression()
+	private val mouseExpression = Expression()
+
+	init {
+		zoomExpression.addDefaults()
+		alphaExpression.addDefaults()
+		mouseExpression.addDefaults()
+	}
 
 	fun update() {
 		// sorry to anyone under 30fps
@@ -96,22 +107,20 @@ object ZoomLogic {
 		val previousZoomFovMultiplier = zoomFovMultiplier
 
 		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
-		val constants = mapOf(
-			"zooming" to if (isZooming) 1f else -1f,
-			"start" to startingZoomFovMultiplier,
-			"current" to zoomFovMultiplier,
-			"target" to targetZoomFovMultiplier,
-			"frame_delta" to delta.milliseconds,
-			"time" to elapsedTime,
-			"transition_time" to transitionTime,
+		zoomExpression.apply {
+			setInput("zooming", if (isZooming) 1f else -1f)
+			setInput("start", startingZoomFovMultiplier)
+			setInput("current", zoomFovMultiplier)
+			setInput("target", targetZoomFovMultiplier)
+			setInput("frame_delta", delta.milliseconds)
+			setInput("time", elapsedTime)
+			setInput("transition_time", transitionTime)
 			// common enough it's worth precaculating
-			"time_progress" to min(elapsedTime / transitionTime, 1f),
-		)
+			setInput("time_progress", min(elapsedTime / transitionTime, 1f))
 
-		val newZoomFovMultiplier = Expressions.evaluate(
-			transition.expression ?: values.customZoomMultiplierExpression,
-			constants
-		) ?: previousZoomFovMultiplier
+			zoomExpression.setSource(transition.expression ?: values.customZoomMultiplierExpression)
+		}
+		val newZoomFovMultiplier = zoomExpression.eval() ?: previousZoomFovMultiplier
 
 		// sanity clamp
 		zoomFovMultiplier =
@@ -131,22 +140,24 @@ object ZoomLogic {
 			else maxAlpha
 
 		val elapsedTime = zoomStateChangeTime.elapsedNow().milliseconds
-		val constants = mapOf(
-			"zooming" to if (isZooming) 1f else -1f,
-			"current" to textureOverlayAlpha,
-			"target" to targetOverlayAlpha,
-			"start" to startOverlayAlpha,
-			"target_zoom" to targetZoomFovMultiplier,
-			"frame_delta" to delta.milliseconds,
-			"time" to elapsedTime,
-			"transition_time" to transitionTime,
-			"time_progress" to min(elapsedTime / transitionTime, 1f),
-		)
 
-		val newOverlayAlpha = Expressions.evaluate(
-			transition.expression ?: values.customOverlayAlphaExpression,
-			constants
-		) ?: previousOverlayAlpha
+		alphaExpression.apply {
+			setInput("zooming", if (isZooming) 1f else -1f)
+			setInput("current", textureOverlayAlpha)
+			setInput("target", targetOverlayAlpha)
+			setInput("start", startOverlayAlpha)
+			setInput("target_zoom", targetZoomFovMultiplier)
+			setInput("frame_delta", delta.milliseconds)
+			setInput("time", elapsedTime)
+			setInput("transition_time", transitionTime)
+			setInput("time_progress", min(elapsedTime / transitionTime, 1f))
+
+			setSource(
+				transition.expression ?: values.customOverlayAlphaExpression,
+			)
+		}
+
+		val newOverlayAlpha = alphaExpression.eval() ?: previousOverlayAlpha
 
 		textureOverlayAlpha =
 			if (newOverlayAlpha.isNaN()) previousOverlayAlpha
@@ -160,52 +171,36 @@ object ZoomLogic {
 		cursorSensitivity: Double,
 		mouseUpdateTimeDelta: Double,
 	): Vector2d {
-
-		val constants = mutableMapOf(
-			"mouse_delta" to vanillaDeltaX.toFloat(),
-			"time_delta" to mouseUpdateTimeDelta.toFloat(),
-			"vanilla_sensitivity" to cursorSensitivity.toFloat(),
-			"sensitivity" to values.mouseSensitivity,
-			"cinematic_multiplier" to values.cinematicMouseMultiplier,
-			"zoom_multiplier" to zoomFovMultiplier,
-		)
+		mouseExpression.setInput("mouse_delta", vanillaDeltaX.toFloat())
+		mouseExpression.setInput("time_delta", mouseUpdateTimeDelta.toFloat())
+		mouseExpression.setInput("vanilla_sensitivity", cursorSensitivity.toFloat())
+		mouseExpression.setInput("sensitivity", values.mouseSensitivity)
+		mouseExpression.setInput("cinematic_multiplier", values.cinematicMouseMultiplier)
+		mouseExpression.setInput("zoom_multiplier", zoomFovMultiplier)
 
 		// the smoothers are a bit annoying because they have state and aren't really possible
 		// to emulate through plain expressions, so we just expose it as a function
-		val functions = mutableMapOf(
-			"smooth" to Function(
-				name = "smooth",
-				argCount = 2
-			) { args ->
-				mouseSmootherX.getNewDeltaValue(
-					args[0].toDouble(),
-					args[1].toDouble()
-				).toFloat()
-			}
-		)
+		mouseExpression.setFunction(Function("smooth", 2) { args ->
+			mouseSmootherX.getNewDeltaValue(
+				args[0].toDouble(),
+				args[1].toDouble()
+			).toFloat()
+		})
 
-		val deltaX = Expressions.evaluate(
-			values.mouseMode.expression ?: values.customMouseModeExpression,
-			constants,
-			functions
-		)?.toDouble() ?: vanillaDeltaX
+		mouseExpression.setSource(values.mouseMode.expression ?: values.customMouseModeExpression)
+
+		val deltaX = mouseExpression.eval()?.toDouble() ?: vanillaDeltaX
 
 		// swap out x for y
-		constants["mouse_delta"] = vanillaDeltaY.toFloat()
-		functions["smooth"] = Function(
-			name = "smooth",
-			argCount = 2
-		) { args ->
+		mouseExpression.setInput("mouse_delta", vanillaDeltaY.toFloat())
+		mouseExpression.setFunction(Function("smooth", 2) { args ->
 			mouseSmootherY.getNewDeltaValue(
 				args[0].toDouble(),
 				args[1].toDouble()
 			).toFloat()
-		}
-		val deltaY = Expressions.evaluate(
-			values.mouseMode.expression ?: values.customMouseModeExpression,
-			constants,
-			functions
-		)?.toDouble() ?: vanillaDeltaY
+		})
+
+		val deltaY = mouseExpression.eval()?.toDouble() ?: vanillaDeltaY
 
 		return Vector2d(deltaX, deltaY)
 	}

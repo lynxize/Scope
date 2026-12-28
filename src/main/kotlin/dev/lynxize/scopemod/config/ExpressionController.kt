@@ -8,7 +8,7 @@ import net.minecraft.network.chat.Component
 // provides syntax highlighting for the expressions
 class ExpressionController(
 	val option: Option<String>,
-	val extraConstants: Set<String>,
+	val extraConstants: List<String>,
 	val extraFunctions: Set<String>,
 ) : IStringController<String> {
 	override fun option(): Option<String> = option

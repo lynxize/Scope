@@ -97,4 +97,6 @@ val defaultFunctions = arrayOf(
 		name = "if",
 		argCount = 3,
 	) { args -> if (args[0] > 0) args[1] else args[2] },
-).associateBy { it.name }
+)
+
+val defaultFunctionsByName = defaultFunctions.associateBy { it.name }

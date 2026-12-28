@@ -398,7 +398,7 @@ private fun customExpressionOptions() = OptionGroup.createBuilder()
 					Component.translatable("config.scope.expression.default_functions").withStyle(ChatFormatting.BOLD)
 				)
 				.append(
-					Component.literal(defaultFunctions.keys.joinToString("\n") { "  $it" })
+					Component.literal(defaultFunctions.joinToString("\n") { "  $it" })
 						.withColor(Colors.GREEN)
 				)
 				.append(
@@ -496,7 +496,7 @@ private fun expressionOption(
 		builder.text(baseDescription)
 
 		// build dummy functions to validate with
-		val validationExtraFunctions = mutableMapOf<String, Function>()
+		val validationExtraFunctions = mutableListOf<Function>()
 		if (functions.isNotEmpty()) {
 			builder.text(Component.literal("\n"))
 			builder.text(
@@ -507,10 +507,9 @@ private fun expressionOption(
 		}
 		for ([name, argCount] in functions) {
 			builder.text(Component.literal("  $name").withColor(Colors.GREEN))
-			validationExtraFunctions[name] = Function(name, argCount) { 0f }
+			validationExtraFunctions.add(Function(name, argCount) { 0f })
 		}
 
-		val validationExtraConstants = mutableMapOf<String, Float>()
 		if (constants.isNotEmpty()) {
 			builder.text(Component.literal("\n"))
 			builder.text(
@@ -521,12 +520,11 @@ private fun expressionOption(
 		}
 		for (name in constants) {
 			builder.text(Component.literal("  $name").withColor(Colors.AQUA))
-			validationExtraConstants[name] = 0f
 		}
 
 		builder.text(Component.literal("\n"))
 		builder.text(Component.translatable("config.scope.expression.status").withStyle(ChatFormatting.BOLD))
-		val msg = Expressions.validate(src, validationExtraConstants, validationExtraFunctions)
+		val msg = Expressions.validate(src, constants, validationExtraFunctions)
 		if (msg != null) {
 			builder.text(Component.literal(msg).withColor(Colors.RED))
 		} else {
@@ -538,7 +536,7 @@ private fun expressionOption(
 	.customController { option ->
 		ExpressionController(
 			option,
-			constants.toSet(),
+			constants,
 			functions.map { it.first }.toSet()
 		)
 	}

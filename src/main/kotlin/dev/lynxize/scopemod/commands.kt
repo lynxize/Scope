@@ -7,9 +7,9 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.LiteralArgumentBuilder.literal
 import com.mojang.brigadier.builder.RequiredArgumentBuilder.argument
 import dev.lynxize.scopemod.config.ConfigHandler.values
+import dev.lynxize.scopemod.expression.Expression
 import dev.lynxize.scopemod.expression.Expressions
 import dev.lynxize.scopemod.expression.Parser
-import dev.lynxize.scopemod.expression.Runner
 import dev.lynxize.scopemod.expression.Tokenizer
 import net.minecraft.network.chat.Component
 import kotlin.time.measureTime
@@ -57,25 +57,31 @@ fun <T> commands(
 				literal<T>("eval")
 				.then(
 					argument<T, String>("src", StringArgumentType.string())
+						/*
 						.executes { ctx ->
 							val src = ctx.getArgument("src", String::class.java)
 							val tokens = Tokenizer.tokenize(src)
 							val ast = Parser.parse(tokens)
-							val res = Runner.evaluate(ast)
+							val res = Closureizer.evaluate(ast)
 
 							ctx.source.sendMessage(Component.literal("Result: $res"))
 							Command.SINGLE_SUCCESS
 						}
+						 */
 						.then(
 							argument<T, Int>("runs", IntegerArgumentType.integer(1))
 								.executes { ctx ->
 									val src = ctx.getArgument("src", String::class.java)
 									val count = ctx.getArgument("runs", Int::class.java)
 
+									val exp = Expression()
+									exp.addDefaults()
+									exp.setSource(src)
+
 									var res: Float? = null
 									val time = measureTime {
 										repeat(count) {
-											res = Expressions.evaluate(src)
+											res = exp.eval()
 										}
 									}
 
@@ -99,6 +105,7 @@ fun <T> commands(
 		literal<T>("calc")
 			.then(
 				argument<T, String>("src", StringArgumentType.greedyString())
+					/*
 					// todo: fix on neoforge?
 					//? if !(neoforge && >=26.4) {
 					.suggests { ctx, builder ->
@@ -127,6 +134,7 @@ fun <T> commands(
 						)
 						Command.SINGLE_SUCCESS
 					}
+					 */
 			)
 	)
 
